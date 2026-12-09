@@ -1,0 +1,39 @@
+{
+  "network": "Anaheim",
+  "hidden": 32,
+  "layers": 3,
+  "val_z_mse": 0.12757889310518894,
+  "cpu_ms_per_state_member": 4.02115312499518,
+  "cost_source": "gnn_cpu_cost.csv (batch 64, single thread)",
+  "rule": "min CPU cost among configs within 5% of the best mean validation z-MSE",
+  "grid": [
+    {
+      "hidden": 32,
+      "layers": 3,
+      "val_z_mse": 0.12757889310518894,
+      "val_z_mse_sd": 0.020149586128533545,
+      "cpu_ms": 4.02115312499518
+    },
+    {
+      "hidden": 32,
+      "layers": 4,
+      "val_z_mse": 0.5393967692057291,
+      "val_z_mse_sd": 0.05386592022884322,
+      "cpu_ms": 4.967635937646264
+    },
+    {
+      "hidden": 64,
+      "layers": 3,
+      "val_z_mse": 0.1963098635276158,
+      "val_z_mse_sd": 0.10858516269235623,
+      "cpu_ms": 9.27076874904742
+    },
+    {
+      "hidden": 64,
+      "layers": 4,
+      "val_z_mse": 0.24493671774864195,
+      "val_z_mse_sd": 0.09256326891469069,
+      "cpu_ms": 11.99125937455392
+    }
+  ]
+}

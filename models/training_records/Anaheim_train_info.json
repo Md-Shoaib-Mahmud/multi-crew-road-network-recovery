@@ -1,0 +1,35 @@
+{
+  "network": "Anaheim",
+  "tstt0": 1419913.8495444772,
+  "penalty_per_trip": 1268.2235224000003,
+  "n_train": 3400,
+  "n_val": 600,
+  "n_test": 240,
+  "gnn_hidden": 32,
+  "gnn_layers": 3,
+  "gnn_train_seconds": 4446.719193696976,
+  "gnn_device": "cuda",
+  "gnn_params_per_member": 51394,
+  "gnn_inference_ms_per_state": 9.86242861974807,
+  "gnn_flow_vc_mae_test64": 0.030382033437490463,
+  "gnn_retrain_events": [
+    {
+      "member": 2,
+      "attempt": 1,
+      "old_val": 0.4965837510426839,
+      "new_val": 0.39688117980957033,
+      "median": 0.0471313587824503,
+      "kept": true
+    },
+    {
+      "member": 2,
+      "attempt": 2,
+      "old_val": 0.39688117980957033,
+      "new_val": 0.1397547133763631,
+      "median": 0.0471313587824503,
+      "kept": true
+    }
+  ],
+  "val_states_config_in_train": 1,
+  "test_states_config_in_train": 1
+}

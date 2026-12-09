@@ -1,0 +1,26 @@
+\begin{tabular}{lccc}
+\toprule
+Method & Sioux Falls & Anaheim & Chicago-Sketch \\
+\midrule
+Proposed, greedy-seeded & \textbf{2.08} & \textbf{1.27} & \textbf{1.38} \\
+Exact GA, tuned, greedy-seeded & 5.08 & 2.58 & 3.12 \\
+Greedy + SA local search & 4.17 & 3.47 & 4.38 \\
+Proposed (GNN, adaptive $\rho$) & 2.89 & 5.19 & 6.62 \\
+Greedy ($\Delta$TSTT per day) & 7.78 & 4.66 & 5.12 \\
+GNN, fixed $\rho$, no fine-tuning & 4.16 & 7.16 & 8.25 \\
+XGBoost, fixed $\rho$ & 4.06 & 7.47 & 8.88 \\
+Separable model: exact MIP & 12.56 & 8.53 & 3.38 \\
+Separable model: WSPT rule & 11.84 & 8.50 & 5.00 \\
+Greedy ($\Delta$TSTT) & 14.12 & 8.22 & 9.88 \\
+Exact GA, tuned (pop.\ 10) & 8.38 & 12.53 & 11.38 \\
+Exact GA & 9.59 & 13.72 & 11.38 \\
+GNN surrogate only & 11.56 & 10.25 & 13.38 \\
+Exact SA & 8.84 & 13.25 & 13.75 \\
+Rule: flow $\times$ loss & 15.91 & 13.78 & 15.75 \\
+Rule: flow $\times$ loss / duration & 15.25 & 16.34 & 15.75 \\
+Rule: closed first, SPT & 17.38 & 17.09 & 16.50 \\
+Rule: betweenness & 17.72 & 17.75 & 17.75 \\
+Rule: shortest repair first & 16.62 & 18.25 & 18.38 \\
+\bottomrule
+\end{tabular}
+% Friedman tests: Anaheim: $\chi^2=518.7$, $p=<0.001$, blocks $=32$, CD$_{0.05}=4.95$; Chicago-Sketch: $\chi^2=133.8$, $p=<0.001$, blocks $=8$, CD$_{0.05}=9.90$; Sioux Falls: $\chi^2=510.1$, $p=<0.001$, blocks $=32$, CD$_{0.05}=4.95$

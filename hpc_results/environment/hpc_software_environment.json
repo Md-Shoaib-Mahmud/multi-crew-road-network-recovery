@@ -1,0 +1,75 @@
+{
+  "description": "Software and hardware of the HPC jobs that produced the archived results (summary of 45 per-job environment records; host names, user names, file paths, scheduler partition and job identifiers removed).",
+  "python": [
+    "3.12.16"
+  ],
+  "packages": {
+    "ipykernel": [
+      "7.4.0"
+    ],
+    "joblib": [
+      "1.5.3"
+    ],
+    "matplotlib": [
+      "3.10.9"
+    ],
+    "nbclient": [
+      "0.11.0"
+    ],
+    "nbformat": [
+      "5.11.1"
+    ],
+    "networkx": [
+      "3.4.2"
+    ],
+    "numba": [
+      "0.63.1"
+    ],
+    "numpy": [
+      "2.2.6"
+    ],
+    "pandas": [
+      "2.2.3"
+    ],
+    "papermill": [
+      "missing (ModuleNotFoundError)"
+    ],
+    "scipy": [
+      "1.16.3"
+    ],
+    "sklearn": [
+      "1.8.0"
+    ],
+    "torch": [
+      "2.10.0+cpu"
+    ],
+    "xgboost": [
+      "3.2.0"
+    ]
+  },
+  "cpu_model": [
+    "AMD EPYC 9334 32-Core Processor"
+  ],
+  "cpus_per_node": [
+    64
+  ],
+  "cpus_per_job": [
+    8,
+    28,
+    64
+  ],
+  "memory_gb_per_node": [
+    251
+  ],
+  "gpu_used": [
+    false
+  ],
+  "operating_system": [
+    "Linux x86_64, glibc 2.34"
+  ],
+  "thread_settings": [
+    "{\"MKL_NUM_THREADS\": \"1\", \"NUMBA_NUM_THREADS\": \"1\", \"OMP_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\"}"
+  ],
+  "scheduler": "SLURM job arrays (single-threaded worker processes)",
+  "job_records": 45
+}

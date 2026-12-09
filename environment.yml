@@ -1,0 +1,26 @@
+# Conda alternative to requirements.txt (conda-forge); the same versions as the HPC study.
+#     conda env create -f environment.yml && conda activate ise571
+name: ise571
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.2.6
+  - scipy=1.16.3
+  - pandas=2.2.3
+  - numba=0.63.1
+  - scikit-learn=1.8.0
+  - networkx=3.4.2
+  - joblib=1.5.3
+  - matplotlib=3.10.9
+  - nbformat=5.11.1
+  - nbclient=0.11.0
+  - ipykernel
+  - jupyter
+  - pytest
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.10.0+cpu ; sys_platform != "darwin"
+      - torch==2.10.0 ; sys_platform == "darwin"
+      - xgboost==3.2.0

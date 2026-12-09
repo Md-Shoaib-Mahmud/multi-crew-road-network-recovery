@@ -1,0 +1,14 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+H & Network & Comparison & Inst. & Mean diff. (pp) & 95\% CI & $z$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+H1 & Sioux Falls & Proposed (GNN, adaptive $\rho$) vs Exact GA, tuned (pop.\ 10) & 32 & -0.856 & [-1.097, -0.629] & -24.13 & $<$0.001 \\
+H1 & Anaheim & Proposed (GNN, adaptive $\rho$) vs Exact GA, tuned (pop.\ 10) & 32 & -10.187 & [-14.569, -6.373] & -21.98 & $<$0.001 \\
+H1 & Chicago-Sketch & Proposed (GNN, adaptive $\rho$) vs Exact GA, tuned (pop.\ 10) & 8 & -5.706 & [-7.997, -3.415] & -7.89 & $<$0.001 \\
+H2 & Chicago-Sketch & Proposed (GNN, adaptive $\rho$) vs Exact GA, tuned (pop.\ 10) & 4 & -1.201 & [-2.344, -0.110] & -5.32 & $<$0.001 \\
+H3 & Anaheim & Proposed (GNN, adaptive $\rho$) vs GNN, fixed $\rho$, no fine-tuning & 32 & -0.495 & [-1.387, 0.424] & -11.92 & $<$0.001 \\
+H3 & Chicago-Sketch & Proposed (GNN, adaptive $\rho$) vs GNN, fixed $\rho$, no fine-tuning & 8 & -0.435 & [-1.330, 0.303] & -3.86 & $<$0.001 \\
+H4 & Anaheim & Proposed, greedy-seeded vs Greedy + SA local search & 32 & -2.294 & [-4.737, -0.373] & -21.04 & $<$0.001 \\
+H4 & Chicago-Sketch & Proposed, greedy-seeded vs Greedy + SA local search & 8 & -0.654 & [-1.104, -0.242] & -7.96 & $<$0.001 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,114 @@
+\begin{tabular}{lllrrrr}
+\toprule
+Method & Network & Comparator & Inst. better/worse & Mean diff. (pp) & 95\% CI & $p_{\mathrm{Holm}}$ \\
+\midrule
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Rule: betweenness & 32/0 & -80.200 & [-100.485, -61.079] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Rule: closed first, SPT & 32/0 & -63.345 & [-77.399, -49.981] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Rule: shortest repair first & 32/0 & -51.882 & [-62.103, -42.732] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Rule: flow $\times$ loss & 32/0 & -34.476 & [-44.956, -24.878] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Rule: flow $\times$ loss / duration & 32/0 & -31.139 & [-37.204, -25.192] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Greedy ($\Delta$TSTT) & 32/0 & -22.741 & [-30.721, -15.184] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Separable model: exact MIP & 32/0 & -13.719 & [-18.852, -8.956] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Separable model: WSPT rule & 32/0 & -12.023 & [-16.882, -7.741] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & GNN surrogate only & 31/0 & -5.254 & [-6.945, -3.776] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Greedy ($\Delta$TSTT per day) & 25/1 & -1.952 & [-3.096, -1.028] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Exact GA & 32/0 & -1.250 & [-1.480, -1.022] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Exact SA & 32/0 & -0.985 & [-1.233, -0.750] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Exact GA, tuned (pop.\ 10) & 29/0 & -0.856 & [-1.097, -0.629] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Exact GA, tuned, greedy-seeded & 20/2 & -0.272 & [-0.426, -0.135] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Greedy + SA local search & 18/3 & -0.070 & [-0.153, -9.1e-04] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & GNN, fixed $\rho$, no fine-tuning & 6/0 & -0.034 & [-0.061, -0.009] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & XGBoost, fixed $\rho$ & 6/0 & -0.033 & [-0.069, -1.9e-04] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Sioux Falls & Proposed, greedy-seeded & 0/4 & 0.054 & [0.017, 0.095] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Rule: shortest repair first & 32/0 & -400.344 & [-517.462, -311.002] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Rule: closed first, SPT & 32/0 & -304.137 & [-424.740, -206.325] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Rule: betweenness & 32/0 & -303.600 & [-368.241, -248.267] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Rule: flow $\times$ loss / duration & 32/0 & -114.137 & [-162.294, -75.684] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Rule: flow $\times$ loss & 32/0 & -81.926 & [-126.566, -43.127] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Exact GA & 32/0 & -12.506 & [-17.551, -7.853] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Exact GA, tuned (pop.\ 10) & 32/0 & -10.187 & [-14.569, -6.373] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Exact SA & 32/0 & -9.541 & [-12.945, -6.516] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & GNN surrogate only & 31/1 & -8.069 & [-14.703, -2.762] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Separable model: exact MIP & 27/5 & -4.760 & [-8.047, -1.979] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Separable model: WSPT rule & 26/6 & -4.087 & [-6.707, -1.836] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Greedy ($\Delta$TSTT) & 22/10 & -3.011 & [-5.223, -1.220] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & GNN, fixed $\rho$, no fine-tuning & 26/3 & -0.495 & [-1.387, 0.424] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & XGBoost, fixed $\rho$ & 24/5 & -0.482 & [-1.453, 0.520] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Greedy ($\Delta$TSTT per day) & 11/18 & -0.342 & [-2.445, 1.320] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Exact GA, tuned, greedy-seeded & 5/24 & 1.190 & [0.058, 2.481] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Greedy + SA local search & 7/22 & 2.605 & [0.752, 4.852] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Anaheim & Proposed, greedy-seeded & 0/28 & 4.900 & [1.158, 9.345] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Rule: shortest repair first & 8/0 & -183.749 & [-234.135, -140.848] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Rule: betweenness & 8/0 & -126.626 & [-166.118, -85.090] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Rule: closed first, SPT & 8/0 & -73.355 & [-112.827, -37.171] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Rule: flow $\times$ loss & 8/0 & -69.719 & [-162.309, -12.201] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Rule: flow $\times$ loss / duration & 8/0 & -52.406 & [-116.989, -12.973] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & GNN surrogate only & 8/0 & -9.140 & [-13.164, -4.877] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Exact SA & 8/0 & -8.863 & [-12.172, -5.491] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Exact GA, tuned (pop.\ 10) & 8/0 & -5.706 & [-7.997, -3.415] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Exact GA & 8/0 & -5.499 & [-7.978, -3.164] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Greedy ($\Delta$TSTT) & 8/0 & -2.543 & [-4.286, -1.040] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & XGBoost, fixed $\rho$ & 7/1 & -0.647 & [-1.448, 0.134] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & GNN, fixed $\rho$, no fine-tuning & 6/2 & -0.435 & [-1.330, 0.303] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Separable model: WSPT rule & 2/6 & 0.866 & [-0.222, 1.985] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Separable model: exact MIP & 2/6 & 1.086 & [-0.080, 2.255] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Greedy ($\Delta$TSTT per day) & 1/7 & 1.308 & [0.204, 2.515] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Greedy + SA local search & 1/7 & 1.320 & [0.216, 2.529] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Exact GA, tuned, greedy-seeded & 1/7 & 1.450 & [0.334, 2.683] & $<$0.001 \\
+Proposed (GNN, adaptive $\rho$) & Chicago-Sketch & Proposed, greedy-seeded & 0/8 & 1.974 & [0.766, 3.147] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Rule: betweenness & 32/0 & -80.253 & [-100.554, -61.154] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Rule: closed first, SPT & 32/0 & -63.399 & [-77.445, -50.033] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Rule: shortest repair first & 32/0 & -51.936 & [-62.164, -42.775] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Rule: flow $\times$ loss & 32/0 & -34.530 & [-45.015, -24.925] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Rule: flow $\times$ loss / duration & 32/0 & -31.193 & [-37.253, -25.269] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Greedy ($\Delta$TSTT) & 32/0 & -22.795 & [-30.778, -15.257] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Separable model: exact MIP & 32/0 & -13.772 & [-18.903, -9.013] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Separable model: WSPT rule & 32/0 & -12.076 & [-16.938, -7.808] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & GNN surrogate only & 31/0 & -5.308 & [-7.027, -3.828] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Greedy ($\Delta$TSTT per day) & 25/0 & -2.006 & [-3.134, -1.096] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Exact GA & 32/0 & -1.304 & [-1.545, -1.065] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Exact SA & 32/0 & -1.038 & [-1.296, -0.799] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Exact GA, tuned (pop.\ 10) & 29/0 & -0.909 & [-1.153, -0.669] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Exact GA, tuned, greedy-seeded & 22/0 & -0.325 & [-0.473, -0.194] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Greedy + SA local search & 20/0 & -0.124 & [-0.206, -0.061] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & GNN, fixed $\rho$, no fine-tuning & 11/0 & -0.088 & [-0.135, -0.047] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & XGBoost, fixed $\rho$ & 9/1 & -0.086 & [-0.138, -0.046] & $<$0.001 \\
+Proposed, greedy-seeded & Sioux Falls & Proposed (GNN, adaptive $\rho$) & 4/0 & -0.054 & [-0.095, -0.017] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Rule: shortest repair first & 32/0 & -405.244 & [-522.198, -315.121] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Rule: closed first, SPT & 32/0 & -309.036 & [-429.658, -209.904] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Rule: betweenness & 32/0 & -308.499 & [-372.180, -252.989] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Rule: flow $\times$ loss / duration & 32/0 & -119.036 & [-166.615, -80.494] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Rule: flow $\times$ loss & 32/0 & -86.825 & [-131.623, -48.262] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Exact GA & 32/0 & -17.405 & [-25.931, -9.699] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Exact GA, tuned (pop.\ 10) & 32/0 & -15.087 & [-22.982, -8.114] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Exact SA & 32/0 & -14.440 & [-21.210, -8.459] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & GNN surrogate only & 32/0 & -12.969 & [-24.007, -3.865] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Separable model: exact MIP & 32/0 & -9.660 & [-16.843, -3.804] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Separable model: WSPT rule & 32/0 & -8.987 & [-15.318, -3.611] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Greedy ($\Delta$TSTT) & 32/0 & -7.911 & [-14.352, -2.595] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & GNN, fixed $\rho$, no fine-tuning & 29/0 & -5.395 & [-9.754, -1.808] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & XGBoost, fixed $\rho$ & 29/0 & -5.381 & [-9.830, -1.694] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Greedy ($\Delta$TSTT per day) & 28/0 & -5.241 & [-11.396, -0.394] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Proposed (GNN, adaptive $\rho$) & 28/0 & -4.900 & [-9.345, -1.158] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Exact GA, tuned, greedy-seeded & 28/0 & -3.709 & [-8.174, -0.284] & $<$0.001 \\
+Proposed, greedy-seeded & Anaheim & Greedy + SA local search & 28/0 & -2.294 & [-4.737, -0.373] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Rule: shortest repair first & 8/0 & -185.723 & [-237.020, -141.823] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Rule: betweenness & 8/0 & -128.599 & [-169.671, -86.118] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Rule: closed first, SPT & 8/0 & -75.329 & [-115.917, -38.350] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Rule: flow $\times$ loss & 8/0 & -71.693 & [-162.707, -14.769] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Rule: flow $\times$ loss / duration & 8/0 & -54.380 & [-117.721, -15.628] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & GNN surrogate only & 8/0 & -11.114 & [-15.826, -5.920] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Exact SA & 8/0 & -10.837 & [-15.155, -6.357] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Exact GA, tuned (pop.\ 10) & 8/0 & -7.680 & [-10.988, -4.356] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Exact GA & 8/0 & -7.473 & [-10.949, -4.154] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Greedy ($\Delta$TSTT) & 8/0 & -4.516 & [-6.432, -2.396] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & XGBoost, fixed $\rho$ & 8/0 & -2.621 & [-3.781, -1.380] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & GNN, fixed $\rho$, no fine-tuning & 8/0 & -2.408 & [-3.417, -1.249] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Proposed (GNN, adaptive $\rho$) & 8/0 & -1.974 & [-3.147, -0.766] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Separable model: WSPT rule & 8/0 & -1.107 & [-1.702, -0.495] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Separable model: exact MIP & 5/3 & -0.888 & [-1.463, -0.329] & 0.020 \\
+Proposed, greedy-seeded & Chicago-Sketch & Greedy ($\Delta$TSTT per day) & 8/0 & -0.666 & [-1.114, -0.246] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Greedy + SA local search & 8/0 & -0.654 & [-1.104, -0.242] & $<$0.001 \\
+Proposed, greedy-seeded & Chicago-Sketch & Exact GA, tuned, greedy-seeded & 8/0 & -0.524 & [-0.951, -0.181] & $<$0.001 \\
+\bottomrule
+\end{tabular}

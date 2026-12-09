@@ -1,0 +1,33 @@
+\begin{tabular}{llp{8cm}}
+\toprule
+Method & Type & Role \\
+\midrule
+Rule: flow $\times$ loss / duration & rule & baseline: priority rule \\
+Rule: flow $\times$ loss & rule & baseline: priority rule \\
+Rule: shortest repair first & rule & baseline: priority rule \\
+Rule: betweenness & rule & baseline: priority rule \\
+Rule: closed first, SPT & rule & baseline: priority rule \\
+Greedy ($\Delta$TSTT) & greedy & baseline: myopic largest TSTT reduction \\
+Greedy ($\Delta$TSTT per day) & greedy & baseline: myopic TSTT reduction per repair day \\
+Exact SA & sa & baseline: simulated annealing, exact evaluation (course algorithm) \\
+Exact GA & ga & reference: memetic GA, exact evaluation + cache \\
+Exact GA w/o local search & ga & ablation: exact GA without SA local search \\
+GNN surrogate only & ga & baseline: fixed GNN surrogate, no exact solves in the loop (Madadi-style) \\
+XGBoost, fixed $\rho$ & ga & baseline: XGBoost pre-screening, fixed rho, no adaptation (Bosch-style model) \\
+XGBoost, adaptive $\rho$ & ga & ablation: proposed control with an XGBoost ensemble instead of the GNN \\
+GNN, fixed $\rho$ & ga & ablation: fixed rho (no adaptive rule) \\
+GNN, fixed $\rho$, no fine-tuning & ga & baseline: fixed GNN pre-screening, fixed rho, no fine-tuning \\
+Proposed (GNN, adaptive $\rho$) & ga & PROPOSED \\
+Proposed w/o fine-tuning & ga & ablation: no online fine-tuning \\
+Proposed w/o uncertainty & ga & ablation: rank agreement only (no ensemble spread, mean-based screening) \\
+Proposed w/o local search & ga & ablation: no memetic SA local search \\
+Random pre-screening & ga & ablation: random choice of the exactly evaluated share (rho fixed) \\
+Exact GA, tuned (pop.\ 10) & ga & baseline (v2): exact GA, tuned population 10 (best exact-GA setting of v1 E3) \\
+Exact GA, tuned, greedy-seeded & ga & baseline (v2): tuned exact GA seeded with the greedy-ratio schedule \\
+Greedy + SA local search & greedy\_sa & baseline (v2): greedy ratio + exact SA local search on the remaining budget \\
+Proposed, greedy-seeded & ga & variant (v2, H4): proposed method seeded with the greedy-ratio schedule \\
+Proposed, signal on new candidates & ga & variant (v2, exploratory): tau and u from non-archived candidates only \\
+Separable model: WSPT rule & additive & baseline (v2): priority rule, WSPT on equilibrium-based separable weights \\
+Separable model: exact MIP & additive & baseline (v2): exact time-indexed MIP on the separable approximation (HiGHS) \\
+\bottomrule
+\end{tabular}

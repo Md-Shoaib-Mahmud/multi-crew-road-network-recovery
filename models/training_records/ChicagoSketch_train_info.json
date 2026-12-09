@@ -1,0 +1,17 @@
+{
+  "network": "ChicagoSketch",
+  "tstt0": 18371028.116037443,
+  "penalty_per_trip": 7463.000000000001,
+  "n_train": 816,
+  "n_val": 144,
+  "n_test": 48,
+  "gnn_hidden": 64,
+  "gnn_layers": 3,
+  "gnn_train_seconds": 874.0805485248566,
+  "gnn_device": "cuda",
+  "gnn_params_per_member": 201282,
+  "gnn_inference_ms_per_state": 57.26559708515803,
+  "gnn_flow_vc_mae_test64": 0.01764591969549656,
+  "val_states_config_in_train": 0,
+  "test_states_config_in_train": 0
+}

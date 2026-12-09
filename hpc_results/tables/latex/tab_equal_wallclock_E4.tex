@@ -1,0 +1,54 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Network & Nodes & Method & Runs & Mean gap (%) & Median gap (%) & Runs $\le$1\,\% (\%) & Exact solves \\
+\midrule
+Sioux Falls, n = 14 & v1 E4 (shared) & Exact GA & 80 & 0.119 & 0.007 & 100 & 7{,}198 \\
+Sioux Falls, n = 14 & v1 E4 (shared) & Exact SA & 80 & 0.070 & 0.000 & 100 & 8{,}413 \\
+Sioux Falls, n = 14 & v1 E4 (shared) & GNN, fixed $\rho$ & 80 & 0.099 & 0.014 & 100 & 3{,}344 \\
+Sioux Falls, n = 14 & v1 E4 (shared) & Proposed (GNN, adaptive $\rho$) & 80 & 0.102 & 0.022 & 100 & 2{,}435 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & Exact GA, tuned (pop.\ 10) & 80 & 0.142 & 0.115 & 100 & 7{,}497 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & Exact SA & 80 & 0.069 & 0.000 & 100 & 8{,}650 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & Greedy ($\Delta$TSTT per day) & 4 & 0.162 & 0.098 & 100 & 105 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & Greedy + SA local search & 80 & 0.049 & 0.000 & 100 & 4{,}763 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & XGBoost, fixed $\rho$ & 80 & 0.087 & 0.000 & 100 & 3{,}871 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & GNN, fixed $\rho$ & 80 & 0.098 & 0.000 & 100 & 3{,}558 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & Proposed (GNN, adaptive $\rho$) & 80 & 0.099 & 0.022 & 100 & 2{,}576 \\
+Sioux Falls, n = 14 & v2 R5 (exclusive) & Proposed, greedy-seeded & 80 & 0.069 & 0.000 & 100 & 2{,}412 \\
+Anaheim, n = 40 & v1 E4 (shared) & Exact GA & 40 & 2.763 & 1.795 & 30 & 39{,}330 \\
+Anaheim, n = 40 & v1 E4 (shared) & Exact SA & 40 & 2.334 & 1.586 & 28 & 39{,}763 \\
+Anaheim, n = 40 & v1 E4 (shared) & GNN, fixed $\rho$ & 40 & 5.170 & 1.265 & 35 & 8{,}142 \\
+Anaheim, n = 40 & v1 E4 (shared) & Proposed (GNN, adaptive $\rho$) & 40 & 7.440 & 1.347 & 35 & 6{,}628 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & Exact GA, tuned (pop.\ 10) & 40 & 1.619 & 0.848 & 55 & 42{,}381 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & Exact SA & 40 & 2.323 & 1.586 & 28 & 40{,}892 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & Greedy ($\Delta$TSTT per day) & 4 & 6.698 & 0.839 & 50 & 820 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & Greedy + SA local search & 40 & 0.518 & 0.461 & 88 & 43{,}079 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & XGBoost, fixed $\rho$ & 40 & 0.949 & 0.168 & 75 & 22{,}311 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & GNN, fixed $\rho$ & 40 & 3.835 & 1.103 & 45 & 9{,}111 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & Proposed (GNN, adaptive $\rho$) & 40 & 4.599 & 1.272 & 40 & 7{,}481 \\
+Anaheim, n = 40 & v2 R5 (exclusive) & Proposed, greedy-seeded & 40 & 0.012 & 0.001 & 100 & 7{,}031 \\
+Chicago-Sketch, n = 20 & v1 E4 (shared) & Exact GA & 20 & 0.511 & 0.445 & 85 & 5{,}341 \\
+Chicago-Sketch, n = 20 & v1 E4 (shared) & Exact SA & 20 & 2.280 & 2.054 & 30 & 5{,}233 \\
+Chicago-Sketch, n = 20 & v1 E4 (shared) & GNN, fixed $\rho$ & 20 & 0.098 & 0.050 & 100 & 3{,}339 \\
+Chicago-Sketch, n = 20 & v1 E4 (shared) & Proposed (GNN, adaptive $\rho$) & 20 & 0.041 & 0.014 & 100 & 3{,}012 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & Exact GA, tuned (pop.\ 10) & 20 & 0.154 & 0.128 & 100 & 6{,}020 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & Exact SA & 20 & 1.338 & 1.166 & 35 & 5{,}896 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & Greedy ($\Delta$TSTT per day) & 2 & 0.503 & 0.503 & 100 & 210 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & Greedy + SA local search & 20 & 0.082 & 0.052 & 100 & 6{,}114 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & XGBoost, fixed $\rho$ & 20 & 0.092 & 0.046 & 100 & 5{,}230 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & GNN, fixed $\rho$ & 20 & 0.076 & 0.039 & 100 & 4{,}215 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & Proposed (GNN, adaptive $\rho$) & 20 & 0.038 & 0.014 & 100 & 3{,}660 \\
+Chicago-Sketch, n = 20 & v2 R5 (exclusive) & Proposed, greedy-seeded & 20 & 8.1e-04 & 0.000 & 100 & 3{,}697 \\
+Chicago-Sketch, n = 40 & v1 E4 (shared) & Exact GA & 20 & 5.383 & 4.654 & 0 & 10{,}654 \\
+Chicago-Sketch, n = 40 & v1 E4 (shared) & Exact SA & 20 & 11.008 & 10.747 & 0 & 10{,}961 \\
+Chicago-Sketch, n = 40 & v1 E4 (shared) & GNN, fixed $\rho$ & 20 & 1.352 & 1.334 & 30 & 5{,}421 \\
+Chicago-Sketch, n = 40 & v1 E4 (shared) & Proposed (GNN, adaptive $\rho$) & 20 & 1.550 & 1.410 & 30 & 4{,}690 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & Exact GA, tuned (pop.\ 10) & 20 & 3.155 & 2.945 & 0 & 12{,}301 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & Exact SA & 20 & 8.473 & 8.404 & 0 & 12{,}583 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & Greedy ($\Delta$TSTT per day) & 2 & 0.414 & 0.414 & 100 & 820 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & Greedy + SA local search & 20 & 0.328 & 0.216 & 100 & 12{,}787 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & XGBoost, fixed $\rho$ & 20 & 0.490 & 0.517 & 95 & 9{,}684 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & GNN, fixed $\rho$ & 20 & 0.785 & 0.759 & 70 & 6{,}927 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & Proposed (GNN, adaptive $\rho$) & 20 & 0.869 & 0.774 & 75 & 5{,}774 \\
+Chicago-Sketch, n = 40 & v2 R5 (exclusive) & Proposed, greedy-seeded & 20 & 0.026 & 0.008 & 100 & 6{,}442 \\
+\bottomrule
+\end{tabular}

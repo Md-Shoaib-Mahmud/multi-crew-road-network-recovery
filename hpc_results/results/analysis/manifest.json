@@ -1,0 +1,30 @@
+{
+  "v1_runs": 14184,
+  "v1_planned": 14184,
+  "v1_missing": 0,
+  "v1_complete": true,
+  "v2_runs": 9130,
+  "v2_planned": 9130,
+  "v2_missing": 0,
+  "n_runs": 23314,
+  "experiments": {
+    "E1_main": 10584,
+    "E2_ablation": 1800,
+    "E3_params": 1000,
+    "E4_wallclock": 640,
+    "E5_reference": 160,
+    "R0_regression": 14,
+    "R1_baselines": 6864,
+    "R2_lambda": 760,
+    "R3_control_signal": 200,
+    "R3_sa_tuning": 160,
+    "R5_wallclock_exclusive": 1132
+  },
+  "certified_instances": 24,
+  "best_known_instances": 60,
+  "penalty_factors": [
+    10.0,
+    50.0,
+    250.0
+  ]
+}

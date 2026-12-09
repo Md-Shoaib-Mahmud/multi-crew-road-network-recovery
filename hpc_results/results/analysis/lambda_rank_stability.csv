@@ -1,0 +1,7 @@
+scenario_id,network,penalty_factors,methods,kendall_w,best_method_by_factor
+TE_Anaheim_C20_s900003,Anaheim,3,10,0.9966329966329966,"{""10"": ""ga_gnn_adaptive_gs"", ""50"": ""ga_gnn_adaptive_gs"", ""250"": ""ga_gnn_adaptive_gs""}"
+TE_Anaheim_R20_s900002,Anaheim,3,10,0.9946127946127946,"{""10"": ""ga_gnn_adaptive_gs"", ""50"": ""ga_gnn_adaptive_gs"", ""250"": ""ga_gnn_adaptive_gs""}"
+TE_Anaheim_R40_s900004,Anaheim,3,10,0.9946127946127946,"{""10"": ""ga_gnn_adaptive_gs"", ""50"": ""ga_gnn_adaptive_gs"", ""250"": ""ga_gnn_adaptive_gs""}"
+TE_Anaheim_R40_s900006,Anaheim,3,10,0.9784511784511785,"{""10"": ""ga_gnn_adaptive_gs"", ""50"": ""ga_gnn_adaptive_gs"", ""250"": ""ga_gnn_adaptive_gs""}"
+TE_ChicagoSketch_R20_s900000,ChicagoSketch,3,10,0.9912457912457913,"{""10"": ""mip_wct_ue"", ""50"": ""mip_wct_ue"", ""250"": ""mip_wct_ue""}"
+TE_SiouxFalls_R14_s900006,SiouxFalls,3,10,0.9346801346801347,"{""10"": ""ga_gnn_adaptive_gs"", ""50"": ""ga_gnn_adaptive_gs"", ""250"": ""ga_gnn_adaptive_gs""}"

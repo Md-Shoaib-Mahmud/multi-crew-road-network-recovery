@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccc}
+\toprule
+Method & AN $n=20$, $K=1$ & SF $n=10$, $K=1$ & SF $n=10$, $K=2$ & SF $n=10$, $K=3$ & SF $n=10$, $K=4$ & SF $n=14$, $K=1$ \\
+\midrule
+Rule: flow $\times$ loss / duration & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Rule: flow $\times$ loss & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Rule: shortest repair first & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Rule: betweenness & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Rule: closed first, SPT & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Separable model: WSPT rule & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Separable model: exact MIP & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Greedy ($\Delta$TSTT) & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Greedy ($\Delta$TSTT per day) & 75.0 & 50.0 & 25.0 & 0.0 & 0.0 & 75.0 \\
+Greedy + SA local search & 75.0 & 90.8 & 36.7 & 7.5 & 30.0 & 97.5 \\
+Exact SA & 0.0 & 3.3 & 0.0 & 0.0 & 4.2 & 10.8 \\
+Exact GA & 0.0 & 5.8 & 0.0 & 2.5 & 2.5 & 22.5 \\
+Exact GA, tuned (pop.\ 10) & 0.0 & 10.8 & 0.8 & 0.8 & 10.8 & 69.2 \\
+Exact GA, tuned, greedy-seeded & 81.2 & 70.0 & 27.5 & 0.8 & 4.2 & \textbf{100.0} \\
+GNN surrogate only & 0.0 & 0.0 & 0.0 & 27.5 & 0.0 & 0.0 \\
+XGBoost, fixed $\rho$ & 70.0 & \textbf{100.0} & 67.5 & 45.0 & 36.7 & \textbf{100.0} \\
+GNN, fixed $\rho$, no fine-tuning & 58.8 & \textbf{100.0} & 70.0 & 35.0 & 35.0 & \textbf{100.0} \\
+Proposed (GNN, adaptive $\rho$) & 93.8 & 99.2 & 82.5 & 60.8 & 50.0 & \textbf{100.0} \\
+Proposed, greedy-seeded & \textbf{100.0} & \textbf{100.0} & \textbf{94.2} & \textbf{76.7} & \textbf{52.5} & \textbf{100.0} \\
+\bottomrule
+\end{tabular}

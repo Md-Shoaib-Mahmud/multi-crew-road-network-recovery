@@ -1,0 +1,28 @@
+method,name,kind,role
+rule_flow_ratio,Rule: flow × loss / duration,rule,baseline: priority rule
+rule_flow,Rule: flow × loss,rule,baseline: priority rule
+rule_spt,Rule: shortest repair first,rule,baseline: priority rule
+rule_betweenness,Rule: betweenness,rule,baseline: priority rule
+rule_closed_first_spt,"Rule: closed first, SPT",rule,baseline: priority rule
+greedy_dtstt,Greedy (ΔTSTT),greedy,baseline: myopic largest TSTT reduction
+greedy_ratio,Greedy (ΔTSTT per day),greedy,baseline: myopic TSTT reduction per repair day
+sa_exact,Exact SA,sa,"baseline: simulated annealing, exact evaluation (course algorithm)"
+ga_exact,Exact GA,ga,"reference: memetic GA, exact evaluation + cache"
+ga_exact_nols,Exact GA w/o local search,ga,ablation: exact GA without SA local search
+ga_gnn_surrogate_only,GNN surrogate only,ga,"baseline: fixed GNN surrogate, no exact solves in the loop (Madadi-style)"
+ga_tree_fixed,"XGBoost, fixed ρ",ga,"baseline: XGBoost pre-screening, fixed rho, no adaptation (Bosch-style model)"
+ga_tree_adaptive,"XGBoost, adaptive ρ",ga,ablation: proposed control with an XGBoost ensemble instead of the GNN
+ga_gnn_fixed,"GNN, fixed ρ",ga,ablation: fixed rho (no adaptive rule)
+ga_gnn_fixed_noft,"GNN, fixed ρ, no fine-tuning",ga,"baseline: fixed GNN pre-screening, fixed rho, no fine-tuning"
+ga_gnn_adaptive,"Proposed (GNN, adaptive ρ)",ga,PROPOSED
+ga_gnn_adaptive_noft,Proposed w/o fine-tuning,ga,ablation: no online fine-tuning
+ga_gnn_adaptive_nounc,Proposed w/o uncertainty,ga,"ablation: rank agreement only (no ensemble spread, mean-based screening)"
+ga_gnn_adaptive_nols,Proposed w/o local search,ga,ablation: no memetic SA local search
+ga_random_prescreen,Random pre-screening,ga,ablation: random choice of the exactly evaluated share (rho fixed)
+ga_exact_p10,"Exact GA, tuned (pop. 10)",ga,"baseline (v2): exact GA, tuned population 10 (best exact-GA setting of v1 E3)"
+ga_exact_p10_gs,"Exact GA, tuned, greedy-seeded",ga,baseline (v2): tuned exact GA seeded with the greedy-ratio schedule
+greedy_ratio_sa,Greedy + SA local search,greedy_sa,baseline (v2): greedy ratio + exact SA local search on the remaining budget
+ga_gnn_adaptive_gs,"Proposed, greedy-seeded",ga,"variant (v2, H4): proposed method seeded with the greedy-ratio schedule"
+ga_gnn_adaptive_novel,"Proposed, signal on new candidates",ga,"variant (v2, exploratory): tau and u from non-archived candidates only"
+rule_wspt_ue,Separable model: WSPT rule,additive,"baseline (v2): priority rule, WSPT on equilibrium-based separable weights"
+mip_wct_ue,Separable model: exact MIP,additive,baseline (v2): exact time-indexed MIP on the separable approximation (HiGHS)

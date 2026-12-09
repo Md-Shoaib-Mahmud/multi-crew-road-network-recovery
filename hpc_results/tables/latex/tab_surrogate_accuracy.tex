@@ -1,0 +1,24 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Network & Test states & Model & States & $R^2$ (asinh $y$) & Median rel. error & Kendall $\tau$ & $\pm2\sigma$ coverage \\
+\midrule
+Sioux Falls & all & GNN ensemble & 320 & 0.942 & 0.194 & 0.894 & 0.73 \\
+Sioux Falls & all & XGBoost ensemble & 320 & 0.902 & 0.167 & 0.910 & 0.38 \\
+Sioux Falls & all & Ridge (global features) & 320 & 0.763 & 0.459 & 0.843 & -- \\
+Sioux Falls & unseen configurations & GNN ensemble & 282 & 0.933 & 0.175 & 0.874 & 0.70 \\
+Sioux Falls & unseen configurations & XGBoost ensemble & 282 & 0.884 & 0.169 & 0.888 & 0.39 \\
+Sioux Falls & unseen configurations & Ridge (global features) & 282 & 0.723 & 0.385 & 0.815 & -- \\
+Anaheim & all & GNN ensemble & 240 & 0.973 & 0.072 & 0.914 & 0.77 \\
+Anaheim & all & XGBoost ensemble & 240 & 0.693 & 0.196 & 0.887 & 0.26 \\
+Anaheim & all & Ridge (global features) & 240 & 0.244 & 0.312 & 0.855 & -- \\
+Anaheim & unseen configurations & GNN ensemble & 239 & 0.972 & 0.072 & 0.913 & 0.77 \\
+Anaheim & unseen configurations & XGBoost ensemble & 239 & 0.692 & 0.195 & 0.885 & 0.26 \\
+Anaheim & unseen configurations & Ridge (global features) & 239 & 0.243 & 0.312 & 0.854 & -- \\
+Chicago-Sketch & all & GNN ensemble & 48 & 0.670 & 0.223 & 0.886 & 0.33 \\
+Chicago-Sketch & all & XGBoost ensemble & 48 & 0.542 & 0.258 & 0.892 & 0.15 \\
+Chicago-Sketch & all & Ridge (global features) & 48 & 0.558 & 0.293 & 0.902 & -- \\
+Chicago-Sketch & unseen configurations & GNN ensemble & 48 & 0.670 & 0.223 & 0.886 & 0.33 \\
+Chicago-Sketch & unseen configurations & XGBoost ensemble & 48 & 0.542 & 0.258 & 0.892 & 0.15 \\
+Chicago-Sketch & unseen configurations & Ridge (global features) & 48 & 0.558 & 0.293 & 0.902 & -- \\
+\bottomrule
+\end{tabular}

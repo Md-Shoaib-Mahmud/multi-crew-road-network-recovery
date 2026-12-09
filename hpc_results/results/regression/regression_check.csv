@@ -1,0 +1,15 @@
+network,scenario_id,K,method,seed,found_in_v1,identical_schedule,identical_n_exact,identical_generations,identical_loss,loss_rel_diff,loss_v1,loss_v2,passed
+Anaheim,TE_Anaheim_C20_s900001,4,greedy_ratio,0,True,True,True,True,True,0.0,860214.7458192243,860214.7458192243,True
+Anaheim,TE_Anaheim_C20_s900001,4,ga_gnn_fixed_noft,1,True,True,True,True,True,0.0,871233.3295416711,871233.3295416711,True
+Anaheim,TE_Anaheim_R20_s900002,1,sa_exact,3,True,True,True,True,True,0.0,9307873.384740796,9307873.384740796,True
+Anaheim,TE_Anaheim_R40_s900004,2,ga_exact,0,True,True,True,True,True,0.0,257953665.84910172,257953665.84910172,True
+Anaheim,TE_Anaheim_R40_s900004,2,ga_gnn_adaptive,0,True,True,True,True,True,0.0,252059581.18898356,252059581.18898356,True
+ChicagoSketch,TE_ChicagoSketch_R20_s900000,2,ga_exact,0,True,True,True,True,True,0.0,541407900.9781665,541407900.9781665,True
+ChicagoSketch,TE_ChicagoSketch_R20_s900000,2,ga_gnn_adaptive,0,True,True,True,True,True,0.0,532947027.98748153,532947027.98748153,True
+SiouxFalls,TE_SiouxFalls_R10_s900000,2,ga_exact,0,True,True,True,True,True,0.0,429856921.158242,429856921.158242,True
+SiouxFalls,TE_SiouxFalls_R10_s900000,2,ga_gnn_adaptive,0,True,True,True,True,True,0.0,426478314.27542496,426478314.27542496,True
+SiouxFalls,TE_SiouxFalls_R10_s900000,2,sa_exact,0,True,True,True,True,True,0.0,428138692.1112267,428138692.1112267,True
+SiouxFalls,TE_SiouxFalls_R10_s900000,2,greedy_ratio,0,True,True,True,True,True,0.0,430977188.7718843,430977188.7718843,True
+SiouxFalls,TE_SiouxFalls_R10_s900000,4,ga_tree_fixed,2,True,True,True,True,True,0.0,307681218.798127,307681218.798127,True
+SiouxFalls,TE_SiouxFalls_R10_s900000,3,ga_gnn_adaptive,5,True,True,True,True,True,0.0,346576029.8653741,346576029.8653741,True
+SiouxFalls,TE_SiouxFalls_R14_s900006,2,ga_gnn_adaptive,1,True,True,True,True,True,0.0,1931649143.205193,1931649143.205193,True

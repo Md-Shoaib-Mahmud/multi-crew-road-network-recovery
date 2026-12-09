@@ -1,0 +1,63 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Network & Approach & Method & Mean gap (\%) & Median gap (\%) & Optimum/BK reached (\%) & Exact solves & Time (s) \\
+\midrule
+Sioux Falls & priority rule & Rule: flow $\times$ loss / duration & 31.236 & 30.005 & 0.0 & 0 & 1.5e-04 \\
+Sioux Falls & priority rule & Rule: flow $\times$ loss & 34.572 & 23.325 & 0.0 & 0 & 9.3e-05 \\
+Sioux Falls & priority rule & Rule: shortest repair first & 51.978 & 45.517 & 0.0 & 0 & 6.9e-05 \\
+Sioux Falls & priority rule & Rule: betweenness & 80.296 & 63.595 & 0.0 & 0 & 1.8e-03 \\
+Sioux Falls & priority rule & Rule: closed first, SPT & 63.441 & 56.995 & 0.0 & 0 & 8.2e-05 \\
+Sioux Falls & separable model: WSPT rule & Separable model: WSPT rule & 12.119 & 8.166 & 0.0 & 25 & 0.3 \\
+Sioux Falls & separable model: exact MIP & Separable model: exact MIP & 13.815 & 9.440 & 0.0 & 25 & 0.3 \\
+Sioux Falls & greedy (exact UE) & Greedy ($\Delta$TSTT) & 22.837 & 11.318 & 0.0 & 80 & 0.6 \\
+Sioux Falls & greedy (exact UE) & Greedy ($\Delta$TSTT per day) & 2.048 & 0.626 & 21.9 & 80 & 0.6 \\
+Sioux Falls & greedy + local search (exact UE) & Greedy + SA local search & 0.166 & 0.043 & 39.2 & 1{,}199 & 7.7 \\
+Sioux Falls & metaheuristic (exact UE) & Exact SA & 1.081 & 0.700 & 2.9 & 1{,}199 & 7.7 \\
+Sioux Falls & metaheuristic (exact UE) & Exact GA & 1.346 & 0.956 & 4.5 & 1{,}200 & 8.6 \\
+Sioux Falls & metaheuristic (exact UE) & Exact GA, tuned (pop.\ 10) & 0.952 & 0.605 & 12.4 & 1{,}200 & 8.4 \\
+Sioux Falls & metaheuristic (exact UE), greedy-seeded & Exact GA, tuned, greedy-seeded & 0.368 & 0.115 & 31.9 & 1{,}200 & 8.4 \\
+Sioux Falls & surrogate only & GNN surrogate only & 5.350 & 4.140 & 3.4 & 16 & 6.0 \\
+Sioux Falls & surrogate-screened metaheuristic & XGBoost, fixed $\rho$ & 0.129 & 0.000 & 56.4 & 1{,}199 & 15.7 \\
+Sioux Falls & surrogate-screened metaheuristic & GNN, fixed $\rho$, no fine-tuning & 0.130 & 0.000 & 56.0 & 1{,}199 & 18.7 \\
+Sioux Falls & surrogate-screened metaheuristic (proposed) & Proposed (GNN, adaptive $\rho$) & 0.096 & 0.000 & 65.0 & 1{,}199 & 29.3 \\
+Sioux Falls & surrogate-screened metaheuristic (proposed, greedy-seeded) & Proposed, greedy-seeded & 0.042 & 0.000 & 77.0 & 1{,}199 & 31.9 \\
+Anaheim & priority rule & Rule: flow $\times$ loss / duration & 119.847 & 60.498 & 0.0 & 0 & 2.1e-04 \\
+Anaheim & priority rule & Rule: flow $\times$ loss & 87.636 & 34.624 & 0.0 & 0 & 1.6e-04 \\
+Anaheim & priority rule & Rule: shortest repair first & 406.054 & 302.098 & 0.0 & 0 & 1.4e-04 \\
+Anaheim & priority rule & Rule: betweenness & 309.310 & 261.874 & 0.0 & 0 & 0.4 \\
+Anaheim & priority rule & Rule: closed first, SPT & 309.847 & 169.454 & 0.0 & 0 & 1.8e-04 \\
+Anaheim & separable model: WSPT rule & Separable model: WSPT rule & 9.797 & 1.009 & 0.0 & 61 & 1.1 \\
+Anaheim & separable model: exact MIP & Separable model: exact MIP & 10.470 & 0.956 & 0.0 & 61 & 1.3 \\
+Anaheim & greedy (exact UE) & Greedy ($\Delta$TSTT) & 8.721 & 2.021 & 0.0 & 515 & 7.8 \\
+Anaheim & greedy (exact UE) & Greedy ($\Delta$TSTT per day) & 6.052 & 0.236 & 12.5 & 515 & 8.0 \\
+Anaheim & greedy + local search (exact UE) & Greedy + SA local search & 3.105 & 0.110 & 12.5 & 2{,}994 & 46.9 \\
+Anaheim & metaheuristic (exact UE) & Exact SA & 15.251 & 5.960 & 0.0 & 2{,}994 & 49.2 \\
+Anaheim & metaheuristic (exact UE) & Exact GA & 18.216 & 7.729 & 0.0 & 2{,}997 & 52.5 \\
+Anaheim & metaheuristic (exact UE) & Exact GA, tuned (pop.\ 10) & 15.897 & 6.577 & 0.0 & 2{,}999 & 51.3 \\
+Anaheim & metaheuristic (exact UE), greedy-seeded & Exact GA, tuned, greedy-seeded & 4.520 & 0.071 & 13.3 & 2{,}998 & 49.8 \\
+Anaheim & surrogate only & GNN surrogate only & 13.779 & 3.414 & 0.0 & 33 & 341.7 \\
+Anaheim & surrogate-screened metaheuristic & XGBoost, fixed $\rho$ & 6.192 & 0.721 & 9.1 & 2{,}996 & 80.3 \\
+Anaheim & surrogate-screened metaheuristic & GNN, fixed $\rho$, no fine-tuning & 6.205 & 0.495 & 7.5 & 2{,}997 & 208.8 \\
+Anaheim & surrogate-screened metaheuristic (proposed) & Proposed (GNN, adaptive $\rho$) & 5.710 & 0.237 & 12.2 & 2{,}995 & 283.0 \\
+Anaheim & surrogate-screened metaheuristic (proposed, greedy-seeded) & Proposed, greedy-seeded & 0.810 & 0.011 & 28.7 & 2{,}996 & 284.7 \\
+Chicago-Sketch & priority rule & Rule: flow $\times$ loss / duration & 54.442 & 20.386 & 0.0 & 0 & 3.3e-04 \\
+Chicago-Sketch & priority rule & Rule: flow $\times$ loss & 71.755 & 17.220 & 0.0 & 0 & 2.2e-04 \\
+Chicago-Sketch & priority rule & Rule: shortest repair first & 185.784 & 190.291 & 0.0 & 0 & 1.9e-04 \\
+Chicago-Sketch & priority rule & Rule: betweenness & 128.661 & 140.036 & 0.0 & 0 & 3.7 \\
+Chicago-Sketch & priority rule & Rule: closed first, SPT & 75.391 & 61.505 & 0.0 & 0 & 2.1e-04 \\
+Chicago-Sketch & separable model: WSPT rule & Separable model: WSPT rule & 1.169 & 1.336 & 0.0 & 61 & 60.5 \\
+Chicago-Sketch & separable model: exact MIP & Separable model: exact MIP & 0.950 & 1.050 & 12.5 & 61 & 60.9 \\
+Chicago-Sketch & greedy (exact UE) & Greedy ($\Delta$TSTT) & 4.578 & 4.836 & 0.0 & 515 & 473.0 \\
+Chicago-Sketch & greedy (exact UE) & Greedy ($\Delta$TSTT per day) & 0.728 & 0.725 & 0.0 & 515 & 450.2 \\
+Chicago-Sketch & greedy + local search (exact UE) & Greedy + SA local search & 0.716 & 0.645 & 0.0 & 2{,}394 & 2{,}164.7 \\
+Chicago-Sketch & metaheuristic (exact UE) & Exact SA & 10.899 & 11.732 & 0.0 & 2{,}394 & 2{,}310.8 \\
+Chicago-Sketch & metaheuristic (exact UE) & Exact GA & 7.535 & 7.377 & 0.0 & 2{,}398 & 2{,}410.7 \\
+Chicago-Sketch & metaheuristic (exact UE) & Exact GA, tuned (pop.\ 10) & 7.742 & 8.337 & 0.0 & 2{,}398 & 2{,}325.8 \\
+Chicago-Sketch & metaheuristic (exact UE), greedy-seeded & Exact GA, tuned, greedy-seeded & 0.586 & 0.426 & 0.0 & 2{,}399 & 2{,}278.3 \\
+Chicago-Sketch & surrogate only & GNN surrogate only & 11.176 & 12.485 & 0.0 & 34 & 2{,}785.2 \\
+Chicago-Sketch & surrogate-screened metaheuristic & XGBoost, fixed $\rho$ & 2.683 & 3.004 & 0.0 & 2{,}397 & 2{,}829.7 \\
+Chicago-Sketch & surrogate-screened metaheuristic & GNN, fixed $\rho$, no fine-tuning & 2.470 & 2.357 & 0.0 & 2{,}396 & 3{,}719.0 \\
+Chicago-Sketch & surrogate-screened metaheuristic (proposed) & Proposed (GNN, adaptive $\rho$) & 2.036 & 1.637 & 0.0 & 2{,}395 & 4{,}351.5 \\
+Chicago-Sketch & surrogate-screened metaheuristic (proposed, greedy-seeded) & Proposed, greedy-seeded & 0.062 & 0.016 & 11.2 & 2{,}396 & 3{,}919.0 \\
+\bottomrule
+\end{tabular}

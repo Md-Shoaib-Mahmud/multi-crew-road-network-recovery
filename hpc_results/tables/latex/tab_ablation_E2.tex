@@ -1,0 +1,15 @@
+\begin{tabular}{lcc}
+\toprule
+Method & Sioux Falls, $n=14$ & Anaheim, $n=40$ \\
+\midrule
+Exact GA w/o local search & 2.81 (2.16) & 38.24 (35.28) \\
+Exact GA & 1.21 (1.10) & 27.20 (27.59) \\
+Random pre-screening & 0.49 (0.61) & 20.91 (24.32) \\
+GNN, fixed $\rho$ & 0.14 (0.19) & 11.81 (18.80) \\
+Proposed w/o fine-tuning & \textbf{0.11 (0.15)} & 13.11 (19.28) \\
+Proposed w/o uncertainty & 0.14 (0.19) & 11.07 (17.22) \\
+Proposed w/o local search & 0.16 (0.22) & 8.76 (14.26) \\
+XGBoost, adaptive $\rho$ & 0.12 (0.17) & \textbf{7.98 (14.11)} \\
+Proposed (GNN, adaptive $\rho$) & 0.12 (0.15) & 9.77 (17.38) \\
+\bottomrule
+\end{tabular}

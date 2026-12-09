@@ -1,0 +1,17 @@
+{
+  "network": "SiouxFalls",
+  "tstt0": 7480224.377410149,
+  "penalty_per_trip": 1150.0,
+  "n_train": 5100,
+  "n_val": 900,
+  "n_test": 320,
+  "gnn_hidden": 64,
+  "gnn_layers": 3,
+  "gnn_train_seconds": 1949.021184206009,
+  "gnn_device": "cuda",
+  "gnn_params_per_member": 201090,
+  "gnn_inference_ms_per_state": 1.5561164402570882,
+  "gnn_flow_vc_mae_test64": 0.1760324239730835,
+  "val_states_config_in_train": 140,
+  "test_states_config_in_train": 38
+}

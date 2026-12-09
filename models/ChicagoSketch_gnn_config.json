@@ -1,0 +1,39 @@
+{
+  "network": "ChicagoSketch",
+  "hidden": 64,
+  "layers": 3,
+  "val_z_mse": 0.0642750130759345,
+  "cpu_ms_per_state_member": 25.249942187656416,
+  "cost_source": "gnn_cpu_cost.csv (batch 64, single thread)",
+  "rule": "min CPU cost among configs within 5% of the best mean validation z-MSE",
+  "grid": [
+    {
+      "hidden": 32,
+      "layers": 3,
+      "val_z_mse": 0.07101355989774065,
+      "val_z_mse_sd": 0.0009327050745629214,
+      "cpu_ms": 11.574482812648055
+    },
+    {
+      "hidden": 32,
+      "layers": 4,
+      "val_z_mse": 0.07915506760279334,
+      "val_z_mse_sd": 0.006367573970924905,
+      "cpu_ms": 14.415815625397954
+    },
+    {
+      "hidden": 64,
+      "layers": 3,
+      "val_z_mse": 0.0642750130759345,
+      "val_z_mse_sd": 0.001448474791723425,
+      "cpu_ms": 25.249942187656416
+    },
+    {
+      "hidden": 64,
+      "layers": 4,
+      "val_z_mse": 0.06211928195423545,
+      "val_z_mse_sd": 0.0009159868246535306,
+      "cpu_ms": 32.198696873820154
+    }
+  ]
+}

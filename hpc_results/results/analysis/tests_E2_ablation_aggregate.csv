@@ -1,0 +1,17 @@
+experiment,network,method_a,method_b,n_instances,n_pairs,n_ties,p,rank_biserial,median_diff,a12_instances,p_holm
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_exact,4,4,0,0.125,1.0,-13.10558781615481,0.6875,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_exact_nols,4,4,0,0.125,1.0,-30.063963513777317,0.75,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_gnn_fixed,4,4,0,0.125,1.0,-0.3738392963395958,0.625,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_gnn_adaptive_noft,4,4,0,0.125,1.0,-1.5753027549764491,0.6875,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_gnn_adaptive_nounc,4,4,0,0.375,0.6,-0.1300079458650515,0.5625,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_gnn_adaptive_nols,4,4,0,0.875,-0.2,0.012644312945746417,0.5,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_random_prescreen,4,4,0,0.125,1.0,-7.583140846473507,0.6875,1.0
+E2_ablation,Anaheim,ga_gnn_adaptive,ga_tree_adaptive,4,4,0,0.25,-0.8,0.29873815607754395,0.4375,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_exact,4,4,0,0.125,1.0,-0.6234177311962119,1.0,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_exact_nols,4,4,0,0.125,1.0,-2.379714851190319,1.0,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_gnn_fixed,4,4,2,1.0,0.1,0.0,0.5,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_gnn_adaptive_noft,4,4,2,1.0,0.1,0.0,0.5,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_gnn_adaptive_nounc,4,4,2,1.0,0.1,0.0,0.46875,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_gnn_adaptive_nols,4,4,3,1.0,0.4,0.0,0.53125,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_random_prescreen,4,4,1,0.25,0.9,-0.12242829911778816,0.84375,1.0
+E2_ablation,SiouxFalls,ga_gnn_adaptive,ga_tree_adaptive,4,4,4,1.0,0.0,0.0,0.5,1.0

@@ -1,0 +1,72 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Network & Damage & Method & Runs & Mean (%) & Median (%) & 90th pct. (%) & Worst (%) \\
+\midrule
+Sioux Falls & clustered & Greedy ($\Delta$TSTT per day) & 16 & 1.371 & 0.626 & 3.262 & 4.61 \\
+Sioux Falls & clustered & Greedy + SA local search & 480 & 0.150 & 0.039 & 0.333 & 2.06 \\
+Sioux Falls & clustered & Exact SA & 480 & 0.966 & 0.618 & 2.344 & 6.98 \\
+Sioux Falls & clustered & Exact GA & 480 & 1.438 & 0.981 & 3.445 & 9.19 \\
+Sioux Falls & clustered & Exact GA, tuned (pop.\ 10) & 480 & 1.008 & 0.657 & 2.570 & 9.45 \\
+Sioux Falls & clustered & Exact GA, tuned, greedy-seeded & 480 & 0.326 & 0.075 & 1.022 & 2.75 \\
+Sioux Falls & clustered & GNN surrogate only & 480 & 6.935 & 4.880 & 18.033 & 19.60 \\
+Sioux Falls & clustered & XGBoost, fixed $\rho$ & 480 & 0.140 & 0.000 & 0.591 & 1.72 \\
+Sioux Falls & clustered & GNN, fixed $\rho$, no fine-tuning & 480 & 0.138 & 0.000 & 0.591 & 1.72 \\
+Sioux Falls & clustered & Proposed (GNN, adaptive $\rho$) & 480 & 0.104 & 0.000 & 0.378 & 3.10 \\
+Sioux Falls & clustered & Proposed, greedy-seeded & 480 & 0.044 & 0.000 & 0.115 & 0.89 \\
+Sioux Falls & random & Greedy ($\Delta$TSTT per day) & 16 & 2.725 & 0.754 & 8.071 & 12.76 \\
+Sioux Falls & random & Greedy + SA local search & 480 & 0.183 & 0.046 & 0.464 & 3.38 \\
+Sioux Falls & random & Exact SA & 480 & 1.195 & 0.768 & 2.849 & 7.49 \\
+Sioux Falls & random & Exact GA & 480 & 1.255 & 0.917 & 2.917 & 7.08 \\
+Sioux Falls & random & Exact GA, tuned (pop.\ 10) & 480 & 0.896 & 0.560 & 2.205 & 5.44 \\
+Sioux Falls & random & Exact GA, tuned, greedy-seeded & 480 & 0.409 & 0.168 & 1.094 & 3.48 \\
+Sioux Falls & random & GNN surrogate only & 480 & 3.765 & 3.248 & 8.213 & 9.06 \\
+Sioux Falls & random & XGBoost, fixed $\rho$ & 480 & 0.118 & 0.000 & 0.281 & 3.38 \\
+Sioux Falls & random & GNN, fixed $\rho$, no fine-tuning & 480 & 0.123 & 0.000 & 0.349 & 2.38 \\
+Sioux Falls & random & Proposed (GNN, adaptive $\rho$) & 480 & 0.088 & 0.000 & 0.258 & 2.17 \\
+Sioux Falls & random & Proposed, greedy-seeded & 480 & 0.041 & 0.000 & 0.139 & 0.93 \\
+Anaheim & clustered & Greedy ($\Delta$TSTT per day) & 16 & 11.735 & 0.663 & 47.107 & 86.04 \\
+Anaheim & clustered & Greedy + SA local search & 320 & 5.850 & 0.633 & 30.885 & 64.87 \\
+Anaheim & clustered & Exact SA & 320 & 21.118 & 10.554 & 67.039 & 125.76 \\
+Anaheim & clustered & Exact GA & 320 & 25.227 & 9.059 & 88.245 & 134.05 \\
+Anaheim & clustered & Exact GA, tuned (pop.\ 10) & 320 & 22.168 & 7.662 & 82.984 & 120.67 \\
+Anaheim & clustered & Exact GA, tuned, greedy-seeded & 320 & 8.742 & 0.309 & 47.348 & 80.23 \\
+Anaheim & clustered & GNN surrogate only & 320 & 24.681 & 4.925 & 104.017 & 154.80 \\
+Anaheim & clustered & XGBoost, fixed $\rho$ & 320 & 10.780 & 1.248 & 41.685 & 117.39 \\
+Anaheim & clustered & GNN, fixed $\rho$, no fine-tuning & 320 & 10.421 & 1.960 & 45.343 & 106.15 \\
+Anaheim & clustered & Proposed (GNN, adaptive $\rho$) & 320 & 10.327 & 1.134 & 45.057 & 102.67 \\
+Anaheim & clustered & Proposed, greedy-seeded & 320 & 1.565 & 0.026 & 1.057 & 40.82 \\
+Anaheim & random & Greedy ($\Delta$TSTT per day) & 16 & 0.368 & 0.051 & 0.859 & 2.36 \\
+Anaheim & random & Greedy + SA local search & 320 & 0.360 & 0.051 & 0.970 & 2.36 \\
+Anaheim & random & Exact SA & 320 & 9.383 & 5.012 & 24.070 & 60.08 \\
+Anaheim & random & Exact GA & 320 & 11.205 & 6.574 & 25.461 & 70.38 \\
+Anaheim & random & Exact GA, tuned (pop.\ 10) & 320 & 9.626 & 5.985 & 19.535 & 68.91 \\
+Anaheim & random & Exact GA, tuned, greedy-seeded & 320 & 0.298 & 0.035 & 0.943 & 2.36 \\
+Anaheim & random & GNN surrogate only & 320 & 2.878 & 3.377 & 5.110 & 10.39 \\
+Anaheim & random & XGBoost, fixed $\rho$ & 320 & 1.603 & 0.501 & 5.015 & 13.40 \\
+Anaheim & random & GNN, fixed $\rho$, no fine-tuning & 320 & 1.988 & 0.330 & 7.053 & 13.90 \\
+Anaheim & random & Proposed (GNN, adaptive $\rho$) & 320 & 1.093 & 0.132 & 3.875 & 7.28 \\
+Anaheim & random & Proposed, greedy-seeded & 320 & 0.055 & 0.002 & 0.057 & 1.38 \\
+Chicago-Sketch & clustered & Greedy ($\Delta$TSTT per day) & 4 & 0.937 & 0.897 & 1.213 & 1.31 \\
+Chicago-Sketch & clustered & Greedy + SA local search & 40 & 0.917 & 0.882 & 1.310 & 1.31 \\
+Chicago-Sketch & clustered & Exact SA & 40 & 11.637 & 11.899 & 17.962 & 18.54 \\
+Chicago-Sketch & clustered & Exact GA & 40 & 7.795 & 7.992 & 12.295 & 16.71 \\
+Chicago-Sketch & clustered & Exact GA, tuned (pop.\ 10) & 40 & 7.913 & 8.472 & 13.742 & 17.27 \\
+Chicago-Sketch & clustered & Exact GA, tuned, greedy-seeded & 40 & 0.694 & 0.645 & 1.160 & 1.31 \\
+Chicago-Sketch & clustered & GNN surrogate only & 40 & 15.044 & 15.650 & 22.661 & 23.97 \\
+Chicago-Sketch & clustered & XGBoost, fixed $\rho$ & 40 & 2.911 & 3.139 & 4.668 & 6.05 \\
+Chicago-Sketch & clustered & GNN, fixed $\rho$, no fine-tuning & 40 & 3.210 & 2.727 & 5.994 & 7.06 \\
+Chicago-Sketch & clustered & Proposed (GNN, adaptive $\rho$) & 40 & 2.303 & 1.734 & 5.085 & 6.58 \\
+Chicago-Sketch & clustered & Proposed, greedy-seeded & 40 & 0.098 & 0.040 & 0.354 & 0.45 \\
+Chicago-Sketch & random & Greedy ($\Delta$TSTT per day) & 4 & 0.518 & 0.020 & 1.418 & 2.02 \\
+Chicago-Sketch & random & Greedy + SA local search & 40 & 0.515 & 0.020 & 2.017 & 2.02 \\
+Chicago-Sketch & random & Exact SA & 40 & 10.161 & 10.996 & 21.519 & 22.76 \\
+Chicago-Sketch & random & Exact GA & 40 & 7.275 & 4.594 & 15.820 & 19.75 \\
+Chicago-Sketch & random & Exact GA, tuned (pop.\ 10) & 40 & 7.571 & 7.454 & 16.198 & 18.39 \\
+Chicago-Sketch & random & Exact GA, tuned, greedy-seeded & 40 & 0.477 & 0.017 & 1.987 & 2.02 \\
+Chicago-Sketch & random & GNN surrogate only & 40 & 7.307 & 6.208 & 15.721 & 19.06 \\
+Chicago-Sketch & random & XGBoost, fixed $\rho$ & 40 & 2.455 & 1.488 & 5.333 & 6.40 \\
+Chicago-Sketch & random & GNN, fixed $\rho$, no fine-tuning & 40 & 1.731 & 1.149 & 4.087 & 5.03 \\
+Chicago-Sketch & random & Proposed (GNN, adaptive $\rho$) & 40 & 1.768 & 0.897 & 4.261 & 5.62 \\
+Chicago-Sketch & random & Proposed, greedy-seeded & 40 & 0.026 & 0.008 & 0.095 & 0.11 \\
+\bottomrule
+\end{tabular}

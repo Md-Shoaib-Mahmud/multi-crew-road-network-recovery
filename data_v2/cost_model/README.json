@@ -1,0 +1,7 @@
+{
+ "source": "ISE571_COMPLETE_14184_RUNS/FINAL_REVIEW/results/analysis/runs_all.csv (v1 HPC study, KFUPM cluster, AMD EPYC 9334 nodes, 28-core array tasks, shared nodes)",
+ "rows": 335,
+ "runs": 14184,
+ "use": "load balancing and resource estimates of the v2 plan only; never a result",
+ "note": "wall_s = actual wall-clock of a run (cache hits are not re-solved); total_s = overhead + charged solve time (recorded solve time of every state the run paid for)"
+}

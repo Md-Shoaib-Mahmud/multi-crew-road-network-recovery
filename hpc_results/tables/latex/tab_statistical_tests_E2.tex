@@ -1,0 +1,22 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+Network & Comparator & Instances & Median $\Delta$gap (pp) & $r$ & $A_{12}$ & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+Sioux Falls & Exact GA & 4 & -0.623 & 1.00 & 1.00 & 0.125 & 1.000 \\
+Sioux Falls & Exact GA w/o local search & 4 & -2.380 & 1.00 & 1.00 & 0.125 & 1.000 \\
+Sioux Falls & GNN, fixed $\rho$ & 4 & 0.000 & 0.10 & 0.50 & 1.000 & 1.000 \\
+Sioux Falls & Proposed w/o fine-tuning & 4 & 0.000 & 0.10 & 0.50 & 1.000 & 1.000 \\
+Sioux Falls & Proposed w/o uncertainty & 4 & 0.000 & 0.10 & 0.47 & 1.000 & 1.000 \\
+Sioux Falls & Proposed w/o local search & 4 & 0.000 & 0.40 & 0.53 & 1.000 & 1.000 \\
+Sioux Falls & Random pre-screening & 4 & -0.122 & 0.90 & 0.84 & 0.250 & 1.000 \\
+Sioux Falls & XGBoost, adaptive $\rho$ & 4 & 0.000 & 0.00 & 0.50 & 1.000 & 1.000 \\
+Anaheim & Exact GA & 4 & -13.106 & 1.00 & 0.69 & 0.125 & 1.000 \\
+Anaheim & Exact GA w/o local search & 4 & -30.064 & 1.00 & 0.75 & 0.125 & 1.000 \\
+Anaheim & GNN, fixed $\rho$ & 4 & -0.374 & 1.00 & 0.62 & 0.125 & 1.000 \\
+Anaheim & Proposed w/o fine-tuning & 4 & -1.575 & 1.00 & 0.69 & 0.125 & 1.000 \\
+Anaheim & Proposed w/o uncertainty & 4 & -0.130 & 0.60 & 0.56 & 0.375 & 1.000 \\
+Anaheim & Proposed w/o local search & 4 & 0.013 & -0.20 & 0.50 & 0.875 & 1.000 \\
+Anaheim & Random pre-screening & 4 & -7.583 & 1.00 & 0.69 & 0.125 & 1.000 \\
+Anaheim & XGBoost, adaptive $\rho$ & 4 & 0.299 & -0.80 & 0.44 & 0.250 & 1.000 \\
+\bottomrule
+\end{tabular}

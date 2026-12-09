@@ -1,0 +1,10 @@
+# downloaded data (not redistributed; scripts/download_data.py)
+data/raw/
+# everything the notebook and the scripts write
+outputs/
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.part

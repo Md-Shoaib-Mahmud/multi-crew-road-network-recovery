@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code, models or archived results, please cite the paper below."
+title: "Adaptive Surrogate-Assisted Memetic Search for Multi-Crew Road Recovery under User Equilibrium: code, models and archived results"
+type: software
+license: MIT
+authors:
+  - family-names: Mahmud
+    given-names: Md Shoaib
+    affiliation: "Department of Industrial and Systems Engineering, King Fahd University of Petroleum and Minerals"
+  - family-names: Saad
+    given-names: Salman Ibrahim
+    affiliation: "Department of Industrial and Systems Engineering, King Fahd University of Petroleum and Minerals"
+  - family-names: Islam
+    given-names: A I M Johurul
+    affiliation: "Department of Industrial and Systems Engineering, King Fahd University of Petroleum and Minerals"
+date-released: "2026-12-06"
+repository-code: "https://github.com/Md-Shoaib-Mahmud/multi-crew-road-network-recovery"
+keywords:
+  - disaster recovery
+  - crew scheduling
+  - user equilibrium
+  - surrogate-assisted optimization
+  - graph neural networks
+  - memetic algorithm
+preferred-citation:
+  type: report
+  title: "Adaptive Surrogate-Assisted Memetic Search for Multi-Crew Road Recovery under User Equilibrium"
+  authors:
+    - family-names: Mahmud
+      given-names: Md Shoaib
+    - family-names: Saad
+      given-names: Salman Ibrahim
+    - family-names: Islam
+      given-names: A I M Johurul
+  institution:
+    name: "King Fahd University of Petroleum and Minerals"
+  notes: "ISE 571 term paper"
+  year: 2026
+references:
+  - type: data
+    title: "Transportation Networks for Research"
+    authors:
+      - name: "Transportation Networks for Research Core Team"
+    url: "https://github.com/bstabler/TransportationNetworks"
+    notes: "Commit d1639b4ef218c17928ba573e806ddf8ba5e7ae6d; academic research use, cite the source."

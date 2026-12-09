@@ -1,0 +1,4 @@
+network,nodes,links,zones,segments,damage_eligible_segments,od_pairs_positive,total_demand,time_unit
+SiouxFalls,24,76,24,38,38,528,360600.0,0.01 h (README: often viewed as minutes)
+Anaheim,416,914,38,634,568,1406,104694.4,minutes
+ChicagoSketch,933,2950,387,1475,1088,93135,1137493.44,minutes

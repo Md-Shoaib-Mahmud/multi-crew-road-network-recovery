@@ -1,0 +1,10 @@
+experiment,network,method_a,method_b,n_instances,n_pairs,n_ties,p,rank_biserial,median_diff,a12_instances,p_holm
+E4_wallclock,Anaheim,ga_gnn_adaptive,ga_exact,4,4,0,0.875,-0.2,0.21064250302269397,0.5625,1.0
+E4_wallclock,Anaheim,ga_gnn_adaptive,ga_gnn_fixed,4,4,0,0.625,-0.4,0.30122926739180284,0.5,1.0
+E4_wallclock,Anaheim,ga_gnn_adaptive,sa_exact,4,4,0,1.0,0.0,-0.07059125635160074,0.5,1.0
+E4_wallclock,ChicagoSketch,ga_gnn_adaptive,ga_exact,4,4,0,0.125,1.0,-1.6110272545161362,0.75,0.375
+E4_wallclock,ChicagoSketch,ga_gnn_adaptive,ga_gnn_fixed,4,4,0,0.875,0.2,-0.03391676701224188,0.5,0.875
+E4_wallclock,ChicagoSketch,ga_gnn_adaptive,sa_exact,4,4,0,0.125,1.0,-5.622004555719611,0.875,0.375
+E4_wallclock,SiouxFalls,ga_gnn_adaptive,ga_exact,4,4,1,1.0,-0.1,0.01113539601833594,0.4375,1.0
+E4_wallclock,SiouxFalls,ga_gnn_adaptive,ga_gnn_fixed,4,4,2,1.0,0.1,0.0,0.46875,1.0
+E4_wallclock,SiouxFalls,ga_gnn_adaptive,sa_exact,4,4,2,0.5,-0.7,0.01113539601833594,0.3125,1.0

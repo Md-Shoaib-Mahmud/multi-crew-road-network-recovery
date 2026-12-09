@@ -1,0 +1,14 @@
+block,status
+e1_equal_budget,written
+certified_optimum_rates,written
+e1_per_instance_direction,written
+e1_loss_reduction_vs_baselines,written
+e1_equal_time_from_traces,written
+cost_breakeven,written
+controller_behaviour,written
+e3_variants_vs_default,written
+best_known_attainment,written
+timing_reproducibility,written
+robustness,written
+surrogate_generalisation,written
+diagnostic_figures,written

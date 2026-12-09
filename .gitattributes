@@ -1,0 +1,4 @@
+# Store every file byte for byte, with no line-ending conversion on any platform. Several files of the study have CRLF
+# line endings, and MANIFEST.sha256.csv (like the study's own manifests) hashes the exact bytes; a conversion by git
+# would make a clone fail its integrity check.
+* -text

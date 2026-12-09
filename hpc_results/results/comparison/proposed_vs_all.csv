@@ -1,0 +1,4 @@
+network,comparators,significantly_better_than,significantly_worse_than,worse_than
+Anaheim,18,14,4,ga_exact_p10_gs;ga_gnn_adaptive_gs;greedy_ratio;greedy_ratio_sa
+ChicagoSketch,18,12,4,ga_exact_p10_gs;ga_gnn_adaptive_gs;greedy_ratio;greedy_ratio_sa;mip_wct_ue;rule_wspt_ue
+SiouxFalls,18,17,1,ga_gnn_adaptive_gs
