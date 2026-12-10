@@ -26,3 +26,23 @@ its archived record; columns `*_demo` and `*_hpc`) and `manuscript_values_hpc-ar
 regenerated value and the agreement), copied from `outputs/` of the run with line endings converted to LF. Run times
 (`wall_s_demo`) are measurements of this machine. Running the notebook again overwrites the outputs under `outputs/`,
 not these records.
+
+## Run in Google Colab
+
+On 10 December 2026 the pushed notebook was also run in Google Colab (opened through the link in the README; Python
+3.13.18, Linux x86_64, 2 logical CPUs). As described in the README, the first code cell installed `requirements.txt`
+and stopped once because the pinned numpy and matplotlib replaced versions that the session had already imported;
+Runtime > Restart session and run all then ran every cell without an error. The run record shown by the notebook's last
+cell:
+
+| item | value |
+|---|---|
+| raw TNTP files verified | 18 |
+| test scenarios regenerated identically | 20 |
+| re-executed runs that reproduced their archived record | 17 of 17 (largest relative difference of the objective 9.4e-15) |
+| manuscript values regenerated at the printed precision | 345 of 345 MATCH |
+| figures saved | 21 |
+| time from the first cell after the restart | 493.9 s |
+
+The files of that run were not kept; the records in this folder and the outputs saved in the notebook are those of the
+local run above.

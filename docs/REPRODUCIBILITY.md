@@ -91,7 +91,16 @@ On 10 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only):
   therefore not verified;
 * `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder, in
   the extracted ZIP and in two clones made after a local `git commit` of the repository (`core.autocrlf` true and
-  false).
+  false), and in a fresh clone from GitHub after the push.
+
+On 10 December 2026, in Google Colab (Python 3.13.18, Linux x86_64, 2 logical CPUs), with the notebook opened from
+GitHub through the link in the README and Runtime → Run all: the first code cell cloned the repository, installed
+`requirements.txt` and, as described in the README, stopped because the pinned numpy and matplotlib had replaced
+versions that the session had already imported. Runtime → Restart session and run all then ran every cell without an
+error. Its run record (the notebook's last cell): 18 data files verified, 20 of 20 test scenarios regenerated
+identically, 17 of 17 re-executed runs reproduced their archived records (largest relative difference of the
+objective 9.4e-15), 345 of 345 manuscript values MATCH and 21 figures saved. The outputs saved in the notebook come
+from the local run, not from this one (see `reproducibility/verification_run/`).
 
 On 6 December 2026, with an earlier release whose research code (`src/ue_recovery/`), `src/ise571_repro/data_access.py`
 and pipeline scripts are identical to this release's, except `scripts/verify_manuscript_numbers.py` (the `compare`
@@ -104,10 +113,10 @@ stage, which a smoke run skips):
   surrogates, plan, experiments (26 of 26 planned runs, none failed), progress, lambda, analysis and publication. A
   smoke run skips `tests`, `regression` and `compare` (no data for them) and says so in its log.
 
-Not executed: level 3 at the study's scale (cost above), surrogate retraining, a run in Google Colab, and an
-installation from `requirements.txt` into a new environment. The verification used the machine's existing Python
-installation, whose numpy, scipy and matplotlib differ in the patch version from the pinned ones (the notebook's
-first table lists every version).
+Not executed: level 3 at the study's scale (cost above), surrogate retraining, and an installation from
+`requirements.txt` into a new local Python 3.12 environment. The local verification used the machine's existing
+Python installation, whose numpy, scipy and matplotlib differ in the patch version from the pinned ones (the
+notebook's first table lists every version); on Colab the pinned versions were installed, under Python 3.13.
 
 ## Mapping from the campaign packages
 
