@@ -4,8 +4,11 @@ The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run
 executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter installation, not Google
 Colab) in a fresh copy of the repository, without downloaded data and without `outputs/`; the notebook downloaded the
 18 public data files from the pinned commit itself. The run ended with no errors and no output on stderr. The notebook
-of the repository is the executed notebook as nbclient wrote it; after the run, only this folder,
-`docs/REPRODUCIBILITY.md` and `MANIFEST.sha256.csv` were updated.
+of the repository is the executed notebook as nbclient wrote it. After the run, only documentation changed (this
+folder, `README.md`, `CITATION.cff`, `docs/README.md`, `docs/REPRODUCIBILITY.md`, the README figures in
+`docs/images/`, copied from the run's figures) together with `MANIFEST.sha256.csv`, and the unused module
+`src/ue_recovery/plots.py`, which no file of the repository imports, was removed; no file that the notebook reads or
+imports changed.
 
 | item | value |
 |---|---|

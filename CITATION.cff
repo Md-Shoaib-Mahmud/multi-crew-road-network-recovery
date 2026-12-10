@@ -13,7 +13,8 @@ authors:
   - family-names: Islam
     given-names: A I M Johurul
     affiliation: "Department of Industrial and Systems Engineering, King Fahd University of Petroleum and Minerals"
-date-released: "2026-12-06"
+version: "1.0.0"
+date-released: "2026-12-10"
 repository-code: "https://github.com/Md-Shoaib-Mahmud/multi-crew-road-network-recovery"
 keywords:
   - disaster recovery

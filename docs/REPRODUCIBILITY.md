@@ -92,6 +92,9 @@ On 10 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only):
 * `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder, in
   the extracted ZIP and in two clones made after a local `git commit` of the repository (`core.autocrlf` true and
   false), and in a fresh clone from GitHub after the push.
+* after the documentation update and the removal of the unused `src/ue_recovery/plots.py` (same day): every module of
+  `src/ue_recovery` and `src/ise571_repro` imports; `pytest` again 51 of 52 (the same Braess test not verified);
+  `verify_manuscript_numbers.py` again 345 of 345 MATCH; `verify_repository.py` every file of the manifest verified.
 
 On 10 December 2026, in Google Colab (Python 3.13.18, Linux x86_64, 2 logical CPUs), with the notebook opened from
 GitHub through the link in the README and Runtime → Run all: the first code cell cloned the repository, installed
@@ -104,7 +107,7 @@ from the local run, not from this one (see `reproducibility/verification_run/`).
 
 On 6 December 2026, with an earlier release whose research code (`src/ue_recovery/`), `src/ise571_repro/data_access.py`
 and pipeline scripts are identical to this release's, except `scripts/verify_manuscript_numbers.py` (the `compare`
-stage, which a smoke run skips):
+stage, which a smoke run skips) and `src/ue_recovery/plots.py` (in that release, but imported by none of its files):
 
 * `python scripts/reproduce_all.py --smoke --jobs 4` (tiny Sioux Falls profiles; it tests the orchestration and
   reproduces nothing): completed in 9.5 min with 4 worker processes. Ten stages ran: data, rebuild_data (5 of the 7
@@ -126,7 +129,9 @@ revision's package, which read the first package's inputs and runs. This reposit
 inputs and models are the first package's (SHA-256 identical to `docs/v1/MANIFEST_v1_inputs.sha256.csv`), and
 `hpc_results/` holds the final merged analysis. The campaign-specific scripts that only connected the two packages
 (`consolidate_v1_cache.py`, `verify_package.py`, `compare_versions.py`, `analyze_v1.py`, `recover_r4.py`,
-`verify_r4_recovery.py`, `run_notebook.py`, `build_main_notebook.py`) and the campaign notebooks are not included.
+`verify_r4_recovery.py`, `run_notebook.py`, `build_main_notebook.py`) and the campaign notebooks are not included,
+nor is `src/ue_recovery/plots.py`, the plotting module that only `analyze_v1.py` imported; every other module of
+`src/ue_recovery` is included.
 One research script, `scripts/exact_reference.py`, is the final cluster version: during the revision it was changed
 so that concurrent array tasks write their own certificate files (merged by `scripts/reference_export.py`) and resume
 by (network, scenario, K, penalty factor); it therefore differs from the revision package's first manifest. The

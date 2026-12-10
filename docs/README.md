@@ -8,6 +8,7 @@
 | `REVISION_REPORT.md` | what the revision changed relative to the first campaign and why |
 | `v1/METHODOLOGY.md`, `v1/DATASET_REPORT.md` | methodology and dataset report of the first campaign |
 | `v1/MANIFEST_v1_inputs.sha256.csv` | SHA-256 of every input file the study read (raw data, processed data, models) |
+| `images/` | the two figures of the main README, saved by the notebook's verification run (`workflow.png`: Figure 5.1; `recovery_example.png`: Fig. 1 of the paper) |
 
 Cross-references in these documents use the campaign packages' paths: `reports/METHODOLOGY.md` and
 `reports/DATASET_REPORT.md` are `v1/METHODOLOGY.md` and `v1/DATASET_REPORT.md` here. The internal assessment documents
