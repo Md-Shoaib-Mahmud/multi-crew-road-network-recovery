@@ -2,50 +2,73 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Md-Shoaib-Mahmud/multi-crew-road-network-recovery/blob/main/multi-crew-road-network-recovery.ipynb)
 
-**Md Shoaib Mahmud, Salman Ibrahim Saad, A I M Johurul Islam**<br>
-Department of Industrial and Systems Engineering, King Fahd University of Petroleum and Minerals, Dhahran, Saudi Arabia<br>
-Term project of ISE 571 *Heuristic Search Methods*, 2026
+**Md Shoaib Mahmud, Salman Ibrahim Saad, A I M Johurul Islam** · Department of Industrial and Systems Engineering,
+King Fahd University of Petroleum and Minerals, Dhahran, Saudi Arabia · Term project of ISE 571 *Heuristic Search
+Methods*, 2026
 
-Code, trained models, archived results and a research notebook for the term paper of the same title.
+Code, trained models, archived results and the research notebook of the term paper of the same title.
 
-**Contents:** [Overview](#overview) · [Methodology](#methodology) · [Results at a glance](#results-at-a-glance) ·
-[Quick start](#quick-start) · [The notebook](#the-notebook) · [Data](#data) · [Verification](#verification) ·
-[Full Reproduction Mode](#full-reproduction-mode) · [Repository layout](#repository-layout) ·
-[Citation and license](#citation-and-license)
+## Quick start
+
+**Google Colab (nothing to install):**
+
+1. Open the notebook with the badge above. Running it needs a Google account; no GitHub account, token, upload or
+   Drive mount is needed.
+2. Choose *Runtime › Run all*. The default Demonstration Mode clones this repository, installs the pinned packages
+   and downloads the public network data (3.9 MB) itself. A run takes about 10–12 minutes.
+3. If the setup cell (Section 1.2) asks for a restart (it replaced packages that Colab had already loaded),
+   choose *Runtime › Restart session* and then *Run all* again.
+
+The notebook opens with a *Start here* table that links the setup, the main results and the verification. Every check
+states its outcome first, as ✓ or ✗.
+
+**Locally (Python 3.12; verified on Windows 11):**
+
+```bash
+git clone https://github.com/Md-Shoaib-Mahmud/multi-crew-road-network-recovery.git
+cd multi-crew-road-network-recovery
+python -m pip install -r requirements.txt        # CPU build of PyTorch; no GPU needed
+python -m pip install jupyterlab                 # or any other Jupyter front end
+jupyter lab multi-crew-road-network-recovery.ipynb
+```
+
+The notebook is the file `multi-crew-road-network-recovery.ipynb` in the repository root, the only maintained copy.
+It downloads the data itself (or run `python scripts/download_data.py` first); `environment.yml` is a conda
+alternative to `requirements.txt`.
+
+**Contents:** [Overview](#overview) · [Main results](#main-results) · [Data](#data) · [Verification](#verification) ·
+[Repository layout](#repository-layout) · [Citation and license](#citation-and-license)
 
 ## Overview
 
-After a disaster, K identical crews repair damaged road segments. A repair schedule is valued by the resilience loss:
-the time integral of the excess total system travel time (Beckmann user equilibrium with BPR link costs, solved for every
-intermediate network state) plus a penalty for disconnected demand. The proposed method is a memetic genetic algorithm in
-which a deep ensemble of graph neural networks pre-screens the offspring; only a share ρ of them is evaluated by an
-exact equilibrium solve, and ρ adapts to the measured rank agreement between surrogate and exact values and to the
-ensemble spread. The study compares 19 methods (priority rules, greedy heuristics, a separable time-indexed MIP,
-simulated annealing, exact-evaluation and surrogate-screened GAs) in **23,314 runs on 72 instances** of the Sioux Falls,
-Anaheim and Chicago-Sketch networks, with pre-registered stratified tests.
+After a disaster, K crews repair the damaged road segments of a network. The order of the repairs determines how much
+extra travel delay road users accumulate until the network is restored, and valuing one repair schedule requires a
+user-equilibrium traffic assignment for every intermediate network state. The proposed method is a memetic genetic
+algorithm in which a deep ensemble of graph neural networks pre-screens the offspring: only a share ρ of them is solved
+exactly, and ρ adapts to how well the surrogate currently ranks the schedules. The study compares 19 methods
+in **23,314 runs on 72 instances** of the Sioux Falls, Anaheim and Chicago-Sketch networks, with pre-specified
+statistical tests.
 
-![Workflow of the study and of one run of the proposed method](docs/images/workflow.png)
+![Stages of the study and what the notebook does with each of them](docs/images/workflow.png)
 
-*(a) The study's pipeline and what the notebook does with each stage; (b) one run of the proposed method
-(Section 5 of the notebook).*
+*Stages of the study and what the notebook does with each of them; the colours are the notebook's provenance tags
+(Figure 5.1 of the notebook).*
 
-## Methodology
+<details>
+<summary><b>Method and experimental design</b></summary>
 
-* **Problem (bilevel).** Upper level: assign the damaged segments to K crews and order them. Lower level: for every
-  intermediate network state S, the user-equilibrium flows and the state cost Φ(S) = TSTT(S) + λ · (unserved demand),
-  with λ = κ T<sub>max</sub> (κ = 50, T<sub>max</sub> the largest free-flow origin-destination travel time). Objective:
-  the resilience loss L(σ) = Σ<sub>i</sub> [Φ(S<sub>i−1</sub>) − Φ<sub>0</sub>] (θ<sub>i</sub> − θ<sub>i−1</sub>) of
-  schedule σ, where θ<sub>i</sub> are the completion times of the repairs and Φ<sub>0</sub> is the cost of the intact
-  network.
+* **Problem.** The upper level assigns the damaged segments to the crews and orders them. The lower level is the
+  Beckmann user equilibrium with BPR link costs, solved for every network state; the cost of a state is the total
+  system travel time plus a penalty for every trip that cannot be served. A schedule is valued by its resilience
+  loss: the excess cost over the intact network, accumulated over time until the last repair is complete.
 * **Proposed method.** Memetic GA (order and crew crossover; swap, insert and reassign mutation; simulated-annealing
   refinement of the best schedules). A deep ensemble of five graph neural networks predicts the loss of every
-  candidate; a share ρ chosen by a lower confidence bound (plus random audits) is evaluated exactly, and ρ (start 0.3,
-  bounds 0.1–0.6) adapts to the measured rank agreement and the ensemble spread. A greedy-seeded variant adds the
-  greedy schedule to the initial population.
-* **Design.** Equal exact-solve budgets per instance size, 10–30 seeds per instance, certified optima for 24
-  instances (dynamic programming over all 2<sup>n</sup> repair states for one crew on Sioux Falls and on Anaheim with
-  n = 20; enumeration for Sioux Falls with n = 10 and K = 2–4), stratified Wilcoxon tests and bootstrap probabilities of
-  superiority with Holm adjustment, and an equal wall-clock comparison.
+  offspring; a share chosen by a lower confidence bound, plus random audits, is evaluated exactly, and ρ
+  (start 0.3, bounds 0.1–0.6) adapts to the measured rank agreement and the ensemble spread. A greedy-seeded variant
+  adds the greedy schedule to the initial population.
+* **Design.** Equal budgets of exact solves per instance size, 10–30 seeds per instance, certified optima for 24
+  instances, stratified signed-rank tests and bootstrap probabilities of superiority with Holm adjustment, and an
+  equal wall-clock comparison. The notebook states the model, Eqs. (1)–(7) and Algorithm 1 in full.
 
 | Network | Nodes / links | Damaged segments n | Crews K | Instances | Seeds | Budget B (exact solves) | Time per exact solve |
 |---|---|---|---|---|---|---|---|
@@ -55,13 +78,33 @@ Anaheim and Chicago-Sketch networks, with pre-registered stratified tests.
 
 *Table II of the paper. Time per exact solve: median over the exact-GA runs.*
 
-## Results at a glance
+</details>
 
-Mean gap (%) at an equal exact-solve budget, by network and number of damaged segments, measured against the certified
-optimum where one exists (24 instances) and otherwise against the best loss of any run, and the share of runs that
-attained the certified optimum (Table III of the paper; lower gap is better, best in bold):
+## Main results
 
-| Method | SF 10 | SF 14 | AN 20 | AN 40 | CH 20 | CH 40 | Optimum reached (%) |
+Findings of the paper (Section V), including the negative ones:
+
+* At an equal number of equilibrium solves, the proposed method beat the tuned exact-evaluation GA on all three
+  networks.
+* Its greedy-seeded variant had the lowest mean gap in every column and the best average rank on every network, and
+  reached the certified optimum in 86.5 % of its runs on the 24 instances with a certified optimum.
+* Without greedy seeding, greedy heuristics outperformed it on the two larger networks.
+* At equal wall-clock time it beat the exact GA only on Chicago-Sketch, where one equilibrium solve takes about 1 s.
+
+![Recovery example of the paper](docs/images/recovery_example.png)
+
+*Recovery example (Fig. 1 of the paper; Sioux Falls, n = 10, K = 2, seed 0), as regenerated by the notebook:
+(a) excess cost over time, whose area is the resilience loss (gap to the certified optimum in brackets);
+(b) crew schedules.*
+
+<details>
+<summary><b>Mean gap of every method at an equal exact-solve budget (Table III of the paper)</b></summary>
+
+Mean gap (%) by network and number of damaged segments n, measured against the certified optimum where one exists and
+otherwise against the best loss of any run, and the share of runs that reached the certified optimum (lower gap is
+better; best value in bold):
+
+| Method | Sioux Falls<br>n = 10 | Sioux Falls<br>n = 14 | Anaheim<br>n = 20 | Anaheim<br>n = 40 | Chicago-Sketch<br>n = 20 | Chicago-Sketch<br>n = 40 | Optimum<br>reached (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Separable model, WSPT rule | 5.22 | 19.0 | 0.681 | 18.9 | 0.908 | 1.43 | 0.0 |
 | Separable model, exact MIP | 5.81 | 21.8 | 0.666 | 20.3 | 0.798 | 1.10 | 0.0 |
@@ -76,144 +119,80 @@ attained the certified optimum (Table III of the paper; lower gap is better, bes
 | **Proposed** | 0.084 | 0.108 | 0.266 | 11.2 | 0.381 | 3.69 | 80.3 |
 | **Proposed, greedy-seeded** | **0.021** | **0.064** | **0.028** | **1.59** | **0.026** | **0.098** | **86.5** |
 
-*SF = Sioux Falls, AN = Anaheim, CH = Chicago-Sketch. Means over all runs; optimum reached: 680 runs per stochastic
-method, 24 per deterministic method. The notebook regenerates this table from the archived run records.*
+*Means over all runs; optimum reached: share of the runs on the 24 instances with a certified optimum (680 runs per
+stochastic method, 24 per deterministic method). The notebook regenerates this table from the archived run records
+(Tables 8.3–8.4) and checks every value against the paper.*
 
-**Key findings** (paper, Section V), including the negative ones:
-
-* At an equal number of equilibrium solves, the proposed method beat the tuned exact-evaluation GA on all three networks.
-* Its greedy-seeded variant had the lowest mean gap in every column and the best average rank on every network, and
-  reached the certified optimum in 86.5 % of the runs on the 24 instances with a certified optimum.
-* Without greedy seeding, greedy heuristics outperformed it on the two larger networks.
-* At equal wall-clock time it beat the exact GA only on Chicago-Sketch, where one equilibrium solve takes about 1 s.
-* Solving the separable approximation to optimality (MIP) was competitive only on Chicago-Sketch.
-
-![Recovery example of the paper](docs/images/recovery_example.png)
-
-*Recovery example (Fig. 1 of the paper; Sioux Falls, n = 10, K = 2, seed 0), as regenerated by the notebook:
-(a) excess cost over time, whose area is the resilience loss (gap to the certified optimum in brackets);
-(b) crew schedules.*
-
-## Quick start
-
-**Colab:** open `multi-crew-road-network-recovery.ipynb` with the badge above and run all cells. The first cell
-clones this repository and installs the pinned requirements; no GitHub account, token or manual download is needed
-(Colab itself needs a Google account). If the cell reports that already-loaded packages were replaced by the pinned
-versions, restart the session (Runtime > Restart session) and run all cells again.
-
-**Local (Python 3.12; verified on Windows 11, written for Linux and macOS as well):**
-
-```bash
-git clone https://github.com/Md-Shoaib-Mahmud/multi-crew-road-network-recovery.git
-cd multi-crew-road-network-recovery
-python -m pip install -r requirements.txt        # CPU build of PyTorch; no GPU needed
-python scripts/download_data.py                  # 18 public TNTP files (3.9 MB), SHA-256 verified
-python -m pip install jupyterlab                 # any Jupyter front end works (JupyterLab, Notebook, VS Code)
-jupyter lab multi-crew-road-network-recovery.ipynb
-```
-
-The notebook downloads the data itself if `download_data.py` was not run. A conda alternative is `environment.yml`.
-
-## The notebook
-
-`multi-crew-road-network-recovery.ipynb` is a self-contained research notebook in 13 numbered sections with a
-clickable table of contents: (1) introduction – motivation, objectives, contributions, pre-specified hypotheses,
-related work; (2) environment and configuration (all settings in one cell); (3) data – public networks, equilibrium
-solver check, synthetic damage scenarios; (4) problem formulation – notation, Eqs. (1)–(5) of the paper, a table that
-maps every equation to its implementation, a worked example; (5) proposed method – workflow diagram, Algorithm 1,
-operators, GNN surrogate, adaptive evolution control, Eqs. (6)–(7); (6) experimental design – methods, budgets, seeds,
-metrics, statistical tests, computing cost; (7) re-executed runs; (8) results – the paper's Tables II–V and Figs. 1–2
-and further figures (gap distributions, ranks, convergence, hypothesis tests, efficiency, scalability, ablation,
-parameter and penalty sensitivity), each with an interpretation, and the check of all 345 printed values;
-(9) discussion; (10) conclusions; (11) reproducibility information; (12) references; (13) use of generative AI. Each
-section states its objective, background and equations before the code and interprets the results after it. The
-figures are also saved to `outputs/figures/` (PDF and PNG).
-
-### Two execution modes
-
-| | Demonstration Mode (default, `MODE = "demo"`) | Full Reproduction Mode (`MODE = "full"`) |
-|---|---|---|
-| What runs | 17 runs of the study re-executed with their original instance, crews, seed and budget (Sioux Falls and Anaheim), each compared with its archived record; the manuscript's Tables II–V and Figs. 1–2 regenerated from the archived per-run records of all 23,314 runs, and all 345 values printed in the manuscript checked against them | the complete study: data preparation, certified optima, surrogate evaluation, both experiment campaigns (23,314 runs), analysis, publication outputs, comparison with the archive |
-| Compute | about 10–12 min on one CPU core (measured: `reproducibility/verification_run/`) | about 1,572 core-hours for the runs (longest single run 2.7 h) + about 18.5 core-hours for the certified optima; designed for a cluster (`hpc/`) |
-| Claims it supports | the code reproduces the archived runs it re-executes; the manuscript's tables, figure and result values agree with the archived records | a reproduction of the study's statistics |
-
-Demonstration Mode is **not** a reproduction of the study's statistics, and loading archived results is **not**
-experimental execution. The notebook labels every output with its provenance:
-
-* **HPC-ARCHIVED** – original output of the HPC study, loaded from `hpc_results/` (SHA-256 verified);
-* **RECOMPUTED** – computed in the session from the archived per-run records (analysis code only);
-* **PRECOMPUTED-INPUT** – trained surrogate models, damage scenarios, exact reference tables shipped with the repository;
-* **COMPUTED** – computed in the session by the research code from the downloaded public data (network sizes,
-  equilibrium checks, regenerated scenarios, illustrations), without any archived result;
-* **DEMO** – computed in the session by re-executing a subset of the study's runs;
-* **REPRODUCED** – computed in the session by the complete pipeline (Full Reproduction Mode).
+</details>
 
 ## Data
 
 The networks come from *Transportation Networks for Research* (https://github.com/bstabler/TransportationNetworks),
-pinned to commit `d1639b4ef218c17928ba573e806ddf8ba5e7ae6d`. The repository README states that the data are for academic
-research purposes only and that the source must be cited; it grants no redistribution right, so the files are **not**
-included here. `scripts/download_data.py` (and the notebook) download them from that commit and accept a file only if
+pinned to commit `d1639b4ef218c17928ba573e806ddf8ba5e7ae6d`. The upstream README states that the data are for
+academic research only and that the source must be cited; it grants no redistribution right, so the files are **not**
+included here. `scripts/download_data.py` and the notebook download them from that commit and accept a file only if
 its size and SHA-256 equal the values recorded when the HPC study read it. Details: `data/README.md`.
 
 ## Verification
 
+**Modes.** The notebook's default Demonstration Mode re-executes 17 runs of the study and compares each with its
+archived record, regenerates the paper's tables and figures from the archived records of all 23,314 runs, and checks
+the 345 values printed in the paper; it is **not** a reproduction of the study's statistics. Full Reproduction Mode
+(`MODE = "full"` and `FULL_CONFIRM = True`) runs the complete pipeline: about 1,572 core-hours for the runs and about
+18.5 core-hours for the certified optima, designed for a cluster (`hpc/README.md`). Every output in the notebook
+carries a provenance tag; the notebook explains the tags once, at the top.
+
 ```bash
 python scripts/verify_repository.py           # every shipped file against MANIFEST.sha256.csv
-python scripts/verify_manuscript_numbers.py   # the 345 values printed in the manuscript, regenerated and compared
+python scripts/verify_manuscript_numbers.py   # the 345 values printed in the paper, regenerated and compared
 python scripts/download_data.py --all         # the test suite also needs the Braess network (6 more files, 146 KB)
-python -m pytest -q -p no:cacheprovider       # 52 tests: 48 of the research code, 4 of the notebook's figures
+python -m pytest -q -p no:cacheprovider       # test suite of the research code and the notebook layer
+python scripts/reproduce_all.py --smoke --jobs 4         # Full Reproduction Mode on tiny profiles (about 10 min)
+python scripts/reproduce_all.py --stages all --jobs 28   # the whole study (cluster scale)
 ```
 
-What was run, where, and with which result (a local run and a Google Colab run of the notebook, the test suite, the
-integrity checks): `docs/REPRODUCIBILITY.md`, section *What was verified*, and `reproducibility/verification_run/`.
-
-## Full Reproduction Mode
-
-See `docs/REPRODUCIBILITY.md` and `hpc/README.md`. In short:
-
-```bash
-python scripts/download_data.py --all
-python scripts/reproduce_all.py --smoke --jobs 4      # orchestration test on tiny profiles (about 10 min)
-python scripts/reproduce_all.py --stages all --jobs 28  # the whole study (cluster scale)
-```
+What was run, where, and with which result (a local and a Google Colab run of the notebook, the test suite, the
+integrity checks): `docs/REPRODUCIBILITY.md` and `reproducibility/verification_run/`.
 
 ## Repository layout
 
+**Used by the notebook in Demonstration Mode**
+
 ```
-multi-crew-road-network-recovery.ipynb   research notebook (both modes), saved with the outputs of the
-                        verification run (reproducibility/verification_run/)
-src/ue_recovery/        research code, final version of the study (see docs/REPRODUCIBILITY.md)
-src/ise571_repro/       reproducibility layer: data download, archive access, table regeneration, demonstration runs,
-                        figures of the notebook (figures.py)
-scripts/                research pipeline scripts + download_data.py, reproduce_all.py, verify_repository.py,
-                        verify_manuscript_numbers.py
-tests/                  test suite (pytest)
+multi-crew-road-network-recovery.ipynb   the research notebook, saved with the outputs of its verification run
+src/ue_recovery/        research code of the study (final version)
+src/ise571_repro/       notebook layer: data download, archive access, re-execution, tables, figures, layout
 models/                 trained GNN and XGBoost ensembles of the study, with training records
-data/processed/scenarios/  the study's damage scenarios (regenerable from their seeds; checked by the notebook)
-data/reference/         exact state tables and certified optima of the Sioux Falls instances (n <= 14)
-data/tntp_files.sha256.csv  expected size and SHA-256 of every raw TNTP file (data are downloaded, not shipped)
-data_v2/cost_model/     measured run costs used only for load balancing of the job array
+data/                   damage scenarios, exact reference tables, checksums of the raw TNTP files (downloaded)
 hpc_results/            archived outputs of the HPC study (see hpc_results/README.md)
-reproducibility/        values printed in the manuscript (test expectations) and the verification run's record
-docs/                   methodology, pre-registration, revision report, reproducibility notes, README figures
-hpc/                    generic SLURM template for Full Reproduction Mode
-requirements.txt, environment.yml   pinned software versions (pip, conda)
+reproducibility/        values printed in the paper and the record of the verification run
+requirements.txt        pinned package versions (environment.yml: the same for conda)
 MANIFEST.sha256.csv     SHA-256 of every file of the repository
+```
+
+**For full reproduction, testing and provenance**
+
+```
+scripts/                pipeline scripts, reproduce_all.py, download_data.py and the verification scripts
+tests/                  test suite (pytest)
+hpc/                    SLURM template for Full Reproduction Mode
+data_v2/cost_model/     measured run costs, used only for load balancing of the job array
+docs/                   methodology, pre-registration, revision report, reproducibility notes, README figures
 CITATION.cff, LICENSE   how to cite; MIT License
 ```
 
-## What is not included, and why
+<details>
+<summary><b>What is not included, and why</b></summary>
 
-* raw and processed TNTP data (network files, equilibrium-labelled surrogate datasets, oracle caches): no
-  redistribution right; downloaded or regenerated by the code;
-* per-generation run logs of the campaign (the per-run records and the binned controller traces are included);
-* the campaign's cluster job scripts and per-job environment records (they contain cluster-specific settings; a
-  summary of the software and hardware is in `hpc_results/environment/`);
-* the campaign's two-package orchestration (`consolidate_v1_cache.py`, `compare_versions.py`, `verify_package.py`
-  and the campaign notebooks) and the first campaign's analysis script (`analyze_v1.py`, with its plotting module),
-  which a single repository does not need; `scripts/reproduce_all.py` runs the same research scripts with the same
-  arguments.
+* Raw and processed TNTP data (network files, equilibrium-labelled surrogate datasets, oracle caches): no
+  redistribution right; downloaded or regenerated by the code.
+* Per-generation run logs of the campaign (the per-run records and the binned controller traces are included).
+* The campaign's cluster job scripts and per-job environment records, which contain cluster-specific settings; a
+  summary of the software and hardware is in `hpc_results/environment/`.
+* The campaign's two-package orchestration and the first campaign's analysis script, which a single repository does
+  not need; `scripts/reproduce_all.py` runs the same research scripts with the same arguments.
+
+</details>
 
 ## Citation and license
 

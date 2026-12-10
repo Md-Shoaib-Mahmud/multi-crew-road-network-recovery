@@ -113,20 +113,22 @@ def run_demo(runs: pd.DataFrame, selection=DEMO_RUNS, log=print) -> tuple[pd.Dat
 def plot_controller_trace(gen_log: list, budget: int, title: str = ""):
     """rho, smoothed tau and u of one run against the share of the exact-solve budget used."""
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
     g = pd.DataFrame(gen_log)
     x = g["n_exact"] / budget
-    fig, ax = plt.subplots(1, 3, figsize=(10, 2.6))
-    ax[0].step(x, g["rho"], where="post")
-    ax[0].set_ylabel("ρ (share evaluated exactly)")
-    ax[1].plot(x, g["tau_ema"].astype(float), marker=".", lw=0.8)
-    ax[1].set_ylabel("smoothed Kendall τ")
-    ax[2].plot(x, g["u"].astype(float), marker=".", lw=0.8)
-    ax[2].set_ylabel("u (spread ratio)")
+    fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.4))
+    ax[0].step(x, g["rho"], where="post", color="#D55E00", lw=1.8)
+    ax[0].set_title("(a) share evaluated exactly, ρ", loc="left", weight="bold")
+    ax[1].plot(x, g["tau_ema"].astype(float), color="#0072B2", marker="o", ms=3.5, lw=1.2)
+    ax[1].set_title("(b) smoothed rank agreement, τ", loc="left", weight="bold")
+    ax[2].plot(x, g["u"].astype(float), color="#009E73", marker="o", ms=3.5, lw=1.2)
+    ax[2].set_title("(c) spread ratio, u", loc="left", weight="bold")
     for a in ax:
         a.set_xlabel("share of the exact-solve budget used")
+        a.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0, symbol=" %"))
     if title:
-        fig.suptitle(title, fontsize=9)
-    fig.tight_layout()
+        fig.suptitle(title, fontsize=10.5)
+    fig.tight_layout(w_pad=1.6)
     return fig
 
 
@@ -207,7 +209,7 @@ def plot_loss_curves(curves: dict, title: str = "", linthresh: float = 1e3):
     """curves: {label: loss_curve(...)}; step plot of Phi(S) - Phi_0 over time on a symmetric-log axis (linear
     below `linthresh`; ticks at 0 and at the decades above it)."""
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.5, 2.8))
+    fig, ax = plt.subplots(figsize=(8.4, 3.4))
     ymax = 0.0
     for i, (lab, df) in enumerate(curves.items()):
         x = np.r_[df.start_day.to_numpy(), df.start_day.iloc[-1] + df.length_days.iloc[-1]]
@@ -220,9 +222,9 @@ def plot_loss_curves(curves: dict, title: str = "", linthresh: float = 1e3):
     ax.set_yscale("symlog", linthresh=linthresh)
     lo, hi = int(round(np.log10(linthresh))), int(np.floor(np.log10(max(ymax, linthresh))))
     ax.set_yticks([0.0] + [10.0 ** k for k in range(lo, hi + 1)])
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=9, loc="center left", bbox_to_anchor=(1.01, 0.5), frameon=False)
     if title:
-        ax.set_title(title, fontsize=9)
+        ax.set_title(title, fontsize=10.5)
     fig.tight_layout()
     return fig
 

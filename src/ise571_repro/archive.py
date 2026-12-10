@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import html
 from pathlib import Path
 
 import pandas as pd
@@ -39,15 +40,25 @@ _COLORS = {"HPC-ARCHIVED": "#1f4e79", "RECOMPUTED": "#2e7d32", "PRECOMPUTED-INPU
            "REPRODUCED": "#6a1b9a"}
 
 
-def label(kind: str, what: str = ""):
-    """Display a provenance label (HTML in Jupyter/Colab, plain text elsewhere)."""
-    text = f"[{kind}] {what} -- {LABELS[kind]}" if what else f"[{kind}] {LABELS[kind]}"
+def label(kind: str, what: str = "", key: bool = False):
+    """Display the caption `what` of a table or figure with its provenance tag `kind`. In Jupyter and Colab the tag
+    is a small coloured label whose meaning (LABELS[kind]) appears as a tooltip; the notebook explains the tags once,
+    at its top, instead of under every result. The part of the caption before " – " (e.g. "Table 8.3") is set in bold;
+    key=True marks a main result of the study. Plain text outside IPython."""
+    star = "★ Key result · " if key else ""
     try:
+        from IPython import get_ipython
+        if get_ipython() is None:
+            raise ImportError
         from IPython.display import HTML, display
-        display(HTML(f'<div style="border-left:6px solid {_COLORS[kind]};padding:4px 8px;margin:4px 0;">'
-                     f'<b style="color:{_COLORS[kind]}">[{kind}]</b> {what}<br><small>{LABELS[kind]}</small></div>'))
-    except Exception:  # noqa: BLE001 - not in IPython
-        print(text)
+    except ImportError:                                   # not in IPython
+        print(f"[{kind}] {star}{what}")
+        return
+    num, sep, rest = what.partition(" – ")
+    cap = f"<b>{html.escape(num)}</b>" + (f" – {html.escape(rest)}" if sep else "")
+    tag = (f'<span title="{html.escape(LABELS[kind])}" style="background:{_COLORS[kind]};color:#ffffff;'
+           f'border-radius:3px;padding:1px 6px;font-size:0.78em;font-weight:600">{kind}</span>')
+    display(HTML(f'<div style="margin:12px 0 3px 0">{tag} {html.escape(star)}{cap}</div>'))
 
 
 _SOURCE = {"root": ARCHIVE, "label": "HPC-ARCHIVED"}

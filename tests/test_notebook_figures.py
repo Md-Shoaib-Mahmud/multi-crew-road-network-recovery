@@ -75,6 +75,13 @@ def test_convergence_at_full_budget_matches_table_iii(table3):
         assert abs(r[1.0] - ref) <= 100 * CERT_RTOL
 
 
+def test_controller_figure_extends_fig_2_of_the_paper():
+    # Figure 8.8 of the notebook adds the spread ratio u to the two signals of the paper's Fig. 2, from the same runs
+    runs = _values(F.controller())
+    assert list(runs.runs) == [480, 480, 320, 320, 40, 40]
+    paper = {(q["network"], q["n"]): q["runs"] for q in M.controller_quantiles(("rho", "tau")) if q["signal"] == "rho"}
+    assert all(paper[(r.network, r.n)] == r.runs for r in runs.itertuples())
+
 @pytest.mark.skipif(not (RAW_DIR / "SiouxFalls").is_dir(), reason="TNTP files not downloaded")
 def test_map_figures_from_downloaded_files():
     assert list(_values(F.network_maps()).links) == [76, 914, 2950]

@@ -4,7 +4,7 @@
  "python": "3.12.0",
  "platform": "Windows AMD64",
  "logical_cpus": 12,
- "notebook_seconds": 652.0,
+ "notebook_seconds": 718.0,
  "packages": {
   "python": "3.12.0",
   "ipykernel": "7.4.0",
@@ -26,6 +26,7 @@
  "manuscript_values": {
   "MATCH": 345
  },
+ "revision": "none (not a git checkout)",
  "figures_saved": 21,
  "demo_runs": 17,
  "demo_runs_reproduced": 17,

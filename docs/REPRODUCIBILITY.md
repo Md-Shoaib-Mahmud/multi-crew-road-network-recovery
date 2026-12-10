@@ -78,29 +78,28 @@ experiment re-ran 14 first-campaign runs with the revised code and obtained bit-
 
 ## What was verified for this repository (and how)
 
-On 10 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only):
+On 10 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only), after the revision of the notebook and the
+README for readability:
 
 * levels 1 and 2: the notebook was executed from top to bottom in Demonstration Mode in a Jupyter kernel, in a fresh
   copy of the repository without downloaded data and without `outputs/`, with no errors (record:
   `reproducibility/verification_run/`). It downloaded the 18 data files from the pinned commit (all SHA-256 identical
-  to the study's record); 20 of 20 test scenarios were regenerated identically; 17 of 17 re-executed runs reproduced
-  their archived records; all 345 result values printed in the manuscript agreed at their printed precision;
-* `python scripts/verify_manuscript_numbers.py`: 345 of 345 values MATCH;
-* `pytest`: 51 of the 52 tests passed. The 52nd, `test_braess_analytic`, reads the Braess network, which had not been
-  downloaded on that machine (`download_data.py` without `--all`); it stopped with `FileNotFoundError` and is
-  therefore not verified;
-* `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder, in
-  the extracted ZIP and in two clones made after a local `git commit` of the repository (`core.autocrlf` true and
-  false), and in a fresh clone from GitHub after the push.
-* after the documentation update and the removal of the unused `src/ue_recovery/plots.py` (same day): every module of
-  `src/ue_recovery` and `src/ise571_repro` imports; `pytest` again 51 of 52 (the same Braess test not verified);
-  `verify_manuscript_numbers.py` again 345 of 345 MATCH; `verify_repository.py` every file of the manifest verified.
+  to the study's record); 20 of 20 test scenarios were regenerated identically; each of the 23,314 runs planned by the
+  code was found exactly once in the archive, with no other run; 17 of 17 re-executed runs reproduced their archived
+  records; all 345 result values printed in the manuscript agreed at their printed precision;
+* in the same copy, after the run: `python scripts/verify_manuscript_numbers.py`: 345 of 345 values MATCH; `pytest`:
+  55 of the 56 tests passed. The 56th, `test_braess_analytic`, reads the Braess network, which had not been downloaded
+  on that machine (`download_data.py` without `--all`); it stopped with `FileNotFoundError` and is therefore not
+  verified;
+* `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder and in
+  the extracted ZIP.
 
-On 10 December 2026, in Google Colab (Python 3.13.18, Linux x86_64, 2 logical CPUs), with the notebook opened from
-GitHub through the link in the README and Runtime → Run all: the first code cell cloned the repository, installed
+On 10 December 2026, in Google Colab (Python 3.13.18, Linux x86_64, 2 logical CPUs), the previous version of the
+notebook (before the revision for readability; same research code, data and archived results) was opened from
+GitHub through the link in the README and run with Runtime → Run all: the setup cell cloned the repository, installed
 `requirements.txt` and, as described in the README, stopped because the pinned numpy and matplotlib had replaced
 versions that the session had already imported. Runtime → Restart session and run all then ran every cell without an
-error. Its run record (the notebook's last cell): 18 data files verified, 20 of 20 test scenarios regenerated
+error. Its run record: 18 data files verified, 20 of 20 test scenarios regenerated
 identically, 17 of 17 re-executed runs reproduced their archived records (largest relative difference of the
 objective 9.4e-15), 345 of 345 manuscript values MATCH and 21 figures saved. The outputs saved in the notebook come
 from the local run, not from this one (see `reproducibility/verification_run/`).
@@ -118,8 +117,8 @@ stage, which a smoke run skips) and `src/ue_recovery/plots.py` (in that release,
 
 Not executed: level 3 at the study's scale (cost above), surrogate retraining, and an installation from
 `requirements.txt` into a new local Python 3.12 environment. The local verification used the machine's existing
-Python installation, whose numpy, scipy and matplotlib differ in the patch version from the pinned ones (the
-notebook's first table lists every version); on Colab the pinned versions were installed, under Python 3.13.
+Python installation, whose numpy, scipy and matplotlib differ in the patch version from the pinned ones (Table
+1.1 of the notebook lists every version); on Colab the pinned versions were installed, under Python 3.13.
 
 ## Mapping from the campaign packages
 

@@ -1,42 +1,43 @@
 # Verification run of the notebook (Demonstration Mode)
 
-The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run. On 10 December 2026 the notebook was
-executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter installation, not Google
-Colab) in a fresh copy of the repository, without downloaded data and without `outputs/`; the notebook downloaded the
-18 public data files from the pinned commit itself. The run ended with no errors and no output on stderr. The notebook
-of the repository is the executed notebook as nbclient wrote it. After the run, only documentation changed (this
-folder, `README.md`, `CITATION.cff`, `docs/README.md`, `docs/REPRODUCIBILITY.md`, the README figures in
-`docs/images/`, copied from the run's figures) together with `MANIFEST.sha256.csv`, and the unused module
-`src/ue_recovery/plots.py`, which no file of the repository imports, was removed; no file that the notebook reads or
-imports changed.
+The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run. On 10 December 2026, after the
+notebook and the README had been revised for readability (layout of the notebook, number formats, check verdicts,
+figures), the notebook was executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter
+installation, not Google Colab) in a fresh copy of the repository, without downloaded data and without `outputs/`; the
+notebook downloaded the 18 public data files from the pinned commit itself. The run ended with no errors and no output
+on stderr. The notebook of the repository is the executed notebook as nbclient wrote it. After the run, only this
+folder, `docs/REPRODUCIBILITY.md`, the README figures in `docs/images/` (copied from the run's figures) and
+`MANIFEST.sha256.csv` changed; no file that the notebook reads or imports changed.
 
 | item | value |
 |---|---|
 | mode | demo (results read from: HPC-ARCHIVED) |
 | machine | Windows AMD64, 12 logical CPUs, CPU only; Python 3.12.0 |
 | packages that differ from `requirements.txt` | matplotlib 3.10.3 (pinned 3.10.9), numpy 2.2.4 (pinned 2.2.6), scipy 1.16.1 (pinned 1.16.3) |
-| notebook wall-clock time | 10.9 min |
+| notebook wall-clock time | 12.0 min, including the download of the data |
 | raw TNTP files verified (SHA-256 of the study) | 18 |
 | test scenarios regenerated identically | 20 |
+| archived runs compared run by run with the runs planned by the code | 23,314 of 23,314 planned runs archived exactly once; none missing, none unplanned, none duplicated |
 | re-executed runs that reproduced their archived record | 17 of 17 (same schedule, number of exact solves and generations; largest relative difference of the objective 4.9e-09) |
 | manuscript values regenerated at the printed precision | 345 of 345 MATCH (0 other) |
 | figures saved (`outputs/figures/`, PDF and PNG) | 21 |
-| `python scripts/verify_manuscript_numbers.py` (run separately) | 345 of 345 values MATCH |
-| test suite (`pytest`, run separately in the repository with the downloaded data) | 51 of the 52 tests passed; the 52nd, `test_braess_analytic`, reads the Braess network, which was not downloaded on this machine (`download_data.py` without `--all`), and stopped with `FileNotFoundError`, so it is not verified |
+| `python scripts/verify_manuscript_numbers.py` (run separately, in the same copy after the run) | 345 of 345 values MATCH |
+| test suite (`pytest`, run separately in the same copy) | 55 of the 56 tests passed; the 56th, `test_braess_analytic`, reads the Braess network, which was not downloaded on this machine (`download_data.py` without `--all`), and stopped with `FileNotFoundError`, so it is not verified |
 
-Files: `notebook_run_record.json` (written by the notebook's last cell), `demo_runs.csv` (each re-executed run next to
-its archived record; columns `*_demo` and `*_hpc`) and `manuscript_values_hpc-archived.csv` (each printed value, its
-regenerated value and the agreement), copied from `outputs/` of the run with line endings converted to LF. Run times
-(`wall_s_demo`) are measurements of this machine. Running the notebook again overwrites the outputs under `outputs/`,
-not these records.
+Files: `notebook_run_record.json` (written in Section 11 of the notebook) and `demo_runs.csv` (each re-executed run
+next to its archived record; columns `*_demo` and `*_hpc`), copied from `outputs/` of the run with line endings
+converted to LF, and `manuscript_values_hpc-archived.csv` (each printed value, its regenerated value and the
+agreement). That file is the one of the previous run on the same day: the comparison regenerated with the revised
+code is identical to it, value by value. Run times (`wall_s_demo`) are measurements of this machine. Running the
+notebook again overwrites the outputs under `outputs/`, not these records.
 
 ## Run in Google Colab
 
-On 10 December 2026 the pushed notebook was also run in Google Colab (opened through the link in the README; Python
-3.13.18, Linux x86_64, 2 logical CPUs). As described in the README, the first code cell installed `requirements.txt`
-and stopped once because the pinned numpy and matplotlib replaced versions that the session had already imported;
-Runtime > Restart session and run all then ran every cell without an error. The run record shown by the notebook's last
-cell:
+On 10 December 2026 the previous version of the notebook (before the revision for readability; same research code,
+data and archived results) was run in Google Colab, opened through the link in the README (Python 3.13.18, Linux
+x86_64, 2 logical CPUs). As described in the README, the setup cell installed `requirements.txt` and stopped once
+because the pinned numpy and matplotlib replaced versions that the session had already imported; Runtime > Restart
+session and run all then ran every cell without an error. Its run record:
 
 | item | value |
 |---|---|

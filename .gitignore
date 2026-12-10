@@ -8,3 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 *.part
+# local environments and secrets
+.venv/
+venv/
+.env

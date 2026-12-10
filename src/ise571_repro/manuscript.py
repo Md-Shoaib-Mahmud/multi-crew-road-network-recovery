@@ -193,6 +193,32 @@ def _pipeline_style():
     return P
 
 
+def controller_quantiles(signals: tuple = ("rho", "tau", "u")) -> list[dict]:
+    """Data of Fig. 2: for each signal and each network and n, the median and interquartile range over runs of the
+    proposed method's controller signal (E1, equal budget; per run, the mean over the generations in each of the
+    budget-share bins) against the share of the exact-solve budget used. Returns one dict per curve with keys signal,
+    network, n, group (position of (network, n) in the figure's order; it selects the colour), runs, x, q25, q50,
+    q75. Same data selection and aggregation as the pipeline function publication.fig_control."""
+    tr = A.read_csv("results/analysis/control_traces.csv")
+    tr["variant"] = tr["variant"].fillna("")
+    g = tr[(tr["method"] == PROPOSED) & (tr["experiment"] == "E1_main") & (tr["variant"] == "")]
+    n_bins = max(int(g["bin"].max()) + 1, 40)
+    groups = sorted(g.groupby(["network", "n"]),
+                    key=lambda kv: (NETS.index(kv[0][0]) if kv[0][0] in NETS else 9, kv[0][1]))
+    out = []
+    for col in signals:
+        for i, (key, sub) in enumerate(groups):
+            per_run = sub.groupby(["scenario_id", "K", "seed", "bin"])[col].mean().reset_index()
+            q = per_run.groupby("bin")[col].quantile([0.25, 0.5, 0.75]).unstack()
+            if q.empty:
+                continue
+            out.append(dict(signal=col, network=key[0], n=int(key[1]), group=i,
+                            runs=per_run.groupby(["scenario_id", "K", "seed"]).ngroups,
+                            x=(q.index.to_numpy() + 0.5) / n_bins, q25=q[0.25].to_numpy(), q50=q[0.5].to_numpy(),
+                            q75=q[0.75].to_numpy()))
+    return out
+
+
 def figure_controller(out_path: Path | None = None, signals: tuple = ("rho", "tau", "u")):
     """Fig. 2: exactly evaluated share rho, rank agreement tau and spread u of the proposed method (E1, equal
     budget) against the share of the budget used; median and interquartile band over runs. Same data selection and
@@ -201,33 +227,22 @@ def figure_controller(out_path: Path | None = None, signals: tuple = ("rho", "ta
     signals across the page width (notebook)."""
     import matplotlib.pyplot as plt
     P = _pipeline_style()
-    tr = A.read_csv("results/analysis/control_traces.csv")
-    tr["variant"] = tr["variant"].fillna("")
-    g = tr[(tr["method"] == PROPOSED) & (tr["experiment"] == "E1_main") & (tr["variant"] == "")]
-    n_bins = max(int(g["bin"].max()) + 1, 40)
     wide = len(signals) > 2
     fig, axes = plt.subplots(1, len(signals), figsize=(P.COL2, 2.05) if wide else (P.COL1, 1.62))
     axes = np.atleast_1d(axes)
     labels = ({"rho": "ρ (share evaluated exactly)", "tau": "Kendall τ (per generation)", "u": "u (spread ratio)"}
               if wide else {"rho": "Exact share ρ", "tau": "Rank agreement τ", "u": "Spread ratio u"})
+    curves = controller_quantiles(signals)
     summary = []
     for ax, col in zip(axes, signals):
-        groups = sorted(g.groupby(["network", "n"]),
-                        key=lambda kv: (P.NET_ORDER.index(kv[0][0]) if kv[0][0] in P.NET_ORDER else 9, kv[0][1]))
-        for i, (key, sub) in enumerate(groups):
-            per_run = sub.groupby(["scenario_id", "K", "seed", "bin"])[col].mean().reset_index()
-            q = per_run.groupby("bin")[col].quantile([0.25, 0.5, 0.75]).unstack()
-            if q.empty:
-                continue
-            x = (q.index.to_numpy() + 0.5) / n_bins
-            c = P.GROUP_COLOR[i % len(P.GROUP_COLOR)]
-            small = key[1] == min(SIZES.get(key[0], (key[1],)))
-            ax.plot(x, q[0.5], color=c, ls=NET_LINESTYLE.get(key[0], "-"), lw=1.1, marker="o" if small else "^",
-                    ms=3.0, mfc="white" if small else c, mew=0.8, markevery=max(1, len(x) // 6),
-                    label=P.net_label(*key))
-            ax.fill_between(x, q[0.25], q[0.75], color=c, alpha=0.12, lw=0)
-            summary.append(dict(signal=col, network=key[0], n=int(key[1]),
-                                runs=per_run.groupby(["scenario_id", "K", "seed"]).ngroups))
+        for d in (d for d in curves if d["signal"] == col):
+            x, c = d["x"], P.GROUP_COLOR[d["group"] % len(P.GROUP_COLOR)]
+            small = d["n"] == min(SIZES.get(d["network"], (d["n"],)))
+            ax.plot(x, d["q50"], color=c, ls=NET_LINESTYLE.get(d["network"], "-"), lw=1.1,
+                    marker="o" if small else "^", ms=3.0, mfc="white" if small else c, mew=0.8,
+                    markevery=max(1, len(x) // 6), label=P.net_label(d["network"], d["n"]))
+            ax.fill_between(x, d["q25"], d["q75"], color=c, alpha=0.12, lw=0)
+            summary.append(dict(signal=col, network=d["network"], n=d["n"], runs=d["runs"]))
         ax.set_xlabel("Share of the exact-solve budget used" if wide else "Budget share used")
         ax.set_ylabel(labels[col])
     h, lab = axes[0].get_legend_handles_labels()
