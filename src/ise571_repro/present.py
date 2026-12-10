@@ -7,6 +7,8 @@
   any detail, so that the result of a check is visible without reading a table.
 * ``Progress`` shows one status line that is updated in place while a long cell runs; ``Progress.done`` replaces it by
   the verdict, so that a saved notebook keeps only the outcome, not the progress messages.
+* ``caption`` shows the caption of a table or figure (``archive.label`` builds it). A table's caption and the table
+  that follows it form one output of the cell, so that a cell with several tables keeps one output per table.
 
 In Jupyter and Colab everything is rendered as HTML; elsewhere (scripts, tests) it is printed as plain text. Nothing
 here computes a result: the helpers only format values that the notebook has computed.
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import html
 import math
+import re
 
 import numpy as np
 import pandas as pd
@@ -188,7 +191,7 @@ def table(df: pd.DataFrame, cols=None, formats: dict | None = None, best: dict |
             print(note)
         return
     HTML, display = ip
-    th = "padding:3px 9px;border-bottom:1px solid #888;"
+    th = "padding:3px 9px;border-bottom:1px solid #888;font-family:inherit;"     # Colab sets headers in monospace
     head = []
     if groups:
         grouped = {c: g for g, cs in groups for c in cs}
@@ -226,8 +229,42 @@ def table(df: pd.DataFrame, cols=None, formats: dict | None = None, best: dict |
         bg = f' style="background:{_SHADE}"' if shaded[i] else ""
         body.append(f"<tr{bg}>" + "".join(tds) + "</tr>")
     foot = f'<div style="font-size:0.85em;color:{_GREY};margin:2px 0 8px 0">{html.escape(note)}</div>' if note else ""
-    display(HTML('<table class="dataframe" style="border-collapse:collapse;margin:4px 0">'
-                 f'<thead>{"".join(head)}</thead><tbody>{"".join(body)}</tbody></table>{foot}'))
+    tbl = ('<table class="dataframe" style="border-collapse:collapse;margin:4px 0">'
+           f'<thead>{"".join(head)}</thead><tbody>{"".join(body)}</tbody></table>{foot}')
+    handle, cap = release_caption()
+    if handle is None:
+        display(HTML(tbl))
+    else:                                   # the caption shown just before: caption and table become one output
+        handle.update(HTML(cap + tbl))
+
+
+# ---------------------------------------------------------------------------------------------------- captions
+_CAPTION: dict = {"handle": None, "html": ""}        # the caption of a table that has not been shown yet
+
+
+def caption(text_html: str, table: bool = False):
+    """Display a caption given as HTML (archive.label builds it from a provenance tag and a text). With table=True
+    the caption is kept, with its display handle, until the next output of this module: table() then replaces it by
+    caption and table together, so that a table and its caption are one output of the cell. Any other output of this
+    module (verdict, note, progress line) or a figure (manuscript.show_figure) releases it unchanged."""
+    ip = _ipython()
+    if ip is None:
+        print(re.sub(r"<[^>]+>", "", html.unescape(text_html)))
+        return
+    HTML, display = ip
+    release_caption()
+    if table:
+        _CAPTION.update(handle=display(HTML(text_html), display_id=True), html=text_html)
+    else:
+        display(HTML(text_html))
+
+
+def release_caption():
+    """Return (display handle, HTML) of a table caption that is still waiting for its table, and forget it; the
+    caption stays displayed as it is. (None, "") when there is none."""
+    handle, text = _CAPTION["handle"], _CAPTION["html"]
+    _CAPTION.update(handle=None, html="")
+    return handle, text
 
 
 # ---------------------------------------------------------------------------------------------------- verdicts
@@ -253,6 +290,7 @@ def note(text: str):
         print(text)
         return
     HTML, display = ip
+    release_caption()
     display(HTML(f'<div style="font-size:0.88em;color:{_GREY};margin:2px 0 8px 0">{html.escape(text)}</div>'))
 
 
@@ -265,6 +303,7 @@ def verdict(ok: bool | None, text: str, detail=None):
         print(f"{sym} {text}" + "".join(f"\n    {x}" for x in _lines(detail)))
         return
     HTML, display = ip
+    release_caption()
     display(HTML(verdict_html(ok, text, detail)))
 
 
@@ -279,6 +318,7 @@ class Progress:
             print(text)
             return
         self._HTML, display = ip
+        release_caption()
         self._handle = display(self._HTML(self._line(text)), display_id=True)
 
     @staticmethod

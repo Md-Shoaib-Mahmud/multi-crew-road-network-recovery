@@ -78,7 +78,7 @@ experiment re-ran 14 first-campaign runs with the revised code and obtained bit-
 
 ## What was verified for this repository (and how)
 
-On 10 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only), after the revision of the notebook and the
+On 11 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only), after the revision of the notebook and the
 README for readability:
 
 * levels 1 and 2: the notebook was executed from top to bottom in Demonstration Mode in a Jupyter kernel, in a fresh
@@ -88,7 +88,7 @@ README for readability:
   code was found exactly once in the archive, with no other run; 17 of 17 re-executed runs reproduced their archived
   records; all 345 result values printed in the manuscript agreed at their printed precision;
 * in the same copy, after the run: `python scripts/verify_manuscript_numbers.py`: 345 of 345 values MATCH; `pytest`:
-  55 of the 56 tests passed. The 56th, `test_braess_analytic`, reads the Braess network, which had not been downloaded
+  56 of the 57 tests passed. The 57th, `test_braess_analytic`, reads the Braess network, which had not been downloaded
   on that machine (`download_data.py` without `--all`); it stopped with `FileNotFoundError` and is therefore not
   verified;
 * `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder and in

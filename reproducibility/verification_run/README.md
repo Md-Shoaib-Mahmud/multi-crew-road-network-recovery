@@ -1,8 +1,8 @@
 # Verification run of the notebook (Demonstration Mode)
 
-The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run. On 10 December 2026, after the
-notebook and the README had been revised for readability (layout of the notebook, number formats, check verdicts,
-figures), the notebook was executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter
+The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run. On 11 December 2026, after the
+notebook and the README had been revised for readability (layout of the notebook, one output per table, number
+formats, check verdicts, figures), the notebook was executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter
 installation, not Google Colab) in a fresh copy of the repository, without downloaded data and without `outputs/`; the
 notebook downloaded the 18 public data files from the pinned commit itself. The run ended with no errors and no output
 on stderr. The notebook of the repository is the executed notebook as nbclient wrote it. After the run, only this
@@ -14,7 +14,7 @@ folder, `docs/REPRODUCIBILITY.md`, the README figures in `docs/images/` (copied 
 | mode | demo (results read from: HPC-ARCHIVED) |
 | machine | Windows AMD64, 12 logical CPUs, CPU only; Python 3.12.0 |
 | packages that differ from `requirements.txt` | matplotlib 3.10.3 (pinned 3.10.9), numpy 2.2.4 (pinned 2.2.6), scipy 1.16.1 (pinned 1.16.3) |
-| notebook wall-clock time | 11.5 min, including the download of the data |
+| notebook wall-clock time | 11.6 min, including the download of the data |
 | raw TNTP files verified (SHA-256 of the study) | 18 |
 | test scenarios regenerated identically | 20 |
 | archived runs compared run by run with the runs planned by the code | 23,314 of 23,314 planned runs archived exactly once; none missing, none unplanned, none duplicated |
@@ -22,13 +22,15 @@ folder, `docs/REPRODUCIBILITY.md`, the README figures in `docs/images/` (copied 
 | manuscript values regenerated at the printed precision | 345 of 345 MATCH (0 other) |
 | figures saved (`outputs/figures/`, PDF and PNG) | 21 |
 | `python scripts/verify_manuscript_numbers.py` (run separately, in the same copy after the run) | 345 of 345 values MATCH |
-| test suite (`pytest`, run separately in the same copy) | 55 of the 56 tests passed; the 56th, `test_braess_analytic`, reads the Braess network, which was not downloaded on this machine (`download_data.py` without `--all`), and stopped with `FileNotFoundError`, so it is not verified |
+| test suite (`pytest`, run separately in the same copy) | 56 of the 57 tests passed; the 57th, `test_braess_analytic`, reads the Braess network, which was not downloaded on this machine (`download_data.py` without `--all`), and stopped with `FileNotFoundError`, so it is not verified |
 
-Files: `notebook_run_record.json` (written in Section 11 of the notebook), `demo_runs.csv` (each re-executed run next
-to its archived record; columns `*_demo` and `*_hpc`) and `manuscript_values_hpc-archived.csv` (each printed value,
-its regenerated value and the agreement), copied from `outputs/` of the run with line endings converted to LF. Run
-times (`wall_s_demo`) are measurements of this machine. Running the
-notebook again overwrites the outputs under `outputs/`, not these records.
+Files: `notebook_run_record.json` (written in Section 11 of the notebook) and `demo_runs.csv` (each re-executed run
+next to its archived record; columns `*_demo` and `*_hpc`), copied from `outputs/` of the run with line endings
+converted to LF; run times (`wall_s_demo`) are measurements of this machine. `manuscript_values_hpc-archived.csv`
+(each printed value, its regenerated value and the agreement, as Section 8.10 of the notebook writes it) is the file
+of the run of 10 December: `verify_manuscript_numbers.py`, run afterwards in the same copy, overwrites it with its own
+layout (an added column `source`), and without that column the comparison of this copy is identical to it, byte for
+byte. Running the notebook again overwrites the outputs under `outputs/`, not these records.
 
 ## Run in Google Colab
 

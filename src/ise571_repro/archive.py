@@ -44,21 +44,19 @@ def label(kind: str, what: str = "", key: bool = False):
     """Display the caption `what` of a table or figure with its provenance tag `kind`. In Jupyter and Colab the tag
     is a small coloured label whose meaning (LABELS[kind]) appears as a tooltip; the notebook explains the tags once,
     at its top, instead of under every result. The part of the caption before " – " (e.g. "Table 8.3") is set in bold;
-    key=True marks a main result of the study. Plain text outside IPython."""
+    key=True marks a main result of the study. The caption of a table ("Table ...") and the table shown next
+    (present.table) form one output of the cell. Plain text outside IPython."""
+    from . import present
     star = "★ Key result · " if key else ""
-    try:
-        from IPython import get_ipython
-        if get_ipython() is None:
-            raise ImportError
-        from IPython.display import HTML, display
-    except ImportError:                                   # not in IPython
+    if present._ipython() is None:                        # not in IPython
         print(f"[{kind}] {star}{what}")
         return
     num, sep, rest = what.partition(" – ")
     cap = f"<b>{html.escape(num)}</b>" + (f" – {html.escape(rest)}" if sep else "")
     tag = (f'<span title="{html.escape(LABELS[kind])}" style="background:{_COLORS[kind]};color:#ffffff;'
            f'border-radius:3px;padding:1px 6px;font-size:0.78em;font-weight:600">{kind}</span>')
-    display(HTML(f'<div style="margin:12px 0 3px 0">{tag} {html.escape(star)}{cap}</div>'))
+    present.caption(f'<div style="margin:12px 0 3px 0">{tag} {html.escape(star)}{cap}</div>',
+                    table=num.startswith("Table"))
 
 
 _SOURCE = {"root": ARCHIVE, "label": "HPC-ARCHIVED"}

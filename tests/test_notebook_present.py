@@ -1,7 +1,8 @@
 """Number formats and table layout of the research notebook (src/ise571_repro/present.py).
 
 The notebook prints its values at the precision of the paper; these tests pin the formats that the comparison with
-the paper relies on, and the plain-text output that replaces the HTML tables outside a notebook.
+the paper relies on, the plain-text output that replaces the HTML tables outside a notebook, and the rule that a table
+and its caption are one output of a notebook cell.
 """
 import pandas as pd
 
@@ -28,3 +29,27 @@ def test_table_and_verdict_as_plain_text_outside_a_notebook(capsys):
     P.verdict(False, "1 of 2 values match")
     out = capsys.readouterr().out
     assert all(s in out for s in ("Gap (%)", "0.084", "19.0", "✓", "✗", "1 of 2 values match"))
+
+
+def test_a_table_and_its_caption_are_one_output_in_a_notebook(monkeypatch):
+    from ise571_repro import archive as A
+    shown, updated = [], []
+
+    class Handle:                                     # stands in for IPython's DisplayHandle
+        def update(self, obj):
+            updated.append(obj)
+
+    def display(obj, display_id=False):
+        shown.append(obj)
+        return Handle() if display_id else None
+
+    monkeypatch.setattr(P, "_ipython", lambda: (str, display))        # HTML(x) is x: every output is an HTML string
+    df = pd.DataFrame(dict(method=["a", "b"], gap=[1.0, 2.0]))
+    A.label("RECOMPUTED", "Table 9.1 – A table")
+    P.table(df)
+    assert len(shown) == 1 and len(updated) == 1                       # one output: the caption, then the table
+    assert updated[0].index("Table 9.1") < updated[0].index("<table")
+    A.label("RECOMPUTED", "Figure 9.1 – A figure")                     # a figure's caption stays an output of its own
+    P.verdict(True, "a check")
+    P.table(df)                                                       # a table without a caption
+    assert len(shown) == 4 and len(updated) == 1

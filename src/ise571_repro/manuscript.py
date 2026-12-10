@@ -398,11 +398,14 @@ def show_figure(fig, dpi: int = 150):
     import io
 
     import matplotlib.pyplot as plt
+
+    from .present import release_caption
     buf = io.BytesIO()
     fig.savefig(buf, format="png", dpi=dpi)
     plt.close(fig)
     try:
         from IPython.display import Image, display
+        release_caption()             # a table caption waiting for its table stays a separate output
         display(Image(buf.getvalue()))
     except ImportError:          # not in IPython: nothing to show
         pass
