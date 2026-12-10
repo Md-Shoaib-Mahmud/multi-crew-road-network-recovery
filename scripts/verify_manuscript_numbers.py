@@ -1,10 +1,11 @@
-"""Regenerate the result values printed in the manuscript (Tables I-IV, the note of Table II and the result
-quantities quoted in the text: 318 values) and compare each with the manuscript at the printed precision.
+"""Regenerate the result values printed in the manuscript (Tables II-V, the note of Table III and the quantities
+quoted in the text; reproducibility/manuscript_reported_values.csv lists them) and compare each with the manuscript at
+the printed precision.
 
     python scripts/verify_manuscript_numbers.py                          # from the archived HPC results
     python scripts/verify_manuscript_numbers.py --source outputs/full_reproduction   # from a Full Reproduction
 
-Table I's network sizes are measured on the downloaded TNTP files when they are present (scripts/download_data.py).
+Table II's network sizes are measured on the downloaded TNTP files when they are present (scripts/download_data.py).
 Exit code 0 when no regenerated value differs from the manuscript, 2 when at least one differs (1 means the script
 itself failed).
 """

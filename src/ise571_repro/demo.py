@@ -199,17 +199,27 @@ def loss_curve(ctx, crews: list) -> pd.DataFrame:
     return df
 
 
-def plot_loss_curves(curves: dict, title: str = ""):
-    """curves: {label: loss_curve(...)}; step plot of Phi(S) - Phi_0 over time."""
+#: line styles of plot_loss_curves: the curves are told apart by line style as well as by colour (grayscale print)
+LOSS_STYLES = ["-", "--", "-.", ":", (0, (6, 1.5, 1, 1.5, 1, 1.5))]
+
+
+def plot_loss_curves(curves: dict, title: str = "", linthresh: float = 1e3):
+    """curves: {label: loss_curve(...)}; step plot of Phi(S) - Phi_0 over time on a symmetric-log axis (linear
+    below `linthresh`; ticks at 0 and at the decades above it)."""
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6.5, 2.8))
-    for lab, df in curves.items():
+    ymax = 0.0
+    for i, (lab, df) in enumerate(curves.items()):
         x = np.r_[df.start_day.to_numpy(), df.start_day.iloc[-1] + df.length_days.iloc[-1]]
         y = np.r_[df.delta.to_numpy(), 0.0]
-        ax.step(x, y, where="post", label=f"{lab} (L = {df.area.sum():.4g})")
+        ymax = max(ymax, float(np.max(y)))
+        ax.step(x, y, where="post", ls=LOSS_STYLES[i % len(LOSS_STYLES)], lw=1.3,
+                label=f"{lab} (L = {df.area.sum():.4g})")
     ax.set_xlabel("time (days)")
-    ax.set_ylabel("Φ(S) − Φ₀ (network time units)")
-    ax.set_yscale("symlog", linthresh=1e3)
+    ax.set_ylabel(r"$\Phi(S) - \Phi_0$ (network time units)")
+    ax.set_yscale("symlog", linthresh=linthresh)
+    lo, hi = int(round(np.log10(linthresh))), int(np.floor(np.log10(max(ymax, linthresh))))
+    ax.set_yticks([0.0] + [10.0 ** k for k in range(lo, hi + 1)])
     ax.legend(fontsize=7)
     if title:
         ax.set_title(title, fontsize=9)

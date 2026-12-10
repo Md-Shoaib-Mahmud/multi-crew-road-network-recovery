@@ -1,275 +1,287 @@
 table,row,column,reported,location,regenerated,provenance,agreement
-II,rule_wspt_ue,SF 10,5.22,Table II,5.22,RECOMPUTED,MATCH
-II,rule_wspt_ue,SF 14,19.0,Table II,19.0,RECOMPUTED,MATCH
-II,rule_wspt_ue,AN 20,0.681,Table II,0.681,RECOMPUTED,MATCH
-II,rule_wspt_ue,AN 40,18.9,Table II,18.9,RECOMPUTED,MATCH
-II,rule_wspt_ue,CH 20,0.908,Table II,0.908,RECOMPUTED,MATCH
-II,rule_wspt_ue,CH 40,1.43,Table II,1.43,RECOMPUTED,MATCH
-II,rule_wspt_ue,rank SF,11.8,Table II,11.8,RECOMPUTED,MATCH
-II,rule_wspt_ue,rank AN,8.50,Table II,8.50,RECOMPUTED,MATCH
-II,rule_wspt_ue,rank CH,5.00,Table II,5.00,RECOMPUTED,MATCH
-II,rule_wspt_ue,Optimum reached (%),0.0,Table II,0.0,RECOMPUTED,MATCH
-II,mip_wct_ue,SF 10,5.81,Table II,5.81,RECOMPUTED,MATCH
-II,mip_wct_ue,SF 14,21.8,Table II,21.8,RECOMPUTED,MATCH
-II,mip_wct_ue,AN 20,0.666,Table II,0.666,RECOMPUTED,MATCH
-II,mip_wct_ue,AN 40,20.3,Table II,20.3,RECOMPUTED,MATCH
-II,mip_wct_ue,CH 20,0.798,Table II,0.798,RECOMPUTED,MATCH
-II,mip_wct_ue,CH 40,1.10,Table II,1.10,RECOMPUTED,MATCH
-II,mip_wct_ue,rank SF,12.6,Table II,12.6,RECOMPUTED,MATCH
-II,mip_wct_ue,rank AN,8.53,Table II,8.53,RECOMPUTED,MATCH
-II,mip_wct_ue,rank CH,3.38,Table II,3.38,RECOMPUTED,MATCH
-II,mip_wct_ue,Optimum reached (%),0.0,Table II,0.0,RECOMPUTED,MATCH
-II,greedy_ratio,SF 10,3.00,Table II,3.00,RECOMPUTED,MATCH
-II,greedy_ratio,SF 14,1.10,Table II,1.10,RECOMPUTED,MATCH
-II,greedy_ratio,AN 20,0.266,Table II,0.266,RECOMPUTED,MATCH
-II,greedy_ratio,AN 40,11.8,Table II,11.8,RECOMPUTED,MATCH
-II,greedy_ratio,CH 20,0.417,Table II,0.417,RECOMPUTED,MATCH
-II,greedy_ratio,CH 40,1.04,Table II,1.04,RECOMPUTED,MATCH
-II,greedy_ratio,rank SF,7.78,Table II,7.78,RECOMPUTED,MATCH
-II,greedy_ratio,rank AN,4.66,Table II,4.66,RECOMPUTED,MATCH
-II,greedy_ratio,rank CH,5.13,Table II,5.12,RECOMPUTED,MATCH
-II,greedy_ratio,Optimum reached (%),37.5,Table II,37.5,RECOMPUTED,MATCH
-II,greedy_ratio_sa,SF 10,0.216,Table II,0.216,RECOMPUTED,MATCH
-II,greedy_ratio_sa,SF 14,0.116,Table II,0.116,RECOMPUTED,MATCH
-II,greedy_ratio_sa,AN 20,0.237,Table II,0.237,RECOMPUTED,MATCH
-II,greedy_ratio_sa,AN 40,5.97,Table II,5.97,RECOMPUTED,MATCH
-II,greedy_ratio_sa,CH 20,0.409,Table II,0.409,RECOMPUTED,MATCH
-II,greedy_ratio_sa,CH 40,1.02,Table II,1.02,RECOMPUTED,MATCH
-II,greedy_ratio_sa,rank SF,4.17,Table II,4.17,RECOMPUTED,MATCH
-II,greedy_ratio_sa,rank AN,3.47,Table II,3.47,RECOMPUTED,MATCH
-II,greedy_ratio_sa,rank CH,4.38,Table II,4.38,RECOMPUTED,MATCH
-II,greedy_ratio_sa,Optimum reached (%),55.1,Table II,55.1,RECOMPUTED,MATCH
-II,sa_exact,SF 10,1.55,Table II,1.55,RECOMPUTED,MATCH
-II,sa_exact,SF 14,0.613,Table II,0.613,RECOMPUTED,MATCH
-II,sa_exact,AN 20,4.57,Table II,4.57,RECOMPUTED,MATCH
-II,sa_exact,AN 40,25.9,Table II,25.9,RECOMPUTED,MATCH
-II,sa_exact,CH 20,5.41,Table II,5.41,RECOMPUTED,MATCH
-II,sa_exact,CH 40,16.4,Table II,16.4,RECOMPUTED,MATCH
-II,sa_exact,rank SF,8.84,Table II,8.84,RECOMPUTED,MATCH
-II,sa_exact,rank AN,13.3,Table II,13.2,RECOMPUTED,MATCH
-II,sa_exact,rank CH,13.8,Table II,13.8,RECOMPUTED,MATCH
-II,sa_exact,Optimum reached (%),3.2,Table II,3.2,RECOMPUTED,MATCH
-II,ga_exact_p10,SF 10,1.30,Table II,1.30,RECOMPUTED,MATCH
-II,ga_exact_p10,SF 14,0.602,Table II,0.602,RECOMPUTED,MATCH
-II,ga_exact_p10,AN 20,5.34,Table II,5.34,RECOMPUTED,MATCH
-II,ga_exact_p10,AN 40,26.5,Table II,26.5,RECOMPUTED,MATCH
-II,ga_exact_p10,CH 20,3.53,Table II,3.53,RECOMPUTED,MATCH
-II,ga_exact_p10,CH 40,12.0,Table II,12.0,RECOMPUTED,MATCH
-II,ga_exact_p10,rank SF,8.38,Table II,8.38,RECOMPUTED,MATCH
-II,ga_exact_p10,rank AN,12.5,Table II,12.5,RECOMPUTED,MATCH
-II,ga_exact_p10,rank CH,11.4,Table II,11.4,RECOMPUTED,MATCH
-II,ga_exact_p10,Optimum reached (%),16.3,Table II,16.3,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,SF 10,0.530,Table II,0.530,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,SF 14,0.206,Table II,0.206,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,AN 20,0.125,Table II,0.125,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,AN 40,8.91,Table II,8.91,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,CH 20,0.318,Table II,0.318,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,CH 40,0.854,Table II,0.854,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,rank SF,5.08,Table II,5.08,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,rank AN,2.58,Table II,2.58,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,rank CH,3.13,Table II,3.12,RECOMPUTED,MATCH
-II,ga_exact_p10_gs,Optimum reached (%),45.3,Table II,45.3,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,SF 10,6.54,Table II,6.54,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,SF 14,4.16,Table II,4.16,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,AN 20,2.24,Table II,2.24,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,AN 40,25.3,Table II,25.3,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,CH 20,5.96,Table II,5.96,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,CH 40,16.4,Table II,16.4,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,rank SF,11.6,Table II,11.6,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,rank AN,10.3,Table II,10.2,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,rank CH,13.4,Table II,13.4,RECOMPUTED,MATCH
-II,ga_gnn_surrogate_only,Optimum reached (%),4.9,Table II,4.9,RECOMPUTED,MATCH
-II,ga_tree_fixed,SF 10,0.110,Table II,0.110,RECOMPUTED,MATCH
-II,ga_tree_fixed,SF 14,0.147,Table II,0.147,RECOMPUTED,MATCH
-II,ga_tree_fixed,AN 20,0.506,Table II,0.506,RECOMPUTED,MATCH
-II,ga_tree_fixed,AN 40,11.9,Table II,11.9,RECOMPUTED,MATCH
-II,ga_tree_fixed,CH 20,1.25,Table II,1.25,RECOMPUTED,MATCH
-II,ga_tree_fixed,CH 40,4.11,Table II,4.11,RECOMPUTED,MATCH
-II,ga_tree_fixed,rank SF,4.06,Table II,4.06,RECOMPUTED,MATCH
-II,ga_tree_fixed,rank AN,7.47,Table II,7.47,RECOMPUTED,MATCH
-II,ga_tree_fixed,rank CH,8.88,Table II,8.88,RECOMPUTED,MATCH
-II,ga_tree_fixed,Optimum reached (%),69.9,Table II,69.9,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,SF 10,0.115,Table II,0.115,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,SF 14,0.145,Table II,0.145,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,AN 20,0.412,Table II,0.412,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,AN 40,12.0,Table II,12.0,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,CH 20,1.37,Table II,1.37,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,CH 40,3.57,Table II,3.57,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,rank SF,4.16,Table II,4.16,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,rank AN,7.16,Table II,7.16,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,rank CH,8.25,Table II,8.25,RECOMPUTED,MATCH
-II,ga_gnn_fixed_noft,Optimum reached (%),66.9,Table II,66.9,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,SF 10,0.084,Table II,0.084,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,SF 14,0.108,Table II,0.108,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,AN 20,0.266,Table II,0.266,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,AN 40,11.2,Table II,11.2,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,CH 20,0.381,Table II,0.381,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,CH 40,3.69,Table II,3.69,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,rank SF,2.89,Table II,2.89,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,rank AN,5.19,Table II,5.19,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,rank CH,6.63,Table II,6.62,RECOMPUTED,MATCH
-II,ga_gnn_adaptive,Optimum reached (%),80.3,Table II,80.3,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,SF 10,0.021,Table II,0.021,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,SF 14,0.064,Table II,0.064,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,AN 20,0.028,Table II,0.028,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,AN 40,1.59,Table II,1.59,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,CH 20,0.026,Table II,0.026,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,CH 40,0.098,Table II,0.098,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,rank SF,2.08,Table II,2.08,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,rank AN,1.27,Table II,1.27,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,rank CH,1.38,Table II,1.38,RECOMPUTED,MATCH
-II,ga_gnn_adaptive_gs,Optimum reached (%),86.5,Table II,86.5,RECOMPUTED,MATCH
-IV,greedy_ratio,SF 14,0.162,Table IV,0.162,RECOMPUTED,MATCH
-IV,greedy_ratio,AN 40,6.70,Table IV,6.70,RECOMPUTED,MATCH
-IV,greedy_ratio,CH 20,0.503,Table IV,0.503,RECOMPUTED,MATCH
-IV,greedy_ratio,CH 40,0.414,Table IV,0.414,RECOMPUTED,MATCH
-IV,greedy_ratio_sa,SF 14,0.049,Table IV,0.049,RECOMPUTED,MATCH
-IV,greedy_ratio_sa,AN 40,0.518,Table IV,0.518,RECOMPUTED,MATCH
-IV,greedy_ratio_sa,CH 20,0.082,Table IV,0.082,RECOMPUTED,MATCH
-IV,greedy_ratio_sa,CH 40,0.328,Table IV,0.328,RECOMPUTED,MATCH
-IV,sa_exact,SF 14,0.069,Table IV,0.069,RECOMPUTED,MATCH
-IV,sa_exact,AN 40,2.32,Table IV,2.32,RECOMPUTED,MATCH
-IV,sa_exact,CH 20,1.34,Table IV,1.34,RECOMPUTED,MATCH
-IV,sa_exact,CH 40,8.47,Table IV,8.47,RECOMPUTED,MATCH
-IV,ga_exact_p10,SF 14,0.142,Table IV,0.142,RECOMPUTED,MATCH
-IV,ga_exact_p10,AN 40,1.62,Table IV,1.62,RECOMPUTED,MATCH
-IV,ga_exact_p10,CH 20,0.154,Table IV,0.154,RECOMPUTED,MATCH
-IV,ga_exact_p10,CH 40,3.15,Table IV,3.15,RECOMPUTED,MATCH
-IV,ga_tree_fixed,SF 14,0.087,Table IV,0.087,RECOMPUTED,MATCH
-IV,ga_tree_fixed,AN 40,0.949,Table IV,0.949,RECOMPUTED,MATCH
-IV,ga_tree_fixed,CH 20,0.092,Table IV,0.092,RECOMPUTED,MATCH
-IV,ga_tree_fixed,CH 40,0.490,Table IV,0.490,RECOMPUTED,MATCH
-IV,ga_gnn_fixed,SF 14,0.098,Table IV,0.098,RECOMPUTED,MATCH
-IV,ga_gnn_fixed,AN 40,3.83,Table IV,3.83,RECOMPUTED,MATCH
-IV,ga_gnn_fixed,CH 20,0.076,Table IV,0.076,RECOMPUTED,MATCH
-IV,ga_gnn_fixed,CH 40,0.785,Table IV,0.785,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive,SF 14,0.099,Table IV,0.099,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive,AN 40,4.60,Table IV,4.60,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive,CH 20,0.038,Table IV,0.038,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive,CH 40,0.869,Table IV,0.869,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive_gs,SF 14,0.069,Table IV,0.069,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive_gs,AN 40,0.012,Table IV,0.012,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive_gs,CH 20,0.001,Table IV,0.001,RECOMPUTED,MATCH
-IV,ga_gnn_adaptive_gs,CH 40,0.026,Table IV,0.026,RECOMPUTED,MATCH
-III,H1-SF,z,-24.1,Table III,-24.1,RECOMPUTED,MATCH
-III,H1-SF,p_holm,<1e-100,Table III,9.5e-128,RECOMPUTED,MATCH
-III,H1-SF,boot_ps,0.89,Table III,0.89,RECOMPUTED,MATCH
-III,H1-SF,boot_ps_ci_low,0.85,Table III,0.85,RECOMPUTED,MATCH
-III,H1-SF,boot_ps_ci_high,0.93,Table III,0.93,RECOMPUTED,MATCH
-III,H1-SF,boot_mean_diff,-0.86,Table III,-0.86,RECOMPUTED,MATCH
-III,H1-SF,boot_ci_low,-1.10,Table III,-1.10,RECOMPUTED,MATCH
-III,H1-SF,boot_ci_high,-0.63,Table III,-0.63,RECOMPUTED,MATCH
-III,H1-SF,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H1-AN,z,-22.0,Table III,-22.0,RECOMPUTED,MATCH
-III,H1-AN,p_holm,<1e-100,Table III,3.4e-106,RECOMPUTED,MATCH
-III,H1-AN,boot_ps,0.99,Table III,0.99,RECOMPUTED,MATCH
-III,H1-AN,boot_ps_ci_low,0.98,Table III,0.98,RECOMPUTED,MATCH
-III,H1-AN,boot_ps_ci_high,1.00,Table III,1.00,RECOMPUTED,MATCH
-III,H1-AN,boot_mean_diff,-10.2,Table III,-10.2,RECOMPUTED,MATCH
-III,H1-AN,boot_ci_low,-14.6,Table III,-14.6,RECOMPUTED,MATCH
-III,H1-AN,boot_ci_high,-6.4,Table III,-6.4,RECOMPUTED,MATCH
-III,H1-AN,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H1-CH,z,-7.9,Table III,-7.9,RECOMPUTED,MATCH
-III,H1-CH,p_holm,9e-15,Table III,9e-15,RECOMPUTED,MATCH
-III,H1-CH,boot_ps,0.99,Table III,0.99,RECOMPUTED,MATCH
-III,H1-CH,boot_ps_ci_low,0.95,Table III,0.95,RECOMPUTED,MATCH
-III,H1-CH,boot_ps_ci_high,1.00,Table III,1.00,RECOMPUTED,MATCH
-III,H1-CH,boot_mean_diff,-5.71,Table III,-5.71,RECOMPUTED,MATCH
-III,H1-CH,boot_ci_low,-8.00,Table III,-8.00,RECOMPUTED,MATCH
-III,H1-CH,boot_ci_high,-3.42,Table III,-3.42,RECOMPUTED,MATCH
-III,H1-CH,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H2-CH,z,-5.3,Table III,-5.3,RECOMPUTED,MATCH
-III,H2-CH,p_holm,2e-7,Table III,2e-07,RECOMPUTED,MATCH
-III,H2-CH,boot_ps,0.94,Table III,0.94,RECOMPUTED,MATCH
-III,H2-CH,boot_ps_ci_low,0.83,Table III,0.82,RECOMPUTED,MATCH
-III,H2-CH,boot_ps_ci_high,1.00,Table III,1.00,RECOMPUTED,MATCH
-III,H2-CH,boot_mean_diff,-1.20,Table III,-1.20,RECOMPUTED,MATCH
-III,H2-CH,boot_ci_low,-2.34,Table III,-2.34,RECOMPUTED,MATCH
-III,H2-CH,boot_ci_high,-0.11,Table III,-0.11,RECOMPUTED,MATCH
-III,H2-CH,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H3-AN,z,-11.9,Table III,-11.9,RECOMPUTED,MATCH
-III,H3-AN,p_holm,4e-32,Table III,4e-32,RECOMPUTED,MATCH
-III,H3-AN,boot_ps,0.74,Table III,0.74,RECOMPUTED,MATCH
-III,H3-AN,boot_ps_ci_low,0.67,Table III,0.67,RECOMPUTED,MATCH
-III,H3-AN,boot_ps_ci_high,0.80,Table III,0.80,RECOMPUTED,MATCH
-III,H3-AN,boot_mean_diff,-0.49,Table III,-0.49,RECOMPUTED,MATCH
-III,H3-AN,boot_ci_low,-1.39,Table III,-1.39,RECOMPUTED,MATCH
-III,H3-AN,boot_ci_high,0.42,Table III,0.42,RECOMPUTED,MATCH
-III,H3-AN,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H3-CH,z,-3.9,Table III,-3.9,RECOMPUTED,MATCH
-III,H3-CH,p_holm,1e-4,Table III,1e-04,RECOMPUTED,MATCH
-III,H3-CH,boot_ps,0.75,Table III,0.75,RECOMPUTED,MATCH
-III,H3-CH,boot_ps_ci_low,0.57,Table III,0.57,RECOMPUTED,MATCH
-III,H3-CH,boot_ps_ci_high,0.91,Table III,0.91,RECOMPUTED,MATCH
-III,H3-CH,boot_mean_diff,-0.43,Table III,-0.43,RECOMPUTED,MATCH
-III,H3-CH,boot_ci_low,-1.33,Table III,-1.33,RECOMPUTED,MATCH
-III,H3-CH,boot_ci_high,0.30,Table III,0.30,RECOMPUTED,MATCH
-III,H3-CH,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H4-AN,z,-21.0,Table III,-21.0,RECOMPUTED,MATCH
-III,H4-AN,p_holm,2e-97,Table III,2e-97,RECOMPUTED,MATCH
-III,H4-AN,boot_ps,0.94,Table III,0.94,RECOMPUTED,MATCH
-III,H4-AN,boot_ps_ci_low,0.88,Table III,0.88,RECOMPUTED,MATCH
-III,H4-AN,boot_ps_ci_high,0.98,Table III,0.98,RECOMPUTED,MATCH
-III,H4-AN,boot_mean_diff,-2.29,Table III,-2.29,RECOMPUTED,MATCH
-III,H4-AN,boot_ci_low,-4.74,Table III,-4.74,RECOMPUTED,MATCH
-III,H4-AN,boot_ci_high,-0.37,Table III,-0.37,RECOMPUTED,MATCH
-III,H4-AN,decision,true,Table III,True,RECOMPUTED,MATCH
-III,H4-CH,z,-8.0,Table III,-8.0,RECOMPUTED,MATCH
-III,H4-CH,p_holm,7e-15,Table III,7e-15,RECOMPUTED,MATCH
-III,H4-CH,boot_ps,1.00,Table III,1.00,RECOMPUTED,MATCH
-III,H4-CH,boot_ps_ci_low,1.00,Table III,1.00,RECOMPUTED,MATCH
-III,H4-CH,boot_ps_ci_high,1.00,Table III,1.00,RECOMPUTED,MATCH
-III,H4-CH,boot_mean_diff,-0.65,Table III,-0.65,RECOMPUTED,MATCH
-III,H4-CH,boot_ci_low,-1.10,Table III,-1.10,RECOMPUTED,MATCH
-III,H4-CH,boot_ci_high,-0.24,Table III,-0.24,RECOMPUTED,MATCH
-III,H4-CH,decision,true,Table III,True,RECOMPUTED,MATCH
-I,SiouxFalls,nodes,24,Table I,24,RECOMPUTED,MATCH
-I,SiouxFalls,links,76,Table I,76,RECOMPUTED,MATCH
-I,SiouxFalls,Inst.,32,Table I,32,RECOMPUTED,MATCH
-I,SiouxFalls,Seeds,30,Table I,30,RECOMPUTED,MATCH
-I,SiouxFalls,Solve (ms),6.3,Table I,6.3,RECOMPUTED,MATCH
-I,Anaheim,nodes,416,Table I,416,RECOMPUTED,MATCH
-I,Anaheim,links,914,Table I,914,RECOMPUTED,MATCH
-I,Anaheim,Inst.,32,Table I,32,RECOMPUTED,MATCH
-I,Anaheim,Seeds,20,Table I,20,RECOMPUTED,MATCH
-I,Anaheim,Solve (ms),16.6,Table I,16.6,RECOMPUTED,MATCH
-I,ChicagoSketch,nodes,933,Table I,933,RECOMPUTED,MATCH
-I,ChicagoSketch,links,2950,Table I,2950,RECOMPUTED,MATCH
-I,ChicagoSketch,Inst.,8,Table I,8,RECOMPUTED,MATCH
-I,ChicagoSketch,Seeds,10,Table I,10,RECOMPUTED,MATCH
-I,ChicagoSketch,Solve (ms),990,Table I,990,RECOMPUTED,MATCH
-II-note,methods,,19,Table II caption: 19 methods,19,RECOMPUTED,MATCH
-II-note,rules_gap_min,,17.6,Table II note: five priority rules (mean gaps 17.6--563%),17.6,RECOMPUTED,MATCH
-II-note,rules_gap_max,,563,Table II note,563,RECOMPUTED,MATCH
-II-note,rules_rank_min,,13.8,Table II note: ranks 13.8--18.4,13.8,RECOMPUTED,MATCH
-II-note,rules_rank_max,,18.4,Table II note,18.4,RECOMPUTED,MATCH
-II-note,greedy_dtstt_gap_min,,2.6,Table II note: greedy by largest reduction of Delta (2.6--23.1%),2.6,RECOMPUTED,MATCH
-II-note,greedy_dtstt_gap_max,,23.1,Table II note,23.1,RECOMPUTED,MATCH
-II-note,ga_exact_gap_min,,1.04,Table II note: default exact GA (1.04--30.2%),1.04,RECOMPUTED,MATCH
-II-note,ga_exact_gap_max,,30.2,Table II note,30.2,RECOMPUTED,MATCH
-II-note,certified_runs_stochastic,,680,Table II note: 680 runs per stochastic method,680,RECOMPUTED,MATCH
-II-note,certified_runs_deterministic,,24,Table II note: 24 per deterministic method,24,RECOMPUTED,MATCH
-II-note,claim_gs_lowest_gap_every_column,,true,V-B: lowest mean gap in every column of Table II,True,RECOMPUTED,MATCH
-II-note,claim_gs_best_rank_every_network,,true,V-B: best average rank on every network,True,RECOMPUTED,MATCH
-II-note,claim_proposed_second_on_SF,,true,V-B: on Sioux Falls lower mean gaps than every other method except its greedy-seeded variant,True,RECOMPUTED,MATCH
-II-note,claim_unseeded_GAs_above_10pct_AN40,,true,V-B: on Anaheim with n=40 all unseeded GAs remained more than 10% above the reference,True,RECOMPUTED,MATCH
-text,runs_total,,"23,314","Abstract, V-A: 23,314 runs",23314,RECOMPUTED,MATCH
-text,instances_total,,72,Abstract: 72 instances,72,RECOMPUTED,MATCH
-text,certified_instances,,24,"Abstract, V-A: 24 instances with certified optima",24,RECOMPUTED,MATCH
-text,methods_total,,19,Abstract: 19 methods,19,RECOMPUTED,MATCH
-text,penalty_hours_SiouxFalls,,11.5,III-A: one unserved trip costs 11.5 h on Sioux Falls,11.5,HPC-ARCHIVED,MATCH
+II,SiouxFalls,nodes,24,Table II,24,RECOMPUTED,MATCH
+II,SiouxFalls,links,76,Table II,76,RECOMPUTED,MATCH
+II,SiouxFalls,Inst.,32,Table II,32,RECOMPUTED,MATCH
+II,SiouxFalls,Seeds,30,Table II,30,RECOMPUTED,MATCH
+II,SiouxFalls,Budget (smaller n),400,Table II,400,RECOMPUTED,MATCH
+II,SiouxFalls,Budget (larger n),2000,Table II,2000,RECOMPUTED,MATCH
+II,SiouxFalls,Solve (ms),6.3,Table II,6.3,RECOMPUTED,MATCH
+II,Anaheim,nodes,416,Table II,416,RECOMPUTED,MATCH
+II,Anaheim,links,914,Table II,914,RECOMPUTED,MATCH
+II,Anaheim,Inst.,32,Table II,32,RECOMPUTED,MATCH
+II,Anaheim,Seeds,20,Table II,20,RECOMPUTED,MATCH
+II,Anaheim,Budget (smaller n),2000,Table II,2000,RECOMPUTED,MATCH
+II,Anaheim,Budget (larger n),4000,Table II,4000,RECOMPUTED,MATCH
+II,Anaheim,Solve (ms),16.6,Table II,16.6,RECOMPUTED,MATCH
+II,ChicagoSketch,nodes,933,Table II,933,RECOMPUTED,MATCH
+II,ChicagoSketch,links,2950,Table II,2950,RECOMPUTED,MATCH
+II,ChicagoSketch,Inst.,8,Table II,8,RECOMPUTED,MATCH
+II,ChicagoSketch,Seeds,10,Table II,10,RECOMPUTED,MATCH
+II,ChicagoSketch,Budget (smaller n),1600,Table II,1600,RECOMPUTED,MATCH
+II,ChicagoSketch,Budget (larger n),3200,Table II,3200,RECOMPUTED,MATCH
+II,ChicagoSketch,Solve (ms),990,Table II,990,RECOMPUTED,MATCH
+III,rule_wspt_ue,SF 10,5.22,Table III,5.22,RECOMPUTED,MATCH
+III,rule_wspt_ue,SF 14,19.0,Table III,19.0,RECOMPUTED,MATCH
+III,rule_wspt_ue,AN 20,0.681,Table III,0.681,RECOMPUTED,MATCH
+III,rule_wspt_ue,AN 40,18.9,Table III,18.9,RECOMPUTED,MATCH
+III,rule_wspt_ue,CH 20,0.908,Table III,0.908,RECOMPUTED,MATCH
+III,rule_wspt_ue,CH 40,1.43,Table III,1.43,RECOMPUTED,MATCH
+III,rule_wspt_ue,rank SF,11.8,Table III,11.8,RECOMPUTED,MATCH
+III,rule_wspt_ue,rank AN,8.50,Table III,8.50,RECOMPUTED,MATCH
+III,rule_wspt_ue,rank CH,5.00,Table III,5.00,RECOMPUTED,MATCH
+III,rule_wspt_ue,Optimum reached (%),0.0,Table III,0.0,RECOMPUTED,MATCH
+III,mip_wct_ue,SF 10,5.81,Table III,5.81,RECOMPUTED,MATCH
+III,mip_wct_ue,SF 14,21.8,Table III,21.8,RECOMPUTED,MATCH
+III,mip_wct_ue,AN 20,0.666,Table III,0.666,RECOMPUTED,MATCH
+III,mip_wct_ue,AN 40,20.3,Table III,20.3,RECOMPUTED,MATCH
+III,mip_wct_ue,CH 20,0.798,Table III,0.798,RECOMPUTED,MATCH
+III,mip_wct_ue,CH 40,1.10,Table III,1.10,RECOMPUTED,MATCH
+III,mip_wct_ue,rank SF,12.6,Table III,12.6,RECOMPUTED,MATCH
+III,mip_wct_ue,rank AN,8.53,Table III,8.53,RECOMPUTED,MATCH
+III,mip_wct_ue,rank CH,3.38,Table III,3.38,RECOMPUTED,MATCH
+III,mip_wct_ue,Optimum reached (%),0.0,Table III,0.0,RECOMPUTED,MATCH
+III,greedy_ratio,SF 10,3.00,Table III,3.00,RECOMPUTED,MATCH
+III,greedy_ratio,SF 14,1.10,Table III,1.10,RECOMPUTED,MATCH
+III,greedy_ratio,AN 20,0.266,Table III,0.266,RECOMPUTED,MATCH
+III,greedy_ratio,AN 40,11.8,Table III,11.8,RECOMPUTED,MATCH
+III,greedy_ratio,CH 20,0.417,Table III,0.417,RECOMPUTED,MATCH
+III,greedy_ratio,CH 40,1.04,Table III,1.04,RECOMPUTED,MATCH
+III,greedy_ratio,rank SF,7.78,Table III,7.78,RECOMPUTED,MATCH
+III,greedy_ratio,rank AN,4.66,Table III,4.66,RECOMPUTED,MATCH
+III,greedy_ratio,rank CH,5.13,Table III,5.12,RECOMPUTED,MATCH
+III,greedy_ratio,Optimum reached (%),37.5,Table III,37.5,RECOMPUTED,MATCH
+III,greedy_ratio_sa,SF 10,0.216,Table III,0.216,RECOMPUTED,MATCH
+III,greedy_ratio_sa,SF 14,0.116,Table III,0.116,RECOMPUTED,MATCH
+III,greedy_ratio_sa,AN 20,0.237,Table III,0.237,RECOMPUTED,MATCH
+III,greedy_ratio_sa,AN 40,5.97,Table III,5.97,RECOMPUTED,MATCH
+III,greedy_ratio_sa,CH 20,0.409,Table III,0.409,RECOMPUTED,MATCH
+III,greedy_ratio_sa,CH 40,1.02,Table III,1.02,RECOMPUTED,MATCH
+III,greedy_ratio_sa,rank SF,4.17,Table III,4.17,RECOMPUTED,MATCH
+III,greedy_ratio_sa,rank AN,3.47,Table III,3.47,RECOMPUTED,MATCH
+III,greedy_ratio_sa,rank CH,4.38,Table III,4.38,RECOMPUTED,MATCH
+III,greedy_ratio_sa,Optimum reached (%),55.1,Table III,55.1,RECOMPUTED,MATCH
+III,sa_exact,SF 10,1.55,Table III,1.55,RECOMPUTED,MATCH
+III,sa_exact,SF 14,0.613,Table III,0.613,RECOMPUTED,MATCH
+III,sa_exact,AN 20,4.57,Table III,4.57,RECOMPUTED,MATCH
+III,sa_exact,AN 40,25.9,Table III,25.9,RECOMPUTED,MATCH
+III,sa_exact,CH 20,5.41,Table III,5.41,RECOMPUTED,MATCH
+III,sa_exact,CH 40,16.4,Table III,16.4,RECOMPUTED,MATCH
+III,sa_exact,rank SF,8.84,Table III,8.84,RECOMPUTED,MATCH
+III,sa_exact,rank AN,13.3,Table III,13.2,RECOMPUTED,MATCH
+III,sa_exact,rank CH,13.8,Table III,13.8,RECOMPUTED,MATCH
+III,sa_exact,Optimum reached (%),3.2,Table III,3.2,RECOMPUTED,MATCH
+III,ga_exact_p10,SF 10,1.30,Table III,1.30,RECOMPUTED,MATCH
+III,ga_exact_p10,SF 14,0.602,Table III,0.602,RECOMPUTED,MATCH
+III,ga_exact_p10,AN 20,5.34,Table III,5.34,RECOMPUTED,MATCH
+III,ga_exact_p10,AN 40,26.5,Table III,26.5,RECOMPUTED,MATCH
+III,ga_exact_p10,CH 20,3.53,Table III,3.53,RECOMPUTED,MATCH
+III,ga_exact_p10,CH 40,12.0,Table III,12.0,RECOMPUTED,MATCH
+III,ga_exact_p10,rank SF,8.38,Table III,8.38,RECOMPUTED,MATCH
+III,ga_exact_p10,rank AN,12.5,Table III,12.5,RECOMPUTED,MATCH
+III,ga_exact_p10,rank CH,11.4,Table III,11.4,RECOMPUTED,MATCH
+III,ga_exact_p10,Optimum reached (%),16.3,Table III,16.3,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,SF 10,0.530,Table III,0.530,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,SF 14,0.206,Table III,0.206,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,AN 20,0.125,Table III,0.125,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,AN 40,8.91,Table III,8.91,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,CH 20,0.318,Table III,0.318,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,CH 40,0.854,Table III,0.854,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,rank SF,5.08,Table III,5.08,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,rank AN,2.58,Table III,2.58,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,rank CH,3.13,Table III,3.12,RECOMPUTED,MATCH
+III,ga_exact_p10_gs,Optimum reached (%),45.3,Table III,45.3,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,SF 10,6.54,Table III,6.54,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,SF 14,4.16,Table III,4.16,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,AN 20,2.24,Table III,2.24,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,AN 40,25.3,Table III,25.3,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,CH 20,5.96,Table III,5.96,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,CH 40,16.4,Table III,16.4,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,rank SF,11.6,Table III,11.6,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,rank AN,10.3,Table III,10.2,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,rank CH,13.4,Table III,13.4,RECOMPUTED,MATCH
+III,ga_gnn_surrogate_only,Optimum reached (%),4.9,Table III,4.9,RECOMPUTED,MATCH
+III,ga_tree_fixed,SF 10,0.110,Table III,0.110,RECOMPUTED,MATCH
+III,ga_tree_fixed,SF 14,0.147,Table III,0.147,RECOMPUTED,MATCH
+III,ga_tree_fixed,AN 20,0.506,Table III,0.506,RECOMPUTED,MATCH
+III,ga_tree_fixed,AN 40,11.9,Table III,11.9,RECOMPUTED,MATCH
+III,ga_tree_fixed,CH 20,1.25,Table III,1.25,RECOMPUTED,MATCH
+III,ga_tree_fixed,CH 40,4.11,Table III,4.11,RECOMPUTED,MATCH
+III,ga_tree_fixed,rank SF,4.06,Table III,4.06,RECOMPUTED,MATCH
+III,ga_tree_fixed,rank AN,7.47,Table III,7.47,RECOMPUTED,MATCH
+III,ga_tree_fixed,rank CH,8.88,Table III,8.88,RECOMPUTED,MATCH
+III,ga_tree_fixed,Optimum reached (%),69.9,Table III,69.9,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,SF 10,0.115,Table III,0.115,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,SF 14,0.145,Table III,0.145,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,AN 20,0.412,Table III,0.412,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,AN 40,12.0,Table III,12.0,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,CH 20,1.37,Table III,1.37,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,CH 40,3.57,Table III,3.57,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,rank SF,4.16,Table III,4.16,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,rank AN,7.16,Table III,7.16,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,rank CH,8.25,Table III,8.25,RECOMPUTED,MATCH
+III,ga_gnn_fixed_noft,Optimum reached (%),66.9,Table III,66.9,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,SF 10,0.084,Table III,0.084,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,SF 14,0.108,Table III,0.108,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,AN 20,0.266,Table III,0.266,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,AN 40,11.2,Table III,11.2,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,CH 20,0.381,Table III,0.381,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,CH 40,3.69,Table III,3.69,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,rank SF,2.89,Table III,2.89,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,rank AN,5.19,Table III,5.19,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,rank CH,6.63,Table III,6.62,RECOMPUTED,MATCH
+III,ga_gnn_adaptive,Optimum reached (%),80.3,Table III,80.3,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,SF 10,0.021,Table III,0.021,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,SF 14,0.064,Table III,0.064,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,AN 20,0.028,Table III,0.028,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,AN 40,1.59,Table III,1.59,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,CH 20,0.026,Table III,0.026,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,CH 40,0.098,Table III,0.098,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,rank SF,2.08,Table III,2.08,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,rank AN,1.27,Table III,1.27,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,rank CH,1.38,Table III,1.38,RECOMPUTED,MATCH
+III,ga_gnn_adaptive_gs,Optimum reached (%),86.5,Table III,86.5,RECOMPUTED,MATCH
+V,greedy_ratio,SF 14,0.162,Table V,0.162,RECOMPUTED,MATCH
+V,greedy_ratio,AN 40,6.70,Table V,6.70,RECOMPUTED,MATCH
+V,greedy_ratio,CH 20,0.503,Table V,0.503,RECOMPUTED,MATCH
+V,greedy_ratio,CH 40,0.414,Table V,0.414,RECOMPUTED,MATCH
+V,greedy_ratio_sa,SF 14,0.049,Table V,0.049,RECOMPUTED,MATCH
+V,greedy_ratio_sa,AN 40,0.518,Table V,0.518,RECOMPUTED,MATCH
+V,greedy_ratio_sa,CH 20,0.082,Table V,0.082,RECOMPUTED,MATCH
+V,greedy_ratio_sa,CH 40,0.328,Table V,0.328,RECOMPUTED,MATCH
+V,sa_exact,SF 14,0.069,Table V,0.069,RECOMPUTED,MATCH
+V,sa_exact,AN 40,2.32,Table V,2.32,RECOMPUTED,MATCH
+V,sa_exact,CH 20,1.34,Table V,1.34,RECOMPUTED,MATCH
+V,sa_exact,CH 40,8.47,Table V,8.47,RECOMPUTED,MATCH
+V,ga_exact_p10,SF 14,0.142,Table V,0.142,RECOMPUTED,MATCH
+V,ga_exact_p10,AN 40,1.62,Table V,1.62,RECOMPUTED,MATCH
+V,ga_exact_p10,CH 20,0.154,Table V,0.154,RECOMPUTED,MATCH
+V,ga_exact_p10,CH 40,3.15,Table V,3.15,RECOMPUTED,MATCH
+V,ga_tree_fixed,SF 14,0.087,Table V,0.087,RECOMPUTED,MATCH
+V,ga_tree_fixed,AN 40,0.949,Table V,0.949,RECOMPUTED,MATCH
+V,ga_tree_fixed,CH 20,0.092,Table V,0.092,RECOMPUTED,MATCH
+V,ga_tree_fixed,CH 40,0.490,Table V,0.490,RECOMPUTED,MATCH
+V,ga_gnn_fixed,SF 14,0.098,Table V,0.098,RECOMPUTED,MATCH
+V,ga_gnn_fixed,AN 40,3.83,Table V,3.83,RECOMPUTED,MATCH
+V,ga_gnn_fixed,CH 20,0.076,Table V,0.076,RECOMPUTED,MATCH
+V,ga_gnn_fixed,CH 40,0.785,Table V,0.785,RECOMPUTED,MATCH
+V,ga_gnn_adaptive,SF 14,0.099,Table V,0.099,RECOMPUTED,MATCH
+V,ga_gnn_adaptive,AN 40,4.60,Table V,4.60,RECOMPUTED,MATCH
+V,ga_gnn_adaptive,CH 20,0.038,Table V,0.038,RECOMPUTED,MATCH
+V,ga_gnn_adaptive,CH 40,0.869,Table V,0.869,RECOMPUTED,MATCH
+V,ga_gnn_adaptive_gs,SF 14,0.069,Table V,0.069,RECOMPUTED,MATCH
+V,ga_gnn_adaptive_gs,AN 40,0.012,Table V,0.012,RECOMPUTED,MATCH
+V,ga_gnn_adaptive_gs,CH 20,0.001,Table V,0.001,RECOMPUTED,MATCH
+V,ga_gnn_adaptive_gs,CH 40,0.026,Table V,0.026,RECOMPUTED,MATCH
+IV,H1-SF,z,-24.1,Table IV,-24.1,RECOMPUTED,MATCH
+IV,H1-SF,p_holm,<1e-100,Table IV,9.5e-128,RECOMPUTED,MATCH
+IV,H1-SF,boot_ps,0.89,Table IV,0.89,RECOMPUTED,MATCH
+IV,H1-SF,boot_ps_ci_low,0.85,Table IV,0.85,RECOMPUTED,MATCH
+IV,H1-SF,boot_ps_ci_high,0.93,Table IV,0.93,RECOMPUTED,MATCH
+IV,H1-SF,boot_mean_diff,-0.86,Table IV,-0.86,RECOMPUTED,MATCH
+IV,H1-SF,boot_ci_low,-1.10,Table IV,-1.10,RECOMPUTED,MATCH
+IV,H1-SF,boot_ci_high,-0.63,Table IV,-0.63,RECOMPUTED,MATCH
+IV,H1-SF,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H1-AN,z,-22.0,Table IV,-22.0,RECOMPUTED,MATCH
+IV,H1-AN,p_holm,<1e-100,Table IV,3.4e-106,RECOMPUTED,MATCH
+IV,H1-AN,boot_ps,0.99,Table IV,0.99,RECOMPUTED,MATCH
+IV,H1-AN,boot_ps_ci_low,0.98,Table IV,0.98,RECOMPUTED,MATCH
+IV,H1-AN,boot_ps_ci_high,1.00,Table IV,1.00,RECOMPUTED,MATCH
+IV,H1-AN,boot_mean_diff,-10.2,Table IV,-10.2,RECOMPUTED,MATCH
+IV,H1-AN,boot_ci_low,-14.6,Table IV,-14.6,RECOMPUTED,MATCH
+IV,H1-AN,boot_ci_high,-6.4,Table IV,-6.4,RECOMPUTED,MATCH
+IV,H1-AN,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H1-CH,z,-7.9,Table IV,-7.9,RECOMPUTED,MATCH
+IV,H1-CH,p_holm,9e-15,Table IV,9e-15,RECOMPUTED,MATCH
+IV,H1-CH,boot_ps,0.99,Table IV,0.99,RECOMPUTED,MATCH
+IV,H1-CH,boot_ps_ci_low,0.95,Table IV,0.95,RECOMPUTED,MATCH
+IV,H1-CH,boot_ps_ci_high,1.00,Table IV,1.00,RECOMPUTED,MATCH
+IV,H1-CH,boot_mean_diff,-5.71,Table IV,-5.71,RECOMPUTED,MATCH
+IV,H1-CH,boot_ci_low,-8.00,Table IV,-8.00,RECOMPUTED,MATCH
+IV,H1-CH,boot_ci_high,-3.42,Table IV,-3.42,RECOMPUTED,MATCH
+IV,H1-CH,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H2-CH,z,-5.3,Table IV,-5.3,RECOMPUTED,MATCH
+IV,H2-CH,p_holm,2e-7,Table IV,2e-07,RECOMPUTED,MATCH
+IV,H2-CH,boot_ps,0.94,Table IV,0.94,RECOMPUTED,MATCH
+IV,H2-CH,boot_ps_ci_low,0.83,Table IV,0.82,RECOMPUTED,MATCH
+IV,H2-CH,boot_ps_ci_high,1.00,Table IV,1.00,RECOMPUTED,MATCH
+IV,H2-CH,boot_mean_diff,-1.20,Table IV,-1.20,RECOMPUTED,MATCH
+IV,H2-CH,boot_ci_low,-2.34,Table IV,-2.34,RECOMPUTED,MATCH
+IV,H2-CH,boot_ci_high,-0.11,Table IV,-0.11,RECOMPUTED,MATCH
+IV,H2-CH,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H3-AN,z,-11.9,Table IV,-11.9,RECOMPUTED,MATCH
+IV,H3-AN,p_holm,4e-32,Table IV,4e-32,RECOMPUTED,MATCH
+IV,H3-AN,boot_ps,0.74,Table IV,0.74,RECOMPUTED,MATCH
+IV,H3-AN,boot_ps_ci_low,0.67,Table IV,0.67,RECOMPUTED,MATCH
+IV,H3-AN,boot_ps_ci_high,0.80,Table IV,0.80,RECOMPUTED,MATCH
+IV,H3-AN,boot_mean_diff,-0.49,Table IV,-0.49,RECOMPUTED,MATCH
+IV,H3-AN,boot_ci_low,-1.39,Table IV,-1.39,RECOMPUTED,MATCH
+IV,H3-AN,boot_ci_high,0.42,Table IV,0.42,RECOMPUTED,MATCH
+IV,H3-AN,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H3-CH,z,-3.9,Table IV,-3.9,RECOMPUTED,MATCH
+IV,H3-CH,p_holm,1e-4,Table IV,1e-04,RECOMPUTED,MATCH
+IV,H3-CH,boot_ps,0.75,Table IV,0.75,RECOMPUTED,MATCH
+IV,H3-CH,boot_ps_ci_low,0.57,Table IV,0.57,RECOMPUTED,MATCH
+IV,H3-CH,boot_ps_ci_high,0.91,Table IV,0.91,RECOMPUTED,MATCH
+IV,H3-CH,boot_mean_diff,-0.43,Table IV,-0.43,RECOMPUTED,MATCH
+IV,H3-CH,boot_ci_low,-1.33,Table IV,-1.33,RECOMPUTED,MATCH
+IV,H3-CH,boot_ci_high,0.30,Table IV,0.30,RECOMPUTED,MATCH
+IV,H3-CH,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H4-AN,z,-21.0,Table IV,-21.0,RECOMPUTED,MATCH
+IV,H4-AN,p_holm,2e-97,Table IV,2e-97,RECOMPUTED,MATCH
+IV,H4-AN,boot_ps,0.94,Table IV,0.94,RECOMPUTED,MATCH
+IV,H4-AN,boot_ps_ci_low,0.88,Table IV,0.88,RECOMPUTED,MATCH
+IV,H4-AN,boot_ps_ci_high,0.98,Table IV,0.98,RECOMPUTED,MATCH
+IV,H4-AN,boot_mean_diff,-2.29,Table IV,-2.29,RECOMPUTED,MATCH
+IV,H4-AN,boot_ci_low,-4.74,Table IV,-4.74,RECOMPUTED,MATCH
+IV,H4-AN,boot_ci_high,-0.37,Table IV,-0.37,RECOMPUTED,MATCH
+IV,H4-AN,decision,true,Table IV,True,RECOMPUTED,MATCH
+IV,H4-CH,z,-8.0,Table IV,-8.0,RECOMPUTED,MATCH
+IV,H4-CH,p_holm,7e-15,Table IV,7e-15,RECOMPUTED,MATCH
+IV,H4-CH,boot_ps,1.00,Table IV,1.00,RECOMPUTED,MATCH
+IV,H4-CH,boot_ps_ci_low,1.00,Table IV,1.00,RECOMPUTED,MATCH
+IV,H4-CH,boot_ps_ci_high,1.00,Table IV,1.00,RECOMPUTED,MATCH
+IV,H4-CH,boot_mean_diff,-0.65,Table IV,-0.65,RECOMPUTED,MATCH
+IV,H4-CH,boot_ci_low,-1.10,Table IV,-1.10,RECOMPUTED,MATCH
+IV,H4-CH,boot_ci_high,-0.24,Table IV,-0.24,RECOMPUTED,MATCH
+IV,H4-CH,decision,true,Table IV,True,RECOMPUTED,MATCH
+III-note,methods,,19,Table III caption: average Friedman rank among 19 methods,19,RECOMPUTED,MATCH
+III-note,rules_gap_min,,17.6,Table III note: five priority rules (mean gaps 17.6--563%),17.6,RECOMPUTED,MATCH
+III-note,rules_gap_max,,563,Table III note,563,RECOMPUTED,MATCH
+III-note,rules_rank_min,,13.8,Table III note: ranks 13.8--18.4,13.8,RECOMPUTED,MATCH
+III-note,rules_rank_max,,18.4,Table III note,18.4,RECOMPUTED,MATCH
+III-note,greedy_dtstt_gap_min,,2.6,Table III note: greedy by largest reduction of Delta (2.6--23.1%),2.6,RECOMPUTED,MATCH
+III-note,greedy_dtstt_gap_max,,23.1,Table III note,23.1,RECOMPUTED,MATCH
+III-note,ga_exact_gap_min,,1.04,Table III note: default exact GA (1.04--30.2%),1.04,RECOMPUTED,MATCH
+III-note,ga_exact_gap_max,,30.2,Table III note,30.2,RECOMPUTED,MATCH
+III-note,certified_runs_stochastic,,680,Table III note: 680 runs per stochastic method,680,RECOMPUTED,MATCH
+III-note,certified_runs_deterministic,,24,Table III note: 24 per deterministic method,24,RECOMPUTED,MATCH
+III-note,claim_gs_lowest_gap_every_column,,true,V-B: lowest mean gap in every column of Table III,True,RECOMPUTED,MATCH
+III-note,claim_gs_best_rank_every_network,,true,V-B: best average rank on every network,True,RECOMPUTED,MATCH
+III-note,claim_proposed_second_on_SF,,true,V-B: on Sioux Falls lower mean gaps than every other method except its greedy-seeded variant,True,RECOMPUTED,MATCH
+III-note,claim_unseeded_GAs_above_10pct_AN40,,true,V-B: on Anaheim with n=40 all unseeded GAs remained more than 10% above the reference,True,RECOMPUTED,MATCH
+text,runs_total,,"23,314","Abstract, I: 23,314 runs",23314,RECOMPUTED,MATCH
+text,instances_total,,72,"Abstract, I: 72 instances",72,RECOMPUTED,MATCH
+text,certified_instances,,24,"Abstract, I, V-A: 24 instances with certified optima",24,RECOMPUTED,MATCH
+text,methods_total,,19,"Abstract, I, V-A: 19 methods",19,RECOMPUTED,MATCH
+text,penalty_hours_SiouxFalls,,11.5,III-A: 11.5 h per trip on Sioux Falls,11.5,HPC-ARCHIVED,MATCH
 text,penalty_hours_Anaheim,,21.1,III-A: 21.1 h on Anaheim,21.1,HPC-ARCHIVED,MATCH
 text,penalty_hours_ChicagoSketch,,124.4,III-A: 124.4 h on Chicago-Sketch,124.4,HPC-ARCHIVED,MATCH
-text,braess_max_pct_AN,,0.28,III-B: Braess-type increase by up to 0.28% on Anaheim,0.28,HPC-ARCHIVED,MATCH
-text,kappa_star_max_AN_CH,,0.87,III-B: kappa* at most 0.87 on Anaheim and Chicago-Sketch,0.87,HPC-ARCHIVED,MATCH
-text,kappa_star_max_SF,,34.4,III-B: 34.4 on one Sioux Falls scenario,34.4,HPC-ARCHIVED,MATCH
-text,mip_seconds_max,,0.86,V-B: MIP solved to proven optimality in at most 0.86 s,0.86,RECOMPUTED,MATCH
-text,additivity_error_median_pct_SiouxFalls,,9.6,V-B: median weight error 9.6% on Sioux Falls,9.6,RECOMPUTED,MATCH
+text,kappa_star_max_AN_CH,,0.87,III-A: kappa* at most 0.87 on Anaheim and Chicago-Sketch,0.87,HPC-ARCHIVED,MATCH
+text,kappa_star_max_SF,,34.4,III-A: 34.4 on one Sioux Falls scenario,34.4,HPC-ARCHIVED,MATCH
+text,braess_max_pct_AN,,0.28,III-B: a repair can raise TSTT by up to 0.28% on Anaheim,0.28,HPC-ARCHIVED,MATCH
+text,training_scenarios_total,,"1,020","IV-B: trained offline on UE states of 1,020 scenarios",1020,PRECOMPUTED-INPUT,MATCH
+text,core_hours_total,,"1,571.5","V-A: all runs took 1,571.5 core-hours",1571.5,RECOMPUTED,MATCH
+text,gnn_train_hours_min,,0.24,V-A: GNNs trained on a GPU (0.24--1.24 h per network),0.24,PRECOMPUTED-INPUT,MATCH
+text,gnn_train_hours_max,,1.24,V-A,1.24,PRECOMPUTED-INPUT,MATCH
+text,regression_anchors,,14,V-A: 14 regression anchors,14,HPC-ARCHIVED,MATCH
+text,regression_all_identical,,true,V-A: reproduced bit-identically,True,HPC-ARCHIVED,MATCH
+text,mip_seconds_max,,0.86,V-B: the separable MIP was solved to optimality in at most 0.86 s,0.86,RECOMPUTED,MATCH
+text,additivity_error_median_pct_SiouxFalls,,9.6,V-B: median error 9.6% on Sioux Falls,9.6,RECOMPUTED,MATCH
 text,additivity_error_median_pct_Anaheim,,0.74,V-B: 0.74% on Anaheim,0.74,RECOMPUTED,MATCH
 text,additivity_error_median_pct_ChicagoSketch,,0.52,V-B: 0.52% on Chicago-Sketch,0.52,RECOMPUTED,MATCH
 text,PS_proposed_vs_greedy_larger_min,,0.20,V-B: PS of the proposed method 0.20--0.38,0.20,HPC-ARCHIVED,MATCH
 text,PS_proposed_vs_greedy_larger_max,,0.38,V-B,0.38,HPC-ARCHIVED,MATCH
-text,PS_gs_vs_mip_CH,,0.71,"V-B: advantage over the separable MIP on Chicago-Sketch not significant (PS 0.71 [0.41, 0.96])",0.71,HPC-ARCHIVED,MATCH
+text,PS_gs_vs_mip_CH,,0.71,"V-B: advantage over the MIP on Chicago-Sketch not significant (PS 0.71 [0.41, 0.96])",0.71,HPC-ARCHIVED,MATCH
 text,PS_gs_vs_mip_CH_lo,,0.41,V-B,0.41,HPC-ARCHIVED,MATCH
 text,PS_gs_vs_mip_CH_hi,,0.96,V-B,0.96,HPC-ARCHIVED,MATCH
 text,gs_vs_mip_CH_significant,,false,V-B: not significant,False,HPC-ARCHIVED,MATCH
@@ -279,41 +291,56 @@ text,total_s_mean_ChicagoSketch_ga_gnn_adaptive,,"4,352","V-B: 4,352 s on Chicag
 text,total_s_mean_SiouxFalls_ga_exact_p10,,8,V-B: against 8 s ... for the tuned exact GA,8,RECOMPUTED,MATCH
 text,total_s_mean_Anaheim_ga_exact_p10,,51,V-B: 51 s,51,RECOMPUTED,MATCH
 text,total_s_mean_ChicagoSketch_ga_exact_p10,,"2,326","V-B: 2,326 s",2326,RECOMPUTED,MATCH
-text,overhead_ratio_SiouxFalls,,2.5,V-D: overhead 2.5 times the solve time on Sioux Falls,2.5,RECOMPUTED,MATCH
+text,example_gap_rule,,36.1,"V-C, Fig. 1: gap of the priority rule 36.1%",36.1,RECOMPUTED,MATCH
+text,example_gap_mip,,3.9,"V-C, Fig. 1: separable MIP 3.9%",3.9,RECOMPUTED,MATCH
+text,example_gap_ga_exact_p10,,3.6,"V-C, Fig. 1: tuned exact GA 3.6%",3.6,RECOMPUTED,MATCH
+text,example_proposed_certified_optimum,,true,"V-C, Fig. 1: the proposed method found the certified optimum",True,RECOMPUTED,MATCH
+text,example_jobs_3_and_8_two_longest_closures,,true,"V-C: jobs 3 and 8, the two longest closures",True,RECOMPUTED,MATCH
+text,example_share_removed_job3_alone_pct,,64,V-C: job 3 alone removes 64% of the initial excess cost,64,RECOMPUTED,MATCH
+text,example_share_removed_job3_after_job8_pct,,37,V-C: but only 37% once job 8 is open,37,RECOMPUTED,MATCH
+text,example_mip_and_ga_start_jobs_3_and_8,,true,V-C: the MIP and the exact GA start both in parallel,True,RECOMPUTED,MATCH
+text,example_proposed_job2_then_job3,,true,"V-C: the optimum first restores job 2, then job 3",True,RECOMPUTED,MATCH
+text,example_job2_residual_pct,,25,V-C: job 2 (25% capacity),25,RECOMPUTED,MATCH
+text,example_day_job2_proposed,,9,V-C: job 2 restored by day 9,9,RECOMPUTED,MATCH
+text,example_day_job3_proposed,,34,V-C: completes job 3 on day 34,34,RECOMPUTED,MATCH
+text,example_day_job3_mip,,25,V-C: instead of 25,25,RECOMPUTED,MATCH
+text,example_curve_lower_higher_then_mostly_lower,,true,"V-C: excess cost lower from day 9 to 25, higher until day 34 and mostly lower afterwards",True,RECOMPUTED,MATCH
+text,overhead_ratio_SiouxFalls,,2.5,"V-D, V-F: overhead 2.5 times the solve time on Sioux Falls",2.5,RECOMPUTED,MATCH
 text,overhead_ratio_Anaheim,,4.6,V-D: 4.6 times on Anaheim,4.6,RECOMPUTED,MATCH
-text,overhead_ratio_ChicagoSketch,,0.93,V-D: 0.93 times on Chicago-Sketch,0.93,RECOMPUTED,MATCH
+text,overhead_ratio_ChicagoSketch,,0.93,"V-D, V-F: 0.93 times on Chicago-Sketch",0.93,RECOMPUTED,MATCH
 text,R5_AN_overhead_s_mean_proposed,,499,V-D: the overhead consumed about 499 of the 600 s,499,RECOMPUTED,MATCH
 text,R5_AN_n_exact_mean_proposed,,"7,481","V-D: completed only 7,481 exact solves",7481,RECOMPUTED,MATCH
 text,R5_AN_n_exact_mean_ga_exact_p10,,"42,381","V-D: against 42,381 for the tuned exact GA",42381,RECOMPUTED,MATCH
 text,R5_PS_AN_vs_ga_tree_fixed,,0.15,V-D: worse than the XGBoost-screened GA (PS 0.15),0.15,HPC-ARCHIVED,MATCH
 text,R5_PS_AN_vs_greedy_ratio_sa,,0.05,V-D: and greedy + SA (PS 0.05),0.05,HPC-ARCHIVED,MATCH
-text,R5_PS_SF_vs_greedy_ratio_sa,,0.38,V-D: greedy + SA significantly better than the unseeded method (PS 0.38),0.38,HPC-ARCHIVED,MATCH
+text,R5_PS_SF_vs_greedy_ratio_sa,,0.38,V-D: greedy + SA beat the unseeded method (PS 0.38),0.38,HPC-ARCHIVED,MATCH
 text,ctrl_tau_mean_SF_min,,0.988,V-E: mean tau of 0.988--0.996 for every n and K,0.988,HPC-ARCHIVED,MATCH
 text,ctrl_tau_mean_SF_max,,0.996,V-E,0.996,HPC-ARCHIVED,MATCH
-text,ctrl_rho_final_median_SF,,0.1,V-E: rho declined to its lower limit of 0.1 (median final value),0.1,RECOMPUTED,MATCH
+text,ctrl_rho_final_median_SF,,0.1,V-E: rho fell to its limit of 0.1 (median final value),0.1,RECOMPUTED,MATCH
 text,ctrl_tau_mean_AN40_min,,0.58,V-E: on Anaheim with n=40 the mean tau was only 0.58--0.66,0.58,HPC-ARCHIVED,MATCH
 text,ctrl_tau_mean_AN40_max,,0.66,V-E,0.66,HPC-ARCHIVED,MATCH
 text,ctrl_rho_mean_AN40_min,,0.20,V-E: and the mean rho 0.20--0.22,0.20,HPC-ARCHIVED,MATCH
 text,ctrl_rho_mean_AN40_max,,0.22,V-E,0.22,HPC-ARCHIVED,MATCH
+text,ctrl_u_median_below_005_within_35pct,,true,V-E: the median spread ratio u fell below 0.05 within the first 35% of the budget in every group,True,HPC-ARCHIVED,MATCH
 text,surrogate_kendall_min,,0.89,V-E: within-scenario Kendall correlation 0.89--0.91,0.89,HPC-ARCHIVED,MATCH
 text,surrogate_kendall_max,,0.91,V-E,0.91,HPC-ARCHIVED,MATCH
 text,surrogate_coverage_pct_SiouxFalls,,73,V-E: +-2s intervals covered only 73%,73,HPC-ARCHIVED,MATCH
 text,surrogate_coverage_pct_Anaheim,,77,V-E: 77%,77,HPC-ARCHIVED,MATCH
 text,surrogate_coverage_pct_ChicagoSketch,,33,V-E: 33%,33,HPC-ARCHIVED,MATCH
-text,E2_PS_AN_vs_ga_gnn_fixed,,0.68,V-E: better than the same method with a fixed share (PS 0.68),0.68,HPC-ARCHIVED,MATCH
+text,E2_PS_AN_vs_ga_gnn_fixed,,0.68,V-E: the method beat a variant with a fixed share (PS 0.68),0.68,HPC-ARCHIVED,MATCH
 text,E2_PS_AN_vs_ga_gnn_adaptive_noft,,0.78,V-E: without fine-tuning (0.78),0.77,HPC-ARCHIVED,MATCH
-text,E2_PS_AN_vs_ga_random_prescreen,,0.95,V-E: randomly chosen exact evaluations (0.95),0.95,HPC-ARCHIVED,MATCH
-text,E2_PS_AN_vs_ga_exact,,1.00,V-E: and than the exact GA (1.00),1.00,HPC-ARCHIVED,MATCH
+text,E2_PS_AN_vs_ga_random_prescreen,,0.95,V-E: with random exact evaluations (0.95),0.95,HPC-ARCHIVED,MATCH
+text,E2_PS_AN_vs_ga_exact,,1.00,V-E: and the exact GA (1.00),1.00,HPC-ARCHIVED,MATCH
 text,E2_AN_gap_mean_ga_tree_adaptive,,7.98,V-E: XGBoost ensemble reached a lower mean gap (7.98%,7.98,RECOMPUTED,MATCH
 text,E2_AN_gap_mean_proposed,,9.77,V-E: vs. 9.77%),9.77,RECOMPUTED,MATCH
-text,E3_proposed_levels,,16,V-E: nine parameters of the method (16 levels),16,HPC-ARCHIVED,MATCH
+text,E3_proposed_levels,,16,V-E: nine parameters of the method on Sioux Falls (16 levels),16,HPC-ARCHIVED,MATCH
 text,E3_proposed_min_p_holm,,1.0,V-E: no level differed from the default (p_Holm = 1.0 for all),1.0,HPC-ARCHIVED,MATCH
 text,E3_exact_pop10_p_holm,,0.002,V-E: selected a population of 10 for the exact GA (p_Holm = 0.002),0.002,HPC-ARCHIVED,MATCH
-text,kendall_W_min,,0.935,V-F: Kendall's W of 0.935--0.997,0.935,HPC-ARCHIVED,MATCH
-text,kendall_W_max,,0.997,V-F,0.997,HPC-ARCHIVED,MATCH
-text,best_method_same_at_all_penalties,,true,V-F: the best method was the same at all three penalties,True,HPC-ARCHIVED,MATCH
-text,best_method_gs_scenarios,,5,V-F: the greedy-seeded variant in five scenarios,5,HPC-ARCHIVED,MATCH
-text,regret_kappa100_pct,,12.8,V-F: regret of 12.8% at kappa = 100,12.8,HPC-ARCHIVED,MATCH
-text,regret_kappa1000_pct,,103.5,V-F: and 103.5% at kappa = 1000,103.5,HPC-ARCHIVED,MATCH
-text,regression_anchors,,14,V-A: 14 regression anchors,14,HPC-ARCHIVED,MATCH
-text,regression_all_identical,,true,V-A: reproduced bit-identically,True,HPC-ARCHIVED,MATCH
+text,lambda_scenarios,,6,V-E: kappa = 10 and 250 on the six scenarios with disconnected demand,6,HPC-ARCHIVED,MATCH
+text,kendall_W_min,,0.935,V-E: Kendall's W 0.935--0.997,0.935,HPC-ARCHIVED,MATCH
+text,kendall_W_max,,0.997,V-E,0.997,HPC-ARCHIVED,MATCH
+text,best_method_same_at_all_penalties,,true,V-E: the best method stayed the same,True,HPC-ARCHIVED,MATCH
+text,best_method_gs_scenarios,,5,V-E: the greedy-seeded variant in five scenarios,5,HPC-ARCHIVED,MATCH
+text,lambda_decisions_identical,,true,V-E: every test decision of the proposed method stayed the same,True,HPC-ARCHIVED,MATCH
+text,regret_kappa100_pct,,12.8,V-E: regrets of 12.8% at kappa = 100,12.8,HPC-ARCHIVED,MATCH
+text,regret_kappa1000_pct,,103.5,V-E: and 103.5% at kappa = 1000,103.5,HPC-ARCHIVED,MATCH

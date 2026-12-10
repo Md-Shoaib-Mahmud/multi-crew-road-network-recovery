@@ -1,25 +1,28 @@
 # Verification run of the notebook (Demonstration Mode)
 
-The outputs shown in `multi-crew-road-network-recovery.ipynb` come from this run. On 6 December 2026 the repository ZIP was
-extracted into an empty folder and the 18 public data files were downloaded from the pinned commit. The notebook was
-then executed from top to bottom in a Jupyter kernel (nbclient), with no errors. After the run, the wording of one
-text (markdown) cell was edited (Section 11, the sentence on the MIP baseline). The release notebook was later
-renamed and its Colab bootstrap was updated with the public repository URL. The saved outputs remain those of this
-local Jupyter run.
+The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run. On 10 December 2026 the notebook was
+executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter installation, not Google
+Colab) in a fresh copy of the repository, without downloaded data and without `outputs/`; the notebook downloaded the
+18 public data files from the pinned commit itself. The run ended with no errors and no output on stderr. The notebook
+of the repository is the executed notebook as nbclient wrote it; after the run, only this folder,
+`docs/REPRODUCIBILITY.md` and `MANIFEST.sha256.csv` were updated.
 
 | item | value |
 |---|---|
 | mode | demo (results read from: HPC-ARCHIVED) |
 | machine | Windows AMD64, 12 logical CPUs, CPU only; Python 3.12.0 |
-| packages that differ from `requirements.txt` | numpy 2.2.4 (pinned 2.2.6), scipy 1.16.1 (pinned 1.16.3), matplotlib 3.10.3 (pinned 3.10.9) |
-| notebook wall-clock time | 9.5 min |
+| packages that differ from `requirements.txt` | matplotlib 3.10.3 (pinned 3.10.9), numpy 2.2.4 (pinned 2.2.6), scipy 1.16.1 (pinned 1.16.3) |
+| notebook wall-clock time | 10.9 min |
 | raw TNTP files verified (SHA-256 of the study) | 18 |
 | test scenarios regenerated identically | 20 |
-| re-executed runs that reproduced their archived record | 17 of 17 (largest relative difference of the objective 4.9e-09) |
-| manuscript values regenerated at the printed precision | 318 MATCH, 0 other, of 318 |
-| research test suite (`pytest`) | 48 tests: 47 passed; `test_braess_analytic` stopped with FileNotFoundError because the Braess network (`python scripts/download_data.py --all`) had not been downloaded on this machine, so that test was not run to completion |
+| re-executed runs that reproduced their archived record | 17 of 17 (same schedule, number of exact solves and generations; largest relative difference of the objective 4.9e-09) |
+| manuscript values regenerated at the printed precision | 345 of 345 MATCH (0 other) |
+| figures saved (`outputs/figures/`, PDF and PNG) | 21 |
+| `python scripts/verify_manuscript_numbers.py` (run separately) | 345 of 345 values MATCH |
+| test suite (`pytest`, run separately in the repository with the downloaded data) | 51 of the 52 tests passed; the 52nd, `test_braess_analytic`, reads the Braess network, which was not downloaded on this machine (`download_data.py` without `--all`), and stopped with `FileNotFoundError`, so it is not verified |
 
 Files: `notebook_run_record.json` (written by the notebook's last cell), `demo_runs.csv` (each re-executed run next to
 its archived record; columns `*_demo` and `*_hpc`) and `manuscript_values_hpc-archived.csv` (each printed value, its
-regenerated value and the agreement). Run times (`wall_s_demo`) are measurements of this machine. Running the notebook
-again overwrites the outputs under `outputs/`, not these records.
+regenerated value and the agreement), copied from `outputs/` of the run with line endings converted to LF. Run times
+(`wall_s_demo`) are measurements of this machine. Running the notebook again overwrites the outputs under `outputs/`,
+not these records.

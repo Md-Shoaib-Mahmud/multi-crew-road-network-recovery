@@ -1,6 +1,6 @@
 # Adaptive Surrogate-Assisted Memetic Search for Multi-Crew Road Recovery under User Equilibrium
 
-Code, trained models, archived results and a reproducibility notebook for the ISE 571 term paper of the same title
+Code, trained models, archived results and a research notebook for the ISE 571 term paper of the same title
 (Md Shoaib Mahmud, Salman Ibrahim Saad, A I M Johurul Islam; Dept. of Industrial and Systems Engineering, King Fahd
 University of Petroleum and Minerals).
 
@@ -42,12 +42,27 @@ jupyter lab multi-crew-road-network-recovery.ipynb
 
 The notebook downloads the data itself if `download_data.py` was not run.
 
+## The notebook
+
+`multi-crew-road-network-recovery.ipynb` is a self-contained research notebook in 13 numbered sections with a
+clickable table of contents: (1) introduction – motivation, objectives, contributions, pre-specified hypotheses,
+related work; (2) environment and configuration (all settings in one cell); (3) data – public networks, equilibrium
+solver check, synthetic damage scenarios; (4) problem formulation – notation, Eqs. (1)–(5) of the paper, a table that
+maps every equation to its implementation, a worked example; (5) proposed method – workflow diagram, Algorithm 1,
+operators, GNN surrogate, adaptive evolution control, Eqs. (6)–(7); (6) experimental design – methods, budgets, seeds,
+metrics, statistical tests, computing cost; (7) re-executed runs; (8) results – the paper's Tables II–V and Figs. 1–2
+and further figures (gap distributions, ranks, convergence, hypothesis tests, efficiency, scalability, ablation,
+parameter and penalty sensitivity), each with an interpretation, and the check of all 345 printed values;
+(9) discussion; (10) conclusions; (11) reproducibility information; (12) references; (13) use of generative AI. Each
+section states its objective, background and equations before the code and interprets the results after it. The
+figures are also saved to `outputs/figures/` (PDF and PNG).
+
 ## Two execution modes
 
 | | Demonstration Mode (default, `MODE = "demo"`) | Full Reproduction Mode (`MODE = "full"`) |
 |---|---|---|
-| What runs | 17 runs of the study re-executed with their original instance, crews, seed and budget (Sioux Falls and Anaheim), each compared with its archived record; the manuscript's tables and Fig. 2 regenerated from the archived per-run records of all 23,314 runs, and all 318 result values printed in the manuscript checked against them | the complete study: data preparation, certified optima, surrogate evaluation, both experiment campaigns (23,314 runs), analysis, publication outputs, comparison with the archive |
-| Compute | about 10 min on one CPU core (measured: `reproducibility/verification_run/`) | about 1,572 core-hours for the runs (longest single run 2.7 h) + about 18.5 core-hours for the certified optima; designed for a cluster (`hpc/`) |
+| What runs | 17 runs of the study re-executed with their original instance, crews, seed and budget (Sioux Falls and Anaheim), each compared with its archived record; the manuscript's Tables II–V and Figs. 1–2 regenerated from the archived per-run records of all 23,314 runs, and all 345 values printed in the manuscript checked against them | the complete study: data preparation, certified optima, surrogate evaluation, both experiment campaigns (23,314 runs), analysis, publication outputs, comparison with the archive |
+| Compute | about 10–12 min on one CPU core (measured: `reproducibility/verification_run/`) | about 1,572 core-hours for the runs (longest single run 2.7 h) + about 18.5 core-hours for the certified optima; designed for a cluster (`hpc/`) |
 | Claims it supports | the code reproduces the archived runs it re-executes; the manuscript's tables, figure and result values agree with the archived records | a reproduction of the study's statistics |
 
 Demonstration Mode is **not** a reproduction of the study's statistics, and loading archived results is **not**
@@ -64,10 +79,11 @@ experimental execution. The notebook labels every output with its provenance:
 ## Repository layout
 
 ```
-multi-crew-road-network-recovery.ipynb   reproducibility notebook (both modes), saved with the outputs of the
+multi-crew-road-network-recovery.ipynb   research notebook (both modes), saved with the outputs of the
                         verification run (reproducibility/verification_run/)
 src/ue_recovery/        research code, final version of the study (unchanged; see docs/REPRODUCIBILITY.md)
-src/ise571_repro/       reproducibility layer: data download, archive access, table regeneration, demonstration runs
+src/ise571_repro/       reproducibility layer: data download, archive access, table regeneration, demonstration runs,
+                        figures of the notebook (figures.py)
 scripts/                research pipeline scripts (unchanged) + download_data.py, reproduce_all.py,
                         verify_repository.py, verify_manuscript_numbers.py
 tests/                  test suite of the research code (pytest)
@@ -95,7 +111,7 @@ its size and SHA-256 equal the values recorded when the HPC study read it. Detai
 
 ```bash
 python scripts/verify_repository.py           # every shipped file against MANIFEST.sha256.csv
-python scripts/verify_manuscript_numbers.py   # the 318 result values printed in the manuscript, regenerated and compared
+python scripts/verify_manuscript_numbers.py   # the 345 values printed in the manuscript, regenerated and compared
 python scripts/download_data.py --all         # the test suite also needs the Braess network (6 more files, 146 KB)
 python -m pytest -q -p no:cacheprovider       # research test suite (48 tests)
 ```

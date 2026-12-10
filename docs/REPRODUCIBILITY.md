@@ -4,8 +4,8 @@
 
 | level | how | compute | what it establishes |
 |---|---|---|---|
-| 1. Regenerate the manuscript from the archived records | notebook (either mode) or `python scripts/verify_manuscript_numbers.py` | about 1 min | Tables I–IV and Fig. 2 follow from the archived per-run records of all 23,314 runs (statistics re-run with the pipeline's own functions); of the 64 values quoted in the text, those whose inputs are shipped are recomputed and the others are read from the archived pipeline tables (each value is labelled) |
-| 2. Re-execute runs of the study (Demonstration Mode) | notebook, `MODE = "demo"` | about 10 min, 1 core | the unchanged code reproduces the archived records of the 17 re-executed runs (same schedule, same number of exact solves and generations, objective within the study's tolerance 1e-7) |
+| 1. Regenerate the manuscript from the archived records | notebook (either mode) or `python scripts/verify_manuscript_numbers.py` | about 1 min | Tables II–V and Figs. 1–2 follow from the archived per-run records of all 23,314 runs (statistics re-run with the pipeline's own functions; Fig. 1 also uses the shipped exact state table of its instance); of the 85 values quoted in the text, those whose inputs are shipped are recomputed, three are read from the shipped scenario files and training records, and the others are read from the archived pipeline tables (each value is labelled) |
+| 2. Re-execute runs of the study (Demonstration Mode) | notebook, `MODE = "demo"` | about 10–12 min, 1 core | the unchanged code reproduces the archived records of the 17 re-executed runs (same schedule, same number of exact solves and generations, objective within the study's tolerance 1e-7) |
 | 3. Full reproduction | notebook `MODE = "full"` or `scripts/reproduce_all.py` | about 1,600 core-hours | the study's statistics from scratch (data preparation, references, both campaigns, analysis) |
 
 Levels 1 and 2 support the claim that the archived results were produced by this code and that the manuscript reports
@@ -59,7 +59,7 @@ experiment re-ran 14 first-campaign runs with the revised code and obtained bit-
 
 ## Expected differences in a reproduction
 
-* **Timed results** (E4, R5, the wall-clock columns of Table IV, computing times in the text) depend on the hardware
+* **Timed results** (E4, R5, the wall-clock columns of Table V, computing times in the text) depend on the hardware
   and the load of the machine; they are measurements, not deterministic outputs.
 * **Floating-point values.** Equilibria are solved to a relative gap of 1e-8 (Anaheim and Chicago-Sketch optimisation
   runs: 1e-6). On another CPU or library build the same state can be valued with a relative difference of about 1e-9.
@@ -78,18 +78,25 @@ experiment re-ran 14 first-campaign runs with the revised code and obtained bit-
 
 ## What was verified for this repository (and how)
 
-On 6 December 2026 the repository ZIP was extracted into an empty folder on a Windows 11 machine (Python 3.12.0, CPU
-only), and the 18 data files were downloaded from the pinned commit (all SHA-256 identical to the study's record). Then:
+On 10 December 2026, on a Windows 11 machine (Python 3.12.0, CPU only):
 
-* `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the extracted ZIP and in
-  two clones made after a local `git commit` of the repository (`core.autocrlf` true and false);
-* levels 1 and 2: the notebook was executed from top to bottom in Demonstration Mode in a Jupyter kernel, with no errors
-  (record: `reproducibility/verification_run/`). 17 of 17 re-executed runs reproduced their archived records; 20 of 20
-  test scenarios were regenerated identically; all 318 result values printed in the manuscript agreed at their printed
-  precision; the regenerated Fig. 2 was pixel-identical to the manuscript's figure;
-* `pytest`: 47 of the 48 tests passed. The 48th, `test_braess_analytic`, reads the Braess network, which had not
-  been downloaded on that machine (`download_data.py` without `--all`); it stopped with `FileNotFoundError` and is
+* levels 1 and 2: the notebook was executed from top to bottom in Demonstration Mode in a Jupyter kernel, in a fresh
+  copy of the repository without downloaded data and without `outputs/`, with no errors (record:
+  `reproducibility/verification_run/`). It downloaded the 18 data files from the pinned commit (all SHA-256 identical
+  to the study's record); 20 of 20 test scenarios were regenerated identically; 17 of 17 re-executed runs reproduced
+  their archived records; all 345 result values printed in the manuscript agreed at their printed precision;
+* `python scripts/verify_manuscript_numbers.py`: 345 of 345 values MATCH;
+* `pytest`: 51 of the 52 tests passed. The 52nd, `test_braess_analytic`, reads the Braess network, which had not been
+  downloaded on that machine (`download_data.py` without `--all`); it stopped with `FileNotFoundError` and is
   therefore not verified;
+* `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder, in
+  the extracted ZIP and in two clones made after a local `git commit` of the repository (`core.autocrlf` true and
+  false).
+
+On 6 December 2026, with an earlier release whose research code (`src/ue_recovery/`), `src/ise571_repro/data_access.py`
+and pipeline scripts are identical to this release's, except `scripts/verify_manuscript_numbers.py` (the `compare`
+stage, which a smoke run skips):
+
 * `python scripts/reproduce_all.py --smoke --jobs 4` (tiny Sioux Falls profiles; it tests the orchestration and
   reproduces nothing): completed in 9.5 min with 4 worker processes. Ten stages ran: data, rebuild_data (5 of the 7
   regenerated files with a recorded hash byte-identical to the study's; the other two are the tables of the surrogate

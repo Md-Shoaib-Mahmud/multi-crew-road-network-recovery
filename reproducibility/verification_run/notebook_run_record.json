@@ -4,7 +4,7 @@
  "python": "3.12.0",
  "platform": "Windows AMD64",
  "logical_cpus": 12,
- "notebook_seconds": 571.5,
+ "notebook_seconds": 652.0,
  "packages": {
   "python": "3.12.0",
   "ipykernel": "7.4.0",
@@ -24,8 +24,9 @@
  "raw_files_verified": 18,
  "scenarios_regenerated_identical": 20,
  "manuscript_values": {
-  "MATCH": 318
+  "MATCH": 345
  },
+ "figures_saved": 21,
  "demo_runs": 17,
  "demo_runs_reproduced": 17,
  "demo_max_rel_diff": 4.9097204697556365e-09
