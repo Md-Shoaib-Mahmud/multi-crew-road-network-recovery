@@ -24,6 +24,7 @@ import pandas as pd
 
 OK, FAIL, DASH = "✓", "✗", "–"
 _GREEN, _RED, _GREY = "#1b7f3b", "#b3261e", "#5f6368"
+_DIM = "opacity:0.7;"          # secondary text: the text colour of the theme, dimmed (readable on light and dark themes)
 _SHADE = "rgba(213, 94, 0, 0.12)"                 # rows of the proposed method (its colour in the figures)
 _SUP = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
 
@@ -191,7 +192,9 @@ def table(df: pd.DataFrame, cols=None, formats: dict | None = None, best: dict |
             print(note)
         return
     HTML, display = ip
-    th = "padding:3px 9px;border-bottom:1px solid #888;font-family:inherit;"     # Colab sets headers in monospace
+    # Colab's style for tables of class "dataframe" sets the header row in its code font and right-aligns every cell:
+    # the header (thead) keeps the text font, and every cell, section rows included, states its own alignment.
+    th = "padding:3px 9px;border-bottom:1px solid #888;font-family:inherit;"
     head = []
     if groups:
         grouped = {c: g for g, cs in groups for c in cs}
@@ -215,7 +218,7 @@ def table(df: pd.DataFrame, cols=None, formats: dict | None = None, best: dict |
     for i in range(len(d)):
         if sec is not None and sec[i] != last:
             body.append(f'<tr><td colspan="{len(keys)}" style="padding:6px 9px 2px 9px;font-weight:600;'
-                        f'border-bottom:1px solid #bbb">{html.escape(str(sec[i]))}</td></tr>')
+                        f'text-align:left;border-bottom:1px solid #bbb">{html.escape(str(sec[i]))}</td></tr>')
             last = sec[i]
         tds = []
         for c in keys:
@@ -228,9 +231,9 @@ def table(df: pd.DataFrame, cols=None, formats: dict | None = None, best: dict |
             tds.append(f'<td style="padding:2px 9px;{nowrap}text-align:{align[c]}">{s}</td>')
         bg = f' style="background:{_SHADE}"' if shaded[i] else ""
         body.append(f"<tr{bg}>" + "".join(tds) + "</tr>")
-    foot = f'<div style="font-size:0.85em;color:{_GREY};margin:2px 0 8px 0">{html.escape(note)}</div>' if note else ""
+    foot = f'<div style="font-size:0.85em;{_DIM}margin:2px 0 8px 0">{html.escape(note)}</div>' if note else ""
     tbl = ('<table class="dataframe" style="border-collapse:collapse;margin:4px 0">'
-           f'<thead>{"".join(head)}</thead><tbody>{"".join(body)}</tbody></table>{foot}')
+           f'<thead style="font-family:inherit">{"".join(head)}</thead><tbody>{"".join(body)}</tbody></table>{foot}')
     handle, cap = release_caption()
     if handle is None:
         display(HTML(tbl))
@@ -284,14 +287,14 @@ def verdict_html(ok: bool | None, text: str, detail=None) -> str:
 
 
 def note(text: str):
-    """A line of small grey text (a remark under a table or figure)."""
+    """A line of small, dimmed text (a remark under a table or figure)."""
     ip = _ipython()
     if ip is None:
         print(text)
         return
     HTML, display = ip
     release_caption()
-    display(HTML(f'<div style="font-size:0.88em;color:{_GREY};margin:2px 0 8px 0">{html.escape(text)}</div>'))
+    display(HTML(f'<div style="font-size:0.88em;{_DIM}margin:2px 0 8px 0">{html.escape(text)}</div>'))
 
 
 def verdict(ok: bool | None, text: str, detail=None):
@@ -323,7 +326,7 @@ class Progress:
 
     @staticmethod
     def _line(text: str) -> str:
-        return f'<div style="color:{_GREY};font-style:italic;margin:4px 0">{html.escape(text)}</div>'
+        return f'<div style="{_DIM}font-style:italic;margin:4px 0">{html.escape(text)}</div>'
 
     def update(self, text: str):
         if self._handle is None:

@@ -2,19 +2,20 @@
 
 The outputs saved in `multi-crew-road-network-recovery.ipynb` come from this run. On 11 December 2026, after the
 notebook and the README had been revised for readability (layout of the notebook, one output per table, number
-formats, check verdicts, figures), the notebook was executed from top to bottom in a Jupyter kernel (nbclient, with the machine's local Jupyter
-installation, not Google Colab) in a fresh copy of the repository, without downloaded data and without `outputs/`; the
-notebook downloaded the 18 public data files from the pinned commit itself. The run ended with no errors and no output
-on stderr. The notebook of the repository is the executed notebook as nbclient wrote it. After the run, only this
-folder, `docs/REPRODUCIBILITY.md`, the README figures in `docs/images/` (copied from the run's figures) and
-`MANIFEST.sha256.csv` changed; no file that the notebook reads or imports changed.
+formats, check verdicts, figures, the look of tables in Google Colab), the notebook was executed from top to bottom in
+a Jupyter kernel (nbclient, with the machine's local Jupyter installation, not Google Colab) in a fresh copy of the
+repository, without downloaded data and without `outputs/`; the notebook downloaded the 18 public data files from the
+pinned commit itself. The run ended with no errors and no output on stderr. The notebook of the repository is the
+executed notebook as nbclient wrote it. After the run, only this folder, `docs/REPRODUCIBILITY.md`, the README figures
+in `docs/images/` (copied from the run's figures) and `MANIFEST.sha256.csv` changed; no file that the notebook reads
+or imports changed.
 
 | item | value |
 |---|---|
 | mode | demo (results read from: HPC-ARCHIVED) |
 | machine | Windows AMD64, 12 logical CPUs, CPU only; Python 3.12.0 |
 | packages that differ from `requirements.txt` | matplotlib 3.10.3 (pinned 3.10.9), numpy 2.2.4 (pinned 2.2.6), scipy 1.16.1 (pinned 1.16.3) |
-| notebook wall-clock time | 11.4 min, including the download of the data |
+| notebook wall-clock time | 11.0 min, including the download of the data |
 | raw TNTP files verified (SHA-256 of the study) | 18 |
 | test scenarios regenerated identically | 20 |
 | archived runs compared run by run with the runs planned by the code | 23,314 of 23,314 planned runs archived exactly once; none missing, none unplanned, none duplicated |

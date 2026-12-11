@@ -49,6 +49,7 @@ def test_a_table_and_its_caption_are_one_output_in_a_notebook(monkeypatch):
     P.table(df)
     assert len(shown) == 1 and len(updated) == 1                       # one output: the caption, then the table
     assert updated[0].index("Table 9.1") < updated[0].index("<table")
+    assert '<thead style="font-family:inherit">' in updated[0]        # Colab would set the header in its code font
     A.label("RECOMPUTED", "Figure 9.1 – A figure")                     # a figure's caption stays an output of its own
     P.verdict(True, "a check")
     P.table(df)                                                       # a table without a caption

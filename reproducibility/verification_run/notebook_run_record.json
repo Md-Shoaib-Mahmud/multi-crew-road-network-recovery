@@ -4,7 +4,7 @@
  "python": "3.12.0",
  "platform": "Windows AMD64",
  "logical_cpus": 12,
- "notebook_seconds": 684.7,
+ "notebook_seconds": 659.5,
  "packages": {
   "python": "3.12.0",
   "ipykernel": "7.4.0",
