@@ -37,7 +37,8 @@ It downloads the data itself (or run `python scripts/download_data.py` first); `
 alternative to `requirements.txt`.
 
 **Contents:** [Overview](#overview) · [Main results](#main-results) · [Data](#data) · [Verification](#verification) ·
-[Repository layout](#repository-layout) · [Citation and license](#citation-and-license)
+[Repository layout](#repository-layout) · [Citation and license](#citation-and-license) ·
+[Use of generative AI](#use-of-generative-ai)
 
 ## Overview
 
@@ -206,5 +207,12 @@ If you use this code, the models or the archived results, please cite the paper 
 and, for the networks, the Transportation Networks for Research repository. Code, models and archived results: MIT
 License (`LICENSE`). The TNTP data are not covered by this license.
 
-Generative AI (Anthropic Claude) was used to assist with developing the code and analysis scripts and with this
-documentation; the authors reviewed and verified the content and are responsible for it.
+## Use of generative AI
+
+The authors used Anthropic's Claude, a generative AI assistant, for coding assistance (the research code, the analysis
+and verification scripts, the tests, the figure functions and the notebook), for grammar enhancement and proofreading,
+and for drafting and revising this documentation, the text of the notebook and parts of the text of the paper. The
+authors reviewed all assisted code and text. The code and results were validated by the unit tests in `tests/`, by
+re-executing archived runs, which reproduced their records, and by regenerating every value reported in the paper from
+the archived results (`reproducibility/verification_run/`). The authors are responsible for the formulation,
+experiments and interpretation.
