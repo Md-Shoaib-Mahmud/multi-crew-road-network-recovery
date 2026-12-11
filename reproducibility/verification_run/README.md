@@ -14,7 +14,7 @@ folder, `docs/REPRODUCIBILITY.md`, the README figures in `docs/images/` (copied 
 | mode | demo (results read from: HPC-ARCHIVED) |
 | machine | Windows AMD64, 12 logical CPUs, CPU only; Python 3.12.0 |
 | packages that differ from `requirements.txt` | matplotlib 3.10.3 (pinned 3.10.9), numpy 2.2.4 (pinned 2.2.6), scipy 1.16.1 (pinned 1.16.3) |
-| notebook wall-clock time | 11.6 min, including the download of the data |
+| notebook wall-clock time | 11.4 min, including the download of the data |
 | raw TNTP files verified (SHA-256 of the study) | 18 |
 | test scenarios regenerated identically | 20 |
 | archived runs compared run by run with the runs planned by the code | 23,314 of 23,314 planned runs archived exactly once; none missing, none unplanned, none duplicated |
@@ -24,13 +24,13 @@ folder, `docs/REPRODUCIBILITY.md`, the README figures in `docs/images/` (copied 
 | `python scripts/verify_manuscript_numbers.py` (run separately, in the same copy after the run) | 345 of 345 values MATCH |
 | test suite (`pytest`, run separately in the same copy) | 56 of the 57 tests passed; the 57th, `test_braess_analytic`, reads the Braess network, which was not downloaded on this machine (`download_data.py` without `--all`), and stopped with `FileNotFoundError`, so it is not verified |
 
-Files: `notebook_run_record.json` (written in Section 11 of the notebook) and `demo_runs.csv` (each re-executed run
-next to its archived record; columns `*_demo` and `*_hpc`), copied from `outputs/` of the run with line endings
-converted to LF; run times (`wall_s_demo`) are measurements of this machine. `manuscript_values_hpc-archived.csv`
-(each printed value, its regenerated value and the agreement, as Section 8.10 of the notebook writes it) is the file
-of the run of 10 December: `verify_manuscript_numbers.py`, run afterwards in the same copy, overwrites it with its own
-layout (an added column `source`), and without that column the comparison of this copy is identical to it, byte for
-byte. Running the notebook again overwrites the outputs under `outputs/`, not these records.
+Files: `notebook_run_record.json` (written in Section 11 of the notebook), `demo_runs.csv` (each re-executed run
+next to its archived record; columns `*_demo` and `*_hpc`) and `manuscript_values_hpc-archived.csv` (each printed
+value, its regenerated value and the agreement, as Section 8.10 of the notebook writes it), copied from `outputs/` of
+the run with line endings converted to LF; run times (`wall_s_demo`) are measurements of this machine. The value
+comparison is the same, byte for byte, as that of the run of 10 December. `verify_manuscript_numbers.py` writes its
+own comparison to the same file name (with an added column `source`); it was run after these files had been copied.
+Running the notebook again overwrites the outputs under `outputs/`, not these records.
 
 ## Run in Google Colab
 
