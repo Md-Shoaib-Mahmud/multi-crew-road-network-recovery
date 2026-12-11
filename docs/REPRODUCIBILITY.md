@@ -94,15 +94,16 @@ README for readability:
 * `scripts/verify_repository.py`: every shipped file identical to `MANIFEST.sha256.csv`, in the released folder and in
   the extracted ZIP.
 
-On 10 December 2026, in Google Colab (Python 3.13.18, Linux x86_64, 2 logical CPUs), the previous version of the
-notebook (before the revision for readability; same research code, data and archived results) was opened from
-GitHub through the link in the README and run with Runtime → Run all: the setup cell cloned the repository, installed
-`requirements.txt` and, as described in the README, stopped because the pinned numpy and matplotlib had replaced
-versions that the session had already imported. Runtime → Restart session and run all then ran every cell without an
-error. Its run record: 18 data files verified, 20 of 20 test scenarios regenerated
-identically, 17 of 17 re-executed runs reproduced their archived records (largest relative difference of the
-objective 9.4e-15), 345 of 345 manuscript values MATCH and 21 figures saved. The outputs saved in the notebook come
-from the local run, not from this one (see `reproducibility/verification_run/`).
+On 11 December 2026, in Google Colab (Python 3.13.18, Linux x86_64, 2 logical CPUs), this version of the notebook
+(commit `65792e8`) was opened from GitHub through the link in the README, in a new runtime, and run with Runtime →
+Run all: the setup cell cloned the repository, installed `requirements.txt` and, as described in the README, stopped
+because the pinned numpy and matplotlib had replaced versions that the session had already imported. Runtime →
+Restart session and run all then ran every cell without an error. Its run record: every check passed; 18 data files
+verified, 20 of 20 test scenarios regenerated identically, 17 of 17 re-executed runs reproduced their archived records
+(largest relative difference of the objective 9.4e-15), 345 of 345 manuscript values MATCH, 21 figures saved,
+8.4 min after the restart. Earlier Colab runs (10 December, version before the revision for readability; 11
+December, commits `2a0507e` and `41fb7e7`) gave the same results. The outputs saved in the notebook come from the local
+run, not from these runs (see `reproducibility/verification_run/`).
 
 On 6 December 2026, with an earlier release whose research code (`src/ue_recovery/`), `src/ise571_repro/data_access.py`
 and pipeline scripts are identical to this release's, except `scripts/verify_manuscript_numbers.py` (the `compare`

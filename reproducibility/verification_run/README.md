@@ -35,20 +35,23 @@ Running the notebook again overwrites the outputs under `outputs/`, not these re
 
 ## Run in Google Colab
 
-On 10 December 2026 the previous version of the notebook (before the revision for readability; same research code,
-data and archived results) was run in Google Colab, opened through the link in the README (Python 3.13.18, Linux
-x86_64, 2 logical CPUs). As described in the README, the setup cell installed `requirements.txt` and stopped once
-because the pinned numpy and matplotlib replaced versions that the session had already imported; Runtime > Restart
-session and run all then ran every cell without an error. Its run record:
+On 11 December 2026 this version of the notebook (commit `65792e8`) was run in Google Colab, opened through the
+link in the README in a new runtime (Python 3.13.18, Linux x86_64, 2 logical CPUs), with Runtime > Run all. As
+described in the README, the setup cell cloned the repository, installed `requirements.txt` and stopped once because
+the pinned numpy and matplotlib replaced versions that the session had already imported; Runtime > Restart session
+and run all then ran every cell without an error. Its run record (Table 11.1 of the notebook):
 
 | item | value |
 |---|---|
+| overall | every check of the session passed |
 | raw TNTP files verified | 18 |
 | test scenarios regenerated identically | 20 |
 | re-executed runs that reproduced their archived record | 17 of 17 (largest relative difference of the objective 9.4e-15) |
 | manuscript values regenerated at the printed precision | 345 of 345 MATCH |
 | figures saved | 21 |
-| time from the first cell after the restart | 493.9 s |
+| repository revision | `65792e8` |
+| running time from the setup cell after the restart | 8.4 min |
 
 The files of that run were not kept; the records in this folder and the outputs saved in the notebook are those of the
-local run above.
+local run above. Earlier Colab runs gave the same results: on 10 December 2026 with the version before the revision
+for readability, and on 11 December 2026 with commits `2a0507e` and `41fb7e7`.
